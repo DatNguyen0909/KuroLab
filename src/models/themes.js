@@ -5,7 +5,7 @@
 const LEGACY_THEME_MAP = {
     'magic-cat': 'fire-phoenix',
     'ocean-koi': 'ocean-shark',
-    'thunder-spirit': 'gangster-pawn',
+    'thunder-spirit': 'black-cat',
     'minimalist': 'ai-robot',
     'ancient-scroll': 'wise-owl',
     'galaxy': 'space-astronaut'
@@ -149,23 +149,6 @@ const THEME_DEFINITIONS = [
         typingFx: { particles: ['🫧', '💧', '🫧'], think: '🌊 rình mồi...', thinkEn: '🌊 circling...' }
     },
     {
-        id: 'gangster-pawn',
-        name: 'Chốt gangster',
-        nameEn: 'Gangster Pawn',
-        motionDesc: '😎 Xe cầm chùy tới → Chốt hóa Hậu rút súng',
-        motionDescEn: '😎 Rook attacks → Pawn promotes to Queen & draws',
-        previewText: 'Lên hàng 8 thành Trùm! ♟😎',
-        previewTextEn: 'Checkmate, Boss. ♟😎',
-        accent: '#e5e7eb',
-        bubbleBg: 'rgba(14, 14, 16, 0.95)',
-        bubbleBorder: 'rgba(229, 231, 235, 0.62)',
-        bubbleText: '#f9fafb',
-        inputBorder: 'rgba(229, 231, 235, 0.45)',
-        sparkle: '♟',
-        hoverBursts: ['♟', '😎', '♛', '💥', '🔫'],
-        typingFx: { particles: ['💵', '♟', '💥'], think: '😎 tính nước cờ...', thinkEn: '😎 plotting move...' }
-    },
-    {
         id: 'ice-penguin',
         name: 'Cánh cụt băng tuyết',
         nameEn: 'Glacier Penguin',
@@ -249,40 +232,6 @@ const THEME_DEFINITIONS = [
         sparkle: '🧧',
         hoverBursts: ['🦁', '🧧', '🌼', '🪙', '🏮'],
         typingFx: { particles: ['🥁', '🪙', '🧧'], think: '🧧 xin lì xì...', thinkEn: '🧧 lucky money...' }
-    },
-    {
-        id: 'code-cat',
-        name: 'Mèo Code dạo',
-        nameEn: 'Hacker Code Cat',
-        motionDesc: '🐛 Cưỡi con trỏ chuột đi bắt bug',
-        motionDescEn: '🐛 Surfs a mouse cursor to catch flying bugs',
-        previewText: 'Code mượt 0 Bug! 💻🐛',
-        previewTextEn: 'git push --force 💻🐱',
-        accent: '#22c55e',
-        bubbleBg: 'rgba(13, 17, 23, 0.95)',
-        bubbleBorder: 'rgba(34, 197, 94, 0.65)',
-        bubbleText: '#e6edf3',
-        inputBorder: 'rgba(34, 197, 94, 0.5)',
-        sparkle: '</>',
-        hoverBursts: ['🐛', '💻', '☕', '✓', '🐱'],
-        typingFx: { particles: [';', '{ }', '</>', '=>'], think: '☕ compiling...', thinkEn: '☕ compiling...', mono: true }
-    },
-    {
-        id: 'pixel-knight',
-        name: 'Pixel Hiệp Sĩ 8-bit',
-        nameEn: '8-Bit Pixel Knight',
-        motionDesc: '🗡️ Nhảy qua ống nước & cụng gạch rơi xu vàng',
-        motionDescEn: '🗡️ Side-scrolls over pipes & hits coin blocks',
-        previewText: 'INSERT COIN • 1UP! 🗡️🪙',
-        previewTextEn: 'INSERT COIN • 1UP! 🗡️🪙',
-        accent: '#facc15',
-        bubbleBg: 'rgba(18, 22, 46, 0.95)',
-        bubbleBorder: 'rgba(250, 204, 21, 0.72)',
-        bubbleText: '#fef9c3',
-        inputBorder: 'rgba(250, 204, 21, 0.55)',
-        sparkle: '🪙',
-        hoverBursts: ['🗡️', '🪙', '🛡️', '+100', '⭐'],
-        typingFx: { particles: ['+1', '🪙', '⚔️'], think: '🕹️ LV.1...', thinkEn: '🕹️ LV.1...', mono: true }
     },
     {
         id: 'cloud-whale',

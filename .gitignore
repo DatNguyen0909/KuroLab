@@ -8,3 +8,10 @@ temp_build.asar
 Thumbs.db
 .vscode/
 node_modules/
+
+# Private & paid mascot assets (never commit to public repo)
+stickers-pro/
+assets-private/
+private/
+*.pro.svg
+sync_to_public.ps1

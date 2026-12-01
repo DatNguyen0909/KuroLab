@@ -237,7 +237,7 @@ const ThemeViewModel = (function () {
             shouldSpawnParticle = true;
         }
         const active = getActiveTheme();
-        const fx = active.typingFx || getThemeById('code-cat').typingFx;
+        const fx = active.typingFx || getThemeById('jade-dragon').typingFx;
         return { fast, shouldSpawnParticle, fx };
     }
 
