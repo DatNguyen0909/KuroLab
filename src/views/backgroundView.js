@@ -17,21 +17,68 @@ const BackgroundView = (function () {
         }
     }
 
-    function buildDecor(themeId) {
+    let parallaxWired = false;
+    let parallaxRaf = null;
+    let targetPx = 0;
+    let targetPy = 0;
+
+    function wireParallax() {
+        if (parallaxWired) return;
+        parallaxWired = true;
+        document.addEventListener('mousemove', (e) => {
+            if (!document.body.classList.contains('ag-parallax-on') || document.body.classList.contains('ag-zen-mode')) return;
+            const nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+            const ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+            targetPx = -(nx * 10);
+            targetPy = -(ny * 8);
+            if (!parallaxRaf) {
+                parallaxRaf = requestAnimationFrame(() => {
+                    parallaxRaf = null;
+                    const root = document.documentElement;
+                    root.style.setProperty('--ag-px', targetPx.toFixed(2) + 'px');
+                    root.style.setProperty('--ag-py', targetPy.toFixed(2) + 'px');
+                });
+            }
+        }, { passive: true });
+    }
+
+    function applyOpacityToRgba(rgbaStr, opacity) {
+        const m = String(rgbaStr || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+        if (!m) return 'rgba(18, 14, 16, ' + opacity.toFixed(2) + ')';
+        return 'rgba(' + m[1] + ', ' + m[2] + ', ' + m[3] + ', ' + opacity.toFixed(2) + ')';
+    }
+
+    function getTimeOfDayPeriod() {
+        const h = new Date().getHours();
+        if (h >= 5 && h < 12) return 'morning';
+        if (h >= 12 && h < 17) return 'afternoon';
+        if (h >= 17 && h < 21) return 'evening';
+        if (h >= 21 && h < 23) return 'night';
+        return 'late-night'; // 23:00 - 04:59
+    }
+
+    function buildDecor(themeId, density, includeArt) {
         const cfg = DECOR[themeId];
         const frag = document.createDocumentFragment();
         if (!cfg) return frag;
 
-        (cfg.art || []).forEach(a => {
-            const el = document.createElement('div');
-            el.className = 'ag-art';
-            el.style.cssText = a.css;
-            el.style.backgroundImage = svgUri(a.svg);
-            frag.appendChild(el);
-        });
+        if (includeArt) {
+            (cfg.art || []).forEach(a => {
+                const el = document.createElement('div');
+                el.className = 'ag-art';
+                el.style.cssText = a.css;
+                el.style.backgroundImage = svgUri(a.svg);
+                frag.appendChild(el);
+            });
+        }
+
+        const multMap = { off: 0, low: 0.45, medium: 1, high: 1.6 };
+        const mult = multMap[density] != null ? multMap[density] : 1;
+        if (mult <= 0) return frag;
 
         (cfg.particles || []).forEach(p => {
-            for (let i = 0; i < p.count; i++) {
+            const count = Math.max(1, Math.round(p.count * mult));
+            for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
                 el.className = 'ag-p ' + p.type;
                 const size = rnd(p.size[0], p.size[1]);
@@ -93,9 +140,16 @@ const BackgroundView = (function () {
         return frag;
     }
 
-    function updateDecor(theme, mode, bgEl) {
+    function updateDecor(theme, mode, config, bgEl) {
         let decor = document.getElementById('ag-custom-decor');
-        if (mode !== 'theme') {
+        const showInCustom = mode === 'custom' && config.customDecorOverlay !== false;
+        if ((mode !== 'theme' && !showInCustom) || config.zenMode) {
+            if (decor) decor.remove();
+            return;
+        }
+        const density = config.particleDensity || 'medium';
+        const includeArt = mode === 'theme';
+        if (density === 'off' && !includeArt) {
             if (decor) decor.remove();
             return;
         }
@@ -104,10 +158,45 @@ const BackgroundView = (function () {
             decor.id = 'ag-custom-decor';
             bgEl.after(decor);
         }
-        if (decor.dataset.theme !== theme.id) {
+        const key = theme.id + '|' + density + '|' + (includeArt ? 'art' : 'noart');
+        if (decor.dataset.theme !== key) {
             decor.innerHTML = '';
-            decor.appendChild(buildDecor(theme.id));
-            decor.dataset.theme = theme.id;
+            decor.appendChild(buildDecor(theme.id, density, includeArt));
+            decor.dataset.theme = key;
+        }
+    }
+
+    function updateAtmosphereLayers(config, isLight, bgEl) {
+        // 1. Ambient Breathing Glow
+        let glowEl = document.getElementById('ag-ambient-glow');
+        if (config.ambientGlow !== false && !config.zenMode) {
+            if (!glowEl) {
+                glowEl = document.createElement('div');
+                glowEl.id = 'ag-ambient-glow';
+                bgEl.after(glowEl);
+            }
+            glowEl.style.display = 'block';
+        } else if (glowEl) {
+            glowEl.style.display = 'none';
+        }
+
+        // 2. Time-of-Day Atmosphere Tint
+        let tintEl = document.getElementById('ag-time-tint');
+        if (config.timeOfDayEnabled !== false && !config.zenMode) {
+            const period = getTimeOfDayPeriod();
+            if (!tintEl) {
+                tintEl = document.createElement('div');
+                tintEl.id = 'ag-time-tint';
+                bgEl.after(tintEl);
+            }
+            tintEl.style.display = 'block';
+            if (tintEl.dataset.period !== period || tintEl.dataset.light !== String(isLight)) {
+                tintEl.dataset.period = period;
+                tintEl.dataset.light = String(isLight);
+                tintEl.className = 'ag-tod-' + period + (isLight ? ' is-light' : '');
+            }
+        } else if (tintEl) {
+            tintEl.style.display = 'none';
         }
     }
 
@@ -117,20 +206,25 @@ const BackgroundView = (function () {
         let ovEl = document.getElementById('ag-custom-overlay');
 
         if (!config.enabled) {
-            document.body.classList.remove('ag-theme-active', 'ag-light-mode');
+            document.body.classList.remove('ag-theme-active', 'ag-light-mode', 'ag-zen-mode', 'ag-parallax-on');
             document.body.removeAttribute('data-ag-theme');
             if (bgEl) bgEl.style.display = 'none';
             if (ovEl) ovEl.style.display = 'none';
-            const decorEl = document.getElementById('ag-custom-decor');
-            if (decorEl) decorEl.remove();
+            ['ag-custom-decor', 'ag-ambient-glow', 'ag-time-tint'].forEach(id => {
+                const n = document.getElementById(id);
+                if (n) n.remove();
+            });
             return false;
         }
 
+        wireParallax();
         const theme = vm.getActiveTheme();
         const isLight = vm.syncLightMode().isLight;
 
         document.body.classList.add('ag-theme-active');
         document.body.classList.toggle('ag-light-mode', isLight);
+        document.body.classList.toggle('ag-zen-mode', !!config.zenMode);
+        document.body.classList.toggle('ag-parallax-on', config.parallaxEnabled !== false && !config.zenMode);
         document.body.setAttribute('data-ag-theme', theme.id);
 
         const root = document.documentElement;
@@ -148,7 +242,12 @@ const BackgroundView = (function () {
         }
         bgEl.style.display = 'block';
         const panelMap = isLight ? THEME_PANEL_LIGHT : THEME_PANEL;
-        root.style.setProperty('--ag-theme-panel', panelMap[theme.id] || (isLight ? 'rgba(248, 250, 252, 0.85)' : 'rgba(18, 14, 16, 0.78)'));
+        const basePanel = panelMap[theme.id] || (isLight ? 'rgba(248, 250, 252, 0.85)' : 'rgba(18, 14, 16, 0.78)');
+        const rawOpacity = typeof config.sidebarOpacity === 'number' ? config.sidebarOpacity : 42;
+        const effectiveOpacity = isLight
+            ? Math.min(0.92, Math.max(0.45, (rawOpacity / 100) + 0.25))
+            : Math.min(0.92, Math.max(0.08, rawOpacity / 100));
+        root.style.setProperty('--ag-theme-panel', applyOpacityToRgba(basePanel, effectiveOpacity));
 
         const mode = (config.bgMode === 'custom' && config.customWallpaper) ? 'custom' : 'theme';
         let bgKey;
@@ -166,7 +265,8 @@ const BackgroundView = (function () {
             }
         }
         bgEl.dataset.bgKey = bgKey;
-        updateDecor(theme, mode, bgEl);
+        updateAtmosphereLayers(config, isLight, bgEl);
+        updateDecor(theme, mode, config, bgEl);
 
         if (!ovEl) {
             ovEl = document.createElement('div');

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="ccFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="ccHoodie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="ccLaptop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <style>
+      /* Xoa dau (Pet): Meo Code Dao gac tay nghi fix bug, nham mat ^ ^ huong thu, man hinh hien 0 BUGS ♥ */
+      .cc-nuzzle { transform-origin: 60px 68px; animation: ccNuzzle 1.15s ease-in-out infinite; }
+      .cc-tail { transform-origin: 84px 96px; animation: ccTailWag 0.55s ease-in-out infinite alternate; }
+      .pet-hand { transform-origin: 60px 16px; animation: handPat 1.15s ease-in-out infinite; }
+      .h1 { animation: hRise 1.5s ease-out infinite; }
+      .h2 { animation: hRise 1.5s ease-out 0.6s infinite; }
+
+      @keyframes ccNuzzle {
+        0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+        50% { transform: translate(2px, 3px) rotate(4deg); }
+      }
+      @keyframes ccTailWag { 0% { transform: rotate(-16deg); } 100% { transform: rotate(20deg); } }
+      @keyframes handPat {
+        0%, 100% { transform: translate(-5px, 0) rotate(-6deg); }
+        50% { transform: translate(5px, 4px) rotate(6deg); }
+      }
+      @keyframes hRise {
+        0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+      }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="34" ry="6" fill="#020617" opacity="0.5"/>
+
+  <path class="cc-tail" d="M 82 98 Q 104 92 100 70 Q 98 62 93 66 Q 98 84 80 92 Z" fill="url(#ccFur)" stroke="#334155" stroke-width="1"/>
+  <path d="M 34 106 Q 32 76 60 72 Q 88 76 86 106 Z" fill="url(#ccHoodie)" stroke="#14532d" stroke-width="1.2"/>
+  <path d="M 54 76 L 56 90 M 66 76 L 64 90" stroke="#bbf7d0" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Dau dui huong thu -->
+  <g class="cc-nuzzle">
+    <polygon points="38,42 36,20 53,34" fill="url(#ccFur)" stroke="#334155" stroke-width="1"/>
+    <polygon points="82,42 84,20 67,34" fill="url(#ccFur)" stroke="#334155" stroke-width="1"/>
+    <polygon points="41,37 40,25 50,33" fill="#fda4af"/>
+    <polygon points="79,37 80,25 70,33" fill="#fda4af"/>
+    <ellipse cx="60" cy="52" rx="25" ry="21" fill="url(#ccFur)" stroke="#334155" stroke-width="1.2"/>
+    <path d="M 54 32 L 55 39 M 60 31 L 60 39 M 66 32 L 65 39" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+
+    <ellipse cx="60" cy="61" rx="11" ry="7" fill="#e2e8f0"/>
+    <path d="M 57.5 57 L 62.5 57 L 60 60 Z" fill="#fb7185"/>
+    <path d="M 54 62 Q 57 66 60 62 Q 63 66 66 62" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Mat nham tit ^ ^ trong kinh can -->
+    <path d="M 45 50 Q 50 44 55 50" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 65 50 Q 70 44 75 50" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="41" y="42" width="17" height="13" rx="4" fill="#4ade80" fill-opacity="0.16" stroke="#0f172a" stroke-width="2.2"/>
+    <rect x="62" y="42" width="17" height="13" rx="4" fill="#4ade80" fill-opacity="0.16" stroke="#0f172a" stroke-width="2.2"/>
+    <line x1="58" y1="47" x2="62" y2="47" stroke="#0f172a" stroke-width="2"/>
+
+    <!-- Ma hong -->
+    <ellipse cx="42" cy="58" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.85"/>
+    <ellipse cx="78" cy="58" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.85"/>
+  </g>
+
+  <!-- Laptop hien 0 BUGS ♥ -->
+  <rect x="36" y="70" width="48" height="24" rx="3" fill="#0f172a" stroke="url(#ccLaptop)" stroke-width="2.4"/>
+  <rect x="39" y="73" width="42" height="18" rx="1.5" fill="#052e16"/>
+  <text x="60" y="84.5" font-size="8.5" font-weight="900" fill="#4ade80" text-anchor="middle" font-family="Consolas, monospace">0 BUGS ♥</text>
+  <path d="M 30 94 L 90 94 L 94 100 L 26 100 Z" fill="url(#ccLaptop)" stroke="#64748b" stroke-width="1"/>
+
+  <!-- Hai tay gac nghi thu gian -->
+  <ellipse cx="44" cy="94" rx="6.5" ry="4" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+  <ellipse cx="76" cy="94" rx="6.5" ry="4" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+
+  <!-- Ban tay xoa dau -->
+  <g class="pet-hand">
+    <path d="M 46 19 C 46 12, 74 12, 74 19 C 74 24, 68 27, 60 27 C 52 27, 46 24, 46 19 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+    <line x1="54" y1="17" x2="54" y2="23" stroke="#ea580c" stroke-width="1.2" opacity="0.6"/>
+    <line x1="60" y1="16" x2="60" y2="23" stroke="#ea580c" stroke-width="1.2" opacity="0.6"/>
+    <line x1="66" y1="17" x2="66" y2="23" stroke="#ea580c" stroke-width="1.2" opacity="0.6"/>
+  </g>
+
+  <g class="h1">
+    <path d="M 22 36 C 22 32.5, 17 32.5, 17 36 C 17 39.5, 22 43, 22 43 C 22 43, 27 39.5, 27 36 C 27 32.5, 22 32.5, 22 36 Z" fill="#4ade80"/>
+  </g>
+  <g class="h2">
+    <path d="M 98 34 C 98 30.5, 93 30.5, 93 34 C 93 37.5, 98 41, 98 41 C 98 41, 103 37.5, 103 34 C 103 30.5, 98 30.5, 98 34 Z" fill="#fb7185"/>
+  </g>
+</svg>

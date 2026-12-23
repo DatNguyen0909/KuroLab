@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Gau truc Matcha (typing.svg) - Mat xanh sang cu + nhun nhay hut tran chau theo nhip go -->
+  <defs>
+    <linearGradient id="mtFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="mtInk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="mtTea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#4d7c0f"/>
+    </linearGradient>
+    <style>
+      .mt-bob { transform-origin: 60px 102px; animation: mtBob 0.42s ease-in-out infinite alternate; }
+      .mt-paw-l { transform-origin: 44px 85px; animation: mtPawL 0.32s ease-in-out infinite alternate; }
+      .mt-paw-r { transform-origin: 76px 85px; animation: mtPawR 0.32s ease-in-out infinite alternate; }
+      .mt-boba { animation: mtBoba 0.42s ease-in-out infinite alternate; }
+      @keyframes mtBob { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-4px) rotate(2deg); } }
+      @keyframes mtPawL { 0% { transform: translateY(0); } 100% { transform: translateY(-3px); } }
+      @keyframes mtPawR { 0% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+      @keyframes mtBoba { 0% { transform: translateY(0); } 100% { transform: translateY(-2.5px); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="36" ry="4.8" fill="#365314" opacity="0.32"/>
+
+  <g class="mt-bob">
+    <ellipse cx="42" cy="101" rx="11.5" ry="6.8" fill="url(#mtInk)" stroke="#0f172a" stroke-width="1.8"/>
+    <ellipse cx="78" cy="101" rx="11.5" ry="6.8" fill="url(#mtInk)" stroke="#0f172a" stroke-width="1.8"/>
+    <ellipse cx="60" cy="86" rx="26" ry="20" fill="url(#mtFur)" stroke="#1e293b" stroke-width="2.2"/>
+
+    <circle cx="32" cy="31" r="10.5" fill="url(#mtInk)" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="88" cy="31" r="10.5" fill="url(#mtInk)" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 60 25 C 55 14, 44 13, 42 19 C 47 23, 54 24, 60 25 Z" fill="#84cc16" stroke="#365314" stroke-width="1.6"/>
+    <path d="M 60 25 C 65 13, 76 12, 78 19 C 73 23, 66 24, 60 25 Z" fill="#a3e635" stroke="#365314" stroke-width="1.6"/>
+
+    <ellipse cx="60" cy="50" rx="29" ry="24.5" fill="url(#mtFur)" stroke="#1e293b" stroke-width="2.2"/>
+    <ellipse cx="45" cy="51" rx="9" ry="10.2" transform="rotate(-14 45 51)" fill="url(#mtInk)"/>
+    <ellipse cx="75" cy="51" rx="9" ry="10.2" transform="rotate(14 75 51)" fill="url(#mtInk)"/>
+
+    <circle cx="46" cy="50.5" r="4.6" fill="#ffffff"/>
+    <circle cx="46.5" cy="50.8" r="2.7" fill="#3f6212"/>
+    <circle cx="45.2" cy="49.2" r="1.35" fill="#ffffff"/>
+    <circle cx="74" cy="50.5" r="4.6" fill="#ffffff"/>
+    <circle cx="73.5" cy="50.8" r="2.7" fill="#3f6212"/>
+    <circle cx="72.2" cy="49.2" r="1.35" fill="#ffffff"/>
+
+    <ellipse cx="35" cy="60" rx="5.2" ry="2.7" fill="#fb7185" opacity="0.9"/>
+    <ellipse cx="85" cy="60" rx="5.2" ry="2.7" fill="#fb7185" opacity="0.9"/>
+    <ellipse cx="60" cy="57" rx="3.8" ry="2.5" fill="#1e293b"/>
+    <path d="M 54 61.5 Q 57 65 60 61.5 Q 63 65 66 61.5" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+
+    <line x1="65" y1="74" x2="62" y2="62.5" stroke="#4d7c0f" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M 47 73 L 73 73 L 70 98 Q 60 101 50 98 Z" fill="url(#mtTea)" stroke="#365314" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M 47.6 73 L 72.4 73 L 71.8 79 Q 66 81.5 60 79 Q 54 81.5 48.2 79 Z" fill="#fefce8"/>
+    <g class="mt-boba" fill="#1e293b">
+      <circle cx="55" cy="93.5" r="2.5"/>
+      <circle cx="61" cy="95" r="2.5"/>
+      <circle cx="66" cy="92.5" r="2.4"/>
+      <circle cx="58.5" cy="88.5" r="2.2"/>
+    </g>
+    <ellipse class="mt-paw-l" cx="44" cy="85" rx="9" ry="6.2" transform="rotate(14 44 85)" fill="url(#mtInk)" stroke="#0f172a" stroke-width="1.8"/>
+    <ellipse class="mt-paw-r" cx="76" cy="85" rx="9" ry="6.2" transform="rotate(-14 76 85)" fill="url(#mtInk)" stroke="#0f172a" stroke-width="1.8"/>
+  </g>
+</svg>

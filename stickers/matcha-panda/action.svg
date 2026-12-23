@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 95" width="260" height="95">
+  <!-- Gau truc Matcha (action.svg) - Chuan Style Mau 1: Kich ban 3 nhip muot trong rung truc + quan tra -->
+  <defs>
+    <clipPath id="mpStageClip"><rect x="0" y="0" width="260" height="71" rx="8"/></clipPath>
+    <linearGradient id="mpSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a2e05" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#365314" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#84cc16" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="mpTea2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bef264"/>
+      <stop offset="100%" stop-color="#65a30d"/>
+    </linearGradient>
+    <style>
+      .mp-bamboo { transform-origin: 40px 90px; animation: mpSway 3.6s ease-in-out infinite alternate; }
+      .mp-lan { transform-origin: 214px 20px; animation: mpLanSway 2.8s ease-in-out infinite alternate; }
+      .mp-actor { animation: mpJourney 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .mp-roll { transform-origin: 28px 60px; animation: mpRollSpin 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .mp-act-open { animation: mpActOpen 8s infinite; }
+      .mp-act-joy { animation: mpActJoy 8s infinite; opacity: 0; }
+      .mp-table-cup { transform-origin: 193px 54px; animation: mpCupSip 8s ease-in-out infinite; }
+      .mp-spark { animation: mpSparkPop 8s ease-out infinite; opacity: 0; }
+
+      @keyframes mpSway { 0% { transform: rotate(-1.8deg); } 100% { transform: rotate(2deg); } }
+      @keyframes mpLanSway { 0% { transform: rotate(-6deg); } 100% { transform: rotate(6deg); } }
+      @keyframes mpJourney {
+        0% { transform: translate(-38px, 6px); opacity: 0; }
+        7% { opacity: 1; }
+        26% { transform: translate(130px, 6px); opacity: 1; }
+        75% { transform: translate(130px, 6px); opacity: 1; }
+        95%, 100% { transform: translate(248px, 6px); opacity: 0; }
+      }
+      @keyframes mpRollSpin {
+        0% { transform: rotate(0deg); }
+        26% { transform: rotate(360deg); }
+        75% { transform: rotate(360deg); }
+        100% { transform: rotate(720deg); }
+      }
+      @keyframes mpActOpen { 0%, 50%, 74%, 100% { opacity: 1; } 52%, 72% { opacity: 0; } }
+      @keyframes mpActJoy { 0%, 50%, 74%, 100% { opacity: 0; } 52%, 72% { opacity: 1; } }
+      @keyframes mpCupSip {
+        0%, 32%, 74%, 100% { transform: translate(0, 0) rotate(0deg); }
+        42%, 62% { transform: translate(-25px, 6px) rotate(-14deg); }
+        70% { transform: translate(-4px, 1px) rotate(-3deg); }
+      }
+      @keyframes mpSparkPop {
+        0%, 55%, 76%, 100% { opacity: 0; transform: translateY(4px) scale(0.5); }
+        62%, 71% { opacity: 1; transform: translateY(-5px) scale(1.1); }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#mpStageClip)">
+    <g transform="translate(0, -14)">
+    <rect x="0" y="14" width="260" height="71" rx="8" fill="url(#mpSky)"/>
+
+    <!-- Rung truc xanh lung linh phia sau -->
+    <g class="mp-bamboo" opacity="0.72">
+      <rect x="18" y="0" width="7" height="84" fill="#65a30d" stroke="#2b211a" stroke-width="1.2"/>
+      <line x1="18" y1="26" x2="25" y2="26" stroke="#2b211a" stroke-width="1.2"/>
+      <line x1="18" y1="54" x2="25" y2="54" stroke="#2b211a" stroke-width="1.2"/>
+      <rect x="64" y="0" width="6" height="84" fill="#4d7c0f" stroke="#2b211a" stroke-width="1.1"/>
+      <rect x="122" y="0" width="6.5" height="84" fill="#65a30d" stroke="#2b211a" stroke-width="1.1"/>
+      <!-- La truc -->
+      <ellipse cx="32" cy="18" rx="10" ry="3.2" transform="rotate(-24 32 18)" fill="#a3e635" stroke="#2b211a" stroke-width="1"/>
+      <ellipse cx="78" cy="24" rx="9" ry="3" transform="rotate(18 78 24)" fill="#bef264" stroke="#2b211a" stroke-width="1"/>
+      <ellipse cx="136" cy="19" rx="9.5" ry="3" transform="rotate(-20 136 19)" fill="#a3e635" stroke="#2b211a" stroke-width="1"/>
+    </g>
+
+    <!-- Mai hien quan tra Matcha ben phai -->
+    <g>
+      <rect x="166" y="16" width="88" height="64" rx="2" fill="#3f2e21" stroke="#2b211a" stroke-width="1.3" opacity="0.88"/>
+      <path d="M 160 18 L 256 18 L 252 28 L 164 28 Z" fill="#4d7c0f" stroke="#2b211a" stroke-width="1.3"/>
+      <!-- Den long tra dao -->
+      <g class="mp-lan">
+        <line x1="214" y1="20" x2="214" y2="26" stroke="#2b211a" stroke-width="1.2"/>
+        <ellipse cx="214" cy="34" rx="8" ry="9" fill="#fef08a" stroke="#2b211a" stroke-width="1.3"/>
+        <text x="214" y="37" font-family="Segoe UI, sans-serif" font-size="6.5" font-weight="900" fill="#365314" text-anchor="middle">茶</text>
+      </g>
+    </g>
+
+    <!-- Bai co matcha va da buoc chan -->
+    <path d="M 0 77 Q 65 72 130 77 T 260 77 L 260 95 L 0 95 Z" fill="#4d7c0f" stroke="#2b211a" stroke-width="1.3"/>
+    <ellipse cx="44" cy="86" rx="14" ry="4" fill="#a8a29e" stroke="#2b211a" stroke-width="1.1"/>
+    <ellipse cx="98" cy="87" rx="14" ry="4" fill="#a8a29e" stroke="#2b211a" stroke-width="1.1"/>
+
+    <!-- Ban go thap quan tra -->
+    <g>
+      <rect x="174" y="65" width="60" height="5" rx="2" fill="#b45309" stroke="#2b211a" stroke-width="1.4"/>
+      <rect x="181" y="70" width="4.5" height="12" fill="#78350f" stroke="#2b211a" stroke-width="1.1"/>
+      <rect x="223" y="70" width="4.5" height="12" fill="#78350f" stroke="#2b211a" stroke-width="1.1"/>
+      <!-- Dia banh mochi matcha -->
+      <ellipse cx="218" cy="64" rx="9" ry="2.2" fill="#fefce8" stroke="#2b211a" stroke-width="1.1"/>
+      <circle cx="215" cy="61.5" r="3.4" fill="#a3e635" stroke="#2b211a" stroke-width="1.1"/>
+      <circle cx="221" cy="61.5" r="3.4" fill="#fda4af" stroke="#2b211a" stroke-width="1.1"/>
+    </g>
+
+    <!-- Nhan vat chinh: Gau truc lan tron vao -> dung truoc ban uong matcha -> lan tron ra -->
+    <g class="mp-actor">
+      <g class="mp-roll">
+        <ellipse cx="28" cy="68" rx="12" ry="10.5" fill="#ffffff" stroke="#2b211a" stroke-width="1.8"/>
+        <path d="M 17 64 Q 28 69 39 64 Q 39 69 28 73 Q 17 69 17 64 Z" fill="#2b211a"/>
+        <circle cx="19" cy="44" r="5" fill="#2b211a"/>
+        <circle cx="37" cy="44" r="5" fill="#2b211a"/>
+        <ellipse cx="28" cy="39" rx="5" ry="2.2" transform="rotate(-16 28 39)" fill="#84cc16" stroke="#2b211a" stroke-width="1.2"/>
+        <ellipse cx="28" cy="53" rx="13" ry="11.5" fill="#ffffff" stroke="#2b211a" stroke-width="1.8"/>
+        <ellipse cx="23" cy="53" rx="3.8" ry="4.4" fill="#2b211a"/>
+        <ellipse cx="34" cy="53" rx="3.8" ry="4.4" fill="#2b211a"/>
+        <g class="mp-act-open">
+          <circle cx="23.5" cy="52.5" r="1.4" fill="#ffffff"/>
+          <circle cx="34.5" cy="52.5" r="1.4" fill="#ffffff"/>
+        </g>
+        <g class="mp-act-joy" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round">
+          <path d="M 21 53 Q 23.5 50 26 53"/>
+          <path d="M 32 53 Q 34.5 50 37 53"/>
+        </g>
+        <ellipse cx="19" cy="57" rx="2.4" ry="1.4" fill="#ff758f" opacity="0.85"/>
+        <ellipse cx="38" cy="57" rx="2.4" ry="1.4" fill="#ff758f" opacity="0.85"/>
+        <ellipse cx="29" cy="56" rx="1.8" ry="1.2" fill="#2b211a"/>
+      </g>
+    </g>
+
+    <!-- Ly tra sua matcha dat PHIA TRUOC Gau truc de khi nang len uong hien ro truoc mieng -->
+    <g class="mp-table-cup">
+      <g transform="translate(185, 43)">
+        <line x1="8" y1="-6" x2="8" y2="5" stroke="#4d7c0f" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 2 5 L 14 5 L 12.6 22 Q 8 24 3.4 22 Z" fill="url(#mpTea2)" stroke="#2b211a" stroke-width="1.4" stroke-linejoin="round"/>
+        <rect x="2.5" y="5" width="11" height="4" fill="#fefce8"/>
+        <circle cx="6" cy="19" r="1.4" fill="#2b211a"/>
+        <circle cx="10" cy="19.5" r="1.4" fill="#2b211a"/>
+      </g>
+    </g>
+
+    <!-- Tia sang ngon lanh -->
+    <g class="mp-spark" fill="#fde047" stroke="#2b211a" stroke-width="0.9">
+      <path d="M 152 24 L 154 28 L 158 30 L 154 32 L 152 36 L 150 32 L 146 30 L 150 28 Z"/>
+      <circle cx="166" cy="26" r="2.2" fill="#a3e635"/>
+    </g>
+    </g>
+  </g>
+</svg>

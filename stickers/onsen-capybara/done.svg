@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Capybara Onsen (done.svg) - Ngoi TRONG chau nuoc doi thap 2 qua yuzu an mung -->
+  <defs>
+    <linearGradient id="ocdFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c99e70"/>
+      <stop offset="100%" stop-color="#9e6f45"/>
+    </linearGradient>
+    <linearGradient id="ocdWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d49c66"/>
+      <stop offset="100%" stop-color="#8f592c"/>
+    </linearGradient>
+    <style>
+      .ocd-hop { transform-origin: 60px 84px; animation: ocdHop 1.2s ease-in-out infinite; }
+      .ocd-star { animation: ocdStar 1.2s ease-in-out infinite alternate; }
+      @keyframes ocdHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5.5px); } }
+      @keyframes ocdStar { 0% { opacity: 0.45; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1.22); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="42" ry="4.8" fill="#3a2010" opacity="0.28"/>
+
+  <ellipse cx="60" cy="80" rx="44" ry="11" fill="#7c4a24" stroke="#4a2b14" stroke-width="2.2"/>
+  <ellipse cx="60" cy="80" rx="41" ry="8.8" fill="#7dd3fc"/>
+
+  <g class="ocd-hop">
+    <ellipse cx="60" cy="82" rx="28" ry="15" fill="url(#ocdFur)" stroke="#4a2b14" stroke-width="2.1"/>
+    <ellipse cx="33" cy="54" rx="5.2" ry="6.5" transform="rotate(-14 33 54)" fill="#7d5230" stroke="#4a2b14" stroke-width="2"/>
+    <ellipse cx="87" cy="54" rx="5.2" ry="6.5" transform="rotate(14 87 54)" fill="#7d5230" stroke="#4a2b14" stroke-width="2"/>
+    <ellipse cx="60" cy="58" rx="27" ry="21.5" fill="url(#ocdFur)" stroke="#4a2b14" stroke-width="2.2"/>
+    <ellipse cx="60" cy="65" rx="14.5" ry="9.5" fill="#7d5230"/>
+    <path d="M 54 66 Q 60 71 66 66" fill="none" stroke="#3b200d" stroke-width="2.1" stroke-linecap="round"/>
+
+    <path d="M 41 55 Q 46 49 51 55" fill="none" stroke="#3b200d" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 69 55 Q 74 49 79 55" fill="none" stroke="#3b200d" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="38" cy="61.5" rx="5.2" ry="2.8" fill="#ff758f" opacity="0.9"/>
+    <ellipse cx="82" cy="61.5" rx="5.2" ry="2.8" fill="#ff758f" opacity="0.9"/>
+
+    <circle cx="60" cy="29.5" r="8.2" fill="#fb923c" stroke="#9a3412" stroke-width="1.9"/>
+    <circle cx="60" cy="15.5" r="6" fill="#fde047" stroke="#9a3412" stroke-width="1.8"/>
+    <path d="M 60 9.5 C 63 6, 68 6, 68 8.8 C 65 11, 62 11, 60 9.5 Z" fill="#65a30d" stroke="#3f6212" stroke-width="1.4"/>
+  </g>
+
+  <path d="M 16 80 L 21 101 Q 60 110 99 101 L 104 80 Q 60 91 16 80 Z" fill="url(#ocdWood)" stroke="#4a2b14" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 18.5 91 Q 60 100 101.5 91" fill="none" stroke="#6b3e1b" stroke-width="3"/>
+
+  <path class="ocd-star" d="M 16 20 L 18 25 L 23 27 L 18 29 L 16 34 L 14 29 L 9 27 L 14 25 Z" fill="#fde047"/>
+  <path class="ocd-star" d="M 103 24 L 105 29 L 110 31 L 105 33 L 103 38 L 101 33 L 96 31 L 101 29 Z" fill="#fb923c"/>
+</svg>

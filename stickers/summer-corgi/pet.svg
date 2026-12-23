@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="scFur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <style>
+      /* Xoa dau (Pet): Corgi lan ngua bung trang vay duoi tit mu, 4 chan ngan ngoe nguay, the luoi ^ ^ sieu cung */
+      .cg-roll { transform-origin: 60px 76px; animation: cgWiggle 0.9s ease-in-out infinite; }
+      .cg-paw-l { transform-origin: 36px 74px; animation: cgKickL 0.42s ease-in-out infinite alternate; }
+      .cg-paw-r { transform-origin: 84px 74px; animation: cgKickR 0.42s ease-in-out infinite alternate; }
+      .cg-tail { transform-origin: 96px 84px; animation: cgTailWag 0.35s ease-in-out infinite alternate; }
+      .pet-hand { transform-origin: 60px 66px; animation: bellyRub 0.9s ease-in-out infinite; }
+      .h1 { animation: hRise 1.5s ease-out infinite; }
+      .h2 { animation: hRise 1.5s ease-out 0.55s infinite; }
+
+      @keyframes cgWiggle {
+        0%, 100% { transform: rotate(-4deg); }
+        50% { transform: rotate(4deg) translateY(-2px); }
+      }
+      @keyframes cgKickL { 0% { transform: rotate(-18deg); } 100% { transform: rotate(16deg); } }
+      @keyframes cgKickR { 0% { transform: rotate(18deg); } 100% { transform: rotate(-16deg); } }
+      @keyframes cgTailWag { 0% { transform: rotate(-22deg); } 100% { transform: rotate(22deg); } }
+      @keyframes bellyRub {
+        0%, 100% { transform: translate(-5px, 0) rotate(-6deg); }
+        50% { transform: translate(5px, 3px) rotate(6deg); }
+      }
+      @keyframes hRise {
+        0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+      }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="108" rx="38" ry="6" fill="#78350f" opacity="0.32"/>
+
+  <g class="cg-roll">
+    <!-- Duoi Corgi nho xiu vay tit -->
+    <g class="cg-tail">
+      <ellipse cx="98" cy="84" rx="8" ry="6" fill="url(#scFur)" stroke="#78350f" stroke-width="1.8"/>
+    </g>
+
+    <!-- Than Corgi lan ngua lo bung trang -->
+    <ellipse cx="62" cy="84" rx="34" ry="20" fill="url(#scFur)" stroke="#78350f" stroke-width="2.2"/>
+    <ellipse cx="62" cy="82" rx="24" ry="14" fill="#fffbeb"/>
+
+    <!-- 4 chan ngan ngoe nguay len troi -->
+    <g class="cg-paw-l">
+      <ellipse cx="38" cy="70" rx="6.5" ry="9" transform="rotate(-20 38 70)" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>
+      <circle cx="37" cy="67" r="2.2" fill="#fda4af"/>
+    </g>
+    <g class="cg-paw-r">
+      <ellipse cx="84" cy="70" rx="6.5" ry="9" transform="rotate(20 84 70)" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>
+      <circle cx="85" cy="67" r="2.2" fill="#fda4af"/>
+    </g>
+    <ellipse cx="48" cy="96" rx="6" ry="7.5" transform="rotate(15 48 96)" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>
+    <ellipse cx="76" cy="96" rx="6" ry="7.5" transform="rotate(-15 76 96)" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>
+
+    <!-- Dau Corgi nghieng vui suong -->
+    <polygon points="36,42 26,18 48,30" fill="url(#scFur)" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="37,39 30,23 44,31" fill="#fda4af"/>
+    <polygon points="84,42 94,18 72,30" fill="url(#scFur)" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="83,39 90,23 76,31" fill="#fda4af"/>
+
+    <ellipse cx="60" cy="48" rx="26" ry="21" fill="url(#scFur)" stroke="#78350f" stroke-width="2.2"/>
+    <path d="M60 29 C54 40, 44 48, 44 57 C44 65, 52 68, 60 68 C68 68, 76 65, 76 57 C76 48, 66 40, 60 29 Z" fill="#fffbeb"/>
+
+    <!-- Kinh ram day len tran -->
+    <rect x="40" y="28" width="16" height="8" rx="2.5" fill="#0f172a" stroke="#f8fafc" stroke-width="1"/>
+    <rect x="64" y="28" width="16" height="8" rx="2.5" fill="#0f172a" stroke="#f8fafc" stroke-width="1"/>
+    <line x1="56" y1="31" x2="64" y2="31" stroke="#0f172a" stroke-width="2"/>
+
+    <!-- Mat cuoi ^ ^ + ma hong + the luoi -->
+    <path d="M 43 49 Q 48 43 53 49" fill="none" stroke="#451a03" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 67 49 Q 72 43 77 49" fill="none" stroke="#451a03" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="40" cy="54" rx="5" ry="2.6" fill="#fb7185" opacity="0.88"/>
+    <ellipse cx="80" cy="54" rx="5" ry="2.6" fill="#fb7185" opacity="0.88"/>
+    <ellipse cx="60" cy="54" rx="4.2" ry="3" fill="#1e293b"/>
+    <path d="M54 59 Q60 63 66 59" fill="none" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M56 60 Q60 70 64 60 Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.1"/>
+  </g>
+
+  <!-- Ban tay gai bung Corgi -->
+  <g class="pet-hand">
+    <path d="M 50 78 C 50 72, 72 72, 72 78 C 72 82, 67 85, 61 85 C 55 85, 50 82, 50 78 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+  </g>
+
+  <g class="h1">
+    <path d="M 20 36 C 20 32.5, 15 32.5, 15 36 C 15 39.5, 20 43, 20 43 C 20 43, 25 39.5, 25 36 C 25 32.5, 20 32.5, 20 36 Z" fill="#fb7185"/>
+  </g>
+  <g class="h2">
+    <path d="M 100 34 C 100 30.5, 95 30.5, 95 34 C 95 37.5, 100 41, 100 41 C 100 41, 105 37.5, 105 34 C 105 30.5, 100 30.5, 100 34 Z" fill="#facc15"/>
+  </g>
+</svg>

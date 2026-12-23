@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Capybara Onsen (pet.svg) - Ngoi TRONG chau nuoc, xoa dau qua quyt yuzu va nham mat ^ ^ -->
+  <defs>
+    <linearGradient id="ocpFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c99e70"/>
+      <stop offset="100%" stop-color="#9e6f45"/>
+    </linearGradient>
+    <linearGradient id="ocpYuzu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="ocpWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d49c66"/>
+      <stop offset="100%" stop-color="#8f592c"/>
+    </linearGradient>
+    <style>
+      .ocp-nuzzle { transform-origin: 60px 84px; animation: ocpNuzzle 1.15s ease-in-out infinite; }
+      .ocp-hand { transform-origin: 60px 16px; animation: ocpHand 1.15s ease-in-out infinite; }
+      .ocp-h1 { animation: ocpHeart 1.5s ease-out infinite; }
+      .ocp-h2 { animation: ocpHeart 1.5s ease-out 0.55s infinite; }
+      @keyframes ocpNuzzle { 0%, 100% { transform: scaleY(0.98); } 50% { transform: translateY(3px) scale(1.04, 0.93); } }
+      @keyframes ocpHand { 0%, 100% { transform: translate(-4px, 0) rotate(-5deg); } 50% { transform: translate(4px, 4px) rotate(5deg); } }
+      @keyframes ocpHeart { 0% { opacity: 0; transform: translateY(6px) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px) scale(1.18); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="42" ry="4.8" fill="#3a2010" opacity="0.28"/>
+
+  <!-- 1. Mat nuoc sau -->
+  <ellipse cx="60" cy="80" rx="44" ry="11" fill="#7c4a24" stroke="#4a2b14" stroke-width="2.2"/>
+  <ellipse cx="60" cy="80" rx="41" ry="8.8" fill="#7dd3fc"/>
+
+  <!-- 2. Capybara ngoi TRONG nuoc -->
+  <g class="ocp-nuzzle">
+    <ellipse cx="60" cy="82" rx="28" ry="15" fill="url(#ocpFur)" stroke="#4a2b14" stroke-width="2.1"/>
+    <ellipse cx="36" cy="45" rx="6.8" ry="5.2" transform="rotate(-26 36 45)" fill="#7d5230" stroke="#4a2b14" stroke-width="2.1"/>
+    <ellipse cx="84" cy="45" rx="6.8" ry="5.2" transform="rotate(26 84 45)" fill="#7d5230" stroke="#4a2b14" stroke-width="2.1"/>
+    <path d="M 30 82 C 28 57, 38 40, 60 40 C 82 40, 92 57, 90 82 Z" fill="url(#ocpFur)" stroke="#4a2b14" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="65" rx="14.5" ry="9.8" fill="#7d5230" stroke="#4a2b14" stroke-width="1.9"/>
+    <path d="M 54 66 Q 60 70.5 66 66" fill="none" stroke="#3b200d" stroke-width="2.1" stroke-linecap="round"/>
+
+    <path d="M 40 57 Q 45 51 50 57" fill="none" stroke="#3b200d" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 70 57 Q 75 51 80 57" fill="none" stroke="#3b200d" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="38" cy="63" rx="5.4" ry="2.8" fill="#ff758f" opacity="0.92"/>
+    <ellipse cx="82" cy="63" rx="5.4" ry="2.8" fill="#ff758f" opacity="0.92"/>
+
+    <circle cx="60" cy="30" r="8.6" fill="url(#ocpYuzu)" stroke="#9a3412" stroke-width="1.9"/>
+  </g>
+
+  <!-- 3. Thanh bon go truoc -->
+  <path d="M 16 80 L 21 101 Q 60 110 99 101 L 104 80 Q 60 91 16 80 Z" fill="url(#ocpWood)" stroke="#4a2b14" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 18.5 91 Q 60 100 101.5 91" fill="none" stroke="#6b3e1b" stroke-width="3"/>
+
+  <g class="ocp-hand">
+    <path d="M 44 16 C 44 9, 76 9, 76 16 C 76 21, 69 24, 60 24 C 51 24, 44 21, 44 16 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+  </g>
+
+  <g class="ocp-h1">
+    <path d="M 16 36 C 16 32.5, 11 32.5, 11 36 C 11 39.5, 16 43, 16 43 C 16 43, 21 39.5, 21 36 C 21 32.5, 16 32.5, 16 36 Z" fill="#ff758f"/>
+  </g>
+  <g class="ocp-h2">
+    <path d="M 101 40 C 101 36.5, 96 36.5, 96 40 C 96 43.5, 101 47, 101 47 C 101 47, 106 43.5, 106 40 C 106 36.5, 101 36.5, 101 40 Z" fill="#fb923c"/>
+  </g>
+  <text x="5" y="72" font-family="Segoe UI, sans-serif" font-size="9" font-weight="800" fill="#fde68a">chill~</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="trim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <style>
+      /* Xoa dau (Pet): Phi Hanh Gia lo lung mung ro, man kinh hien ^ ^ ma hong, 2 tay gio cao, jetpack xit sao */
+      .ast-float { transform-origin: 60px 64px; animation: astJoy 1.15s ease-in-out infinite; }
+      .ast-al { transform-origin: 42px 80px; animation: astArmL 0.55s ease-in-out infinite alternate; }
+      .ast-ar { transform-origin: 78px 80px; animation: astArmR 0.55s ease-in-out infinite alternate; }
+      .ast-jet { transform-origin: 60px 98px; animation: astJetFast 0.3s ease-in-out infinite alternate; }
+      .h1 { animation: hRise 1.5s ease-out infinite; }
+      .h2 { animation: hRise 1.5s ease-out 0.55s infinite; }
+
+      @keyframes astJoy {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-7px) rotate(4deg); }
+      }
+      @keyframes astArmL { 0% { transform: rotate(-10deg); } 100% { transform: rotate(-38deg) translateY(-6px); } }
+      @keyframes astArmR { 0% { transform: rotate(10deg); } 100% { transform: rotate(38deg) translateY(-6px); } }
+      @keyframes astJetFast { 0% { transform: scaleY(0.8); } 100% { transform: scaleY(1.25); } }
+      @keyframes hRise {
+        0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+      }
+    </style>
+  </defs>
+
+  <g class="ast-float">
+    <rect x="33" y="64" width="54" height="34" rx="10" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+    <g class="ast-jet">
+      <path d="M38 98 Q42 112 45 115 Q48 112 50 98 Z" fill="#f472b6" opacity="0.9"/>
+      <path d="M70 98 Q73 112 75 115 Q78 112 82 98 Z" fill="#f472b6" opacity="0.9"/>
+      <path d="M41 98 Q45 107 47 109 Q48 107 48 98 Z" fill="#fde047"/>
+      <path d="M72 98 Q75 107 76 109 Q78 107 79 98 Z" fill="#fde047"/>
+    </g>
+
+    <line x1="60" y1="18" x2="60" y2="9" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 60 7 C 60 3.5, 55 3.5, 55 7 C 55 10.5, 60 14, 60 14 C 60 14, 65 10.5, 65 7 C 65 3.5, 60 3.5, 60 7 Z" fill="#f472b6"/>
+
+    <path d="M39 74 C36 90, 41 104, 60 104 C79 104, 84 90, 81 74 Z" fill="url(#suit)" stroke="#1e293b" stroke-width="2.2"/>
+    <path d="M38 73 Q60 81 82 73" fill="none" stroke="url(#trim)" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="50" y="81" width="20" height="12" rx="3" fill="#1e293b" stroke="#f472b6" stroke-width="1.2"/>
+    <text x="60" y="90" font-family="Consolas, monospace" font-size="8" font-weight="900" fill="#f472b6" text-anchor="middle">♥ ♥</text>
+
+    <ellipse cx="49" cy="105" rx="8" ry="5.5" fill="url(#suit)" stroke="#1e293b" stroke-width="2"/>
+    <ellipse cx="71" cy="105" rx="8" ry="5.5" fill="url(#suit)" stroke="#1e293b" stroke-width="2"/>
+
+    <circle cx="60" cy="46" r="31" fill="url(#suit)" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="25" y="40" width="6" height="14" rx="3" fill="url(#trim)" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="89" y="40" width="6" height="14" rx="3" fill="url(#trim)" stroke="#1e293b" stroke-width="1.8"/>
+
+    <rect x="34" y="26" width="52" height="39" rx="19" fill="url(#visor)" stroke="#38bdf8" stroke-width="2.2"/>
+    <path d="M40 31 Q52 27 68 31" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Mat cuoi hanh phuc ^ ^ -->
+    <path d="M 41 48 Q 47 41 53 48" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 67 48 Q 73 41 79 48" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="40" cy="54" rx="4.8" ry="2.5" fill="#f472b6" opacity="0.9"/>
+    <ellipse cx="80" cy="54" rx="4.8" ry="2.5" fill="#f472b6" opacity="0.9"/>
+    <path d="M55 53 Q60 58 65 53" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>
+
+    <g class="ast-al">
+      <ellipse cx="40" cy="80" rx="6.5" ry="5" transform="rotate(24 40 80)" fill="url(#suit)" stroke="#1e293b" stroke-width="2"/>
+    </g>
+    <g class="ast-ar">
+      <ellipse cx="80" cy="80" rx="6.5" ry="5" transform="rotate(-24 80 80)" fill="url(#suit)" stroke="#1e293b" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g class="h1">
+    <path d="M 18 32 C 18 28.5, 13 28.5, 13 32 C 13 35.5, 18 39, 18 39 C 18 39, 23 35.5, 23 32 C 23 28.5, 18 28.5, 18 32 Z" fill="#38bdf8"/>
+  </g>
+  <g class="h2">
+    <path d="M 102 30 C 102 26.5, 97 26.5, 97 30 C 97 33.5, 102 37, 102 37 C 102 37, 107 33.5, 107 30 C 107 26.5, 102 26.5, 102 30 Z" fill="#f472b6"/>
+  </g>
+</svg>

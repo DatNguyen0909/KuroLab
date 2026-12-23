@@ -80,7 +80,16 @@ const StorageService = (function () {
                     sfxEnabled: config.sfxEnabled,
                     bgmEnabled: config.bgmEnabled,
                     aiChimeEnabled: config.aiChimeEnabled,
-                    soundVolume: config.soundVolume
+                    soundVolume: config.soundVolume,
+                    sidebarOpacity: config.sidebarOpacity,
+                    particleDensity: config.particleDensity,
+                    customDecorOverlay: config.customDecorOverlay,
+                    parallaxEnabled: config.parallaxEnabled,
+                    ambientGlow: config.ambientGlow,
+                    timeOfDayEnabled: config.timeOfDayEnabled,
+                    zenMode: config.zenMode,
+                    ambientMix: config.ambientMix,
+                    eyeRestEnabled: config.eyeRestEnabled
                 });
                 const changes = {};
                 changes[STORAGE_KEY] = lightPayload;

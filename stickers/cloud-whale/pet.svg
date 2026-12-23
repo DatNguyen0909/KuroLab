@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="cwBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="cwBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="cwCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#fce7f3"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+    <style>
+      /* Xoa dau (Pet): Ca Voi May nham mat cuoi tit, phun voi nuoc trai tim + cau vong ruc ro, duoi vay tit */
+      .cw-happy { transform-origin: 60px 72px; animation: cwNuzzle 1.2s ease-in-out infinite; }
+      .cw-tail { transform-origin: 94px 68px; animation: cwTailFast 0.55s ease-in-out infinite alternate; }
+      .cw-fin { transform-origin: 58px 78px; animation: cwFinFast 0.55s ease-in-out infinite alternate; }
+      .cw-spout { transform-origin: 48px 44px; animation: cwSpoutLove 1.2s ease-out infinite; }
+      .cw-h1 { animation: cwHeart 1.5s ease-out infinite; }
+      .cw-h2 { animation: cwHeart 1.5s ease-out 0.5s infinite; }
+      .cw-h3 { animation: cwHeart 1.5s ease-out 1.0s infinite; }
+      .pet-hand { transform-origin: 58px 34px; animation: handPat 1.2s ease-in-out infinite; }
+
+      @keyframes cwNuzzle {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-5px) rotate(3deg); }
+      }
+      @keyframes cwTailFast { 0% { transform: rotate(-16deg); } 100% { transform: rotate(18deg); } }
+      @keyframes cwFinFast { 0% { transform: rotate(-14deg); } 100% { transform: rotate(16deg); } }
+      @keyframes cwSpoutLove {
+        0% { transform: scaleY(0.5); opacity: 0.5; }
+        50% { transform: scaleY(1.1); opacity: 1; }
+        100% { transform: scaleY(0.8); opacity: 0.7; }
+      }
+      @keyframes cwHeart {
+        0% { opacity: 0; transform: translateY(8px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+      }
+      @keyframes handPat {
+        0%, 100% { transform: translate(-4px, 0) rotate(-6deg); }
+        50% { transform: translate(5px, 4px) rotate(6deg); }
+      }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="110" rx="29" ry="4.5" fill="#020617" opacity="0.34"/>
+  <path d="M 16 98 Q 16 86 28 86 Q 34 76 48 80 Q 60 72 74 80 Q 88 76 94 86 Q 106 86 106 98 Z" fill="url(#cwCloud)" opacity="0.78"/>
+
+  <g class="cw-happy">
+    <!-- Cau vong nho phia sau -->
+    <g fill="none" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+      <path d="M 48 38 A 24 20 0 0 1 96 38" stroke="#fb7185"/>
+      <path d="M 51 38 A 21 17 0 0 1 93 38" stroke="#fde047"/>
+      <path d="M 54 38 A 18 14 0 0 1 90 38" stroke="#38bdf8"/>
+    </g>
+
+    <!-- Voi nuoc phun tim -->
+    <g class="cw-spout" fill="none" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round">
+      <path d="M 48 44 Q 48 25 36 22"/>
+      <path d="M 48 44 Q 48 23 60 20"/>
+    </g>
+
+    <!-- Duoi vay nhanh -->
+    <g class="cw-tail">
+      <path d="M 88 70 Q 102 64 106 50 Q 112 56 104 68 Q 114 74 108 82 Q 98 78 88 74 Z" fill="url(#cwBody)" stroke="#4338ca" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Than ca voi -->
+    <path d="M 20 68 C 18 44, 42 38, 66 44 C 84 48, 92 60, 94 70 C 90 84, 70 90, 44 88 C 26 86, 20 78, 20 68 Z" fill="url(#cwBody)" stroke="#4338ca" stroke-width="1.8"/>
+    <path d="M 22 71 C 34 70, 56 72, 82 76 C 72 87, 48 89, 30 85 C 23 82, 21 76, 22 71 Z" fill="url(#cwBelly)"/>
+    <path d="M 28 76 Q 48 79 68 80 M 32 81 Q 48 84 62 84" fill="none" stroke="#fb7185" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Mat nham cuoi tit ^ -->
+    <path d="M 30 61 Q 35 54 40 61" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="42" cy="66" rx="5.5" ry="2.9" fill="#fb7185" opacity="0.9"/>
+    <path d="M 23 67 Q 30 74 38 69" fill="none" stroke="#312e81" stroke-width="2" stroke-linecap="round"/>
+
+    <g class="cw-fin">
+      <path d="M 54 74 C 50 86, 62 92, 66 82 C 66 77, 60 74, 54 74 Z" fill="#818cf8" stroke="#4338ca" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <path d="M 26 98 Q 26 90 36 90 Q 42 84 54 88 Q 66 83 76 90 Q 86 90 86 98 Z" fill="url(#cwCloud)"/>
+
+  <!-- Ban tay xoa lung -->
+  <g class="pet-hand">
+    <path d="M 54 38 C 54 31, 78 31, 78 38 C 78 42, 73 45, 66 45 C 59 45, 54 42, 54 38 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+  </g>
+
+  <!-- Tim bay ra tu voi phun -->
+  <g class="cw-h1">
+    <path d="M 34 22 C 34 18.5, 29 18.5, 29 22 C 29 25.5, 34 29, 34 29 C 34 29, 39 25.5, 39 22 C 39 18.5, 34 18.5, 34 22 Z" fill="#fb7185"/>
+  </g>
+  <g class="cw-h2">
+    <path d="M 50 16 C 50 13, 45.5 13, 45.5 16 C 45.5 19, 50 22, 50 22 C 50 22, 54.5 19, 54.5 16 C 54.5 13, 50 13, 50 16 Z" fill="#f472b6"/>
+  </g>
+  <g class="cw-h3">
+    <path d="M 65 20 C 65 17, 61 17, 61 20 C 61 23, 65 26, 65 26 C 65 26, 69 23, 69 20 C 69 17, 65 17, 65 20 Z" fill="#fda4af"/>
+  </g>
+</svg>

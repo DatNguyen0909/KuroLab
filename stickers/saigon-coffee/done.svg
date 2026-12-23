@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Chim Lac Ca Phe (done.svg) - Chuan Style Mau 1: an mung nang ly ca phe + hao quang Dong Son -->
+  <defs>
+    <linearGradient id="cdBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="cdCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="100%" stop-color="#f05a5b"/>
+    </linearGradient>
+    <linearGradient id="cdBeak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9e3d"/>
+      <stop offset="100%" stop-color="#e86f1c"/>
+    </linearGradient>
+    <linearGradient id="cdHat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="55%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#e2b44c"/>
+    </linearGradient>
+    <radialGradient id="cdSun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.5"/>
+      <stop offset="65%" stop-color="#ff8a80" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ff8a80" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .cd-hop { transform-origin: 60px 104px; animation: cdHop 1.2s ease-in-out infinite; }
+      .cd-spin { transform-origin: 60px 58px; animation: cdSpin 14s linear infinite; }
+      .cd-wing-l { transform-origin: 40px 72px; animation: cdFlapL 0.6s ease-in-out infinite alternate; }
+      .cd-wing-r { transform-origin: 76px 72px; animation: cdFlapR 0.6s ease-in-out infinite alternate; }
+      .cd-star { animation: cdStar 1.2s ease-in-out infinite alternate; }
+      @keyframes cdHop { 0%, 100% { transform: translateY(0) scale(1.03, 0.97); } 50% { transform: translateY(-7px) scale(0.97, 1.04); } }
+      @keyframes cdSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      @keyframes cdFlapL { 0% { transform: rotate(-10deg); } 100% { transform: rotate(14deg); } }
+      @keyframes cdFlapR { 0% { transform: rotate(10deg); } 100% { transform: rotate(-16deg); } }
+      @keyframes cdStar { 0% { opacity: 0.45; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1.22); } }
+    </style>
+  </defs>
+
+  <!-- Hao quang Mat Troi Dong Son -->
+  <circle cx="60" cy="58" r="48" fill="url(#cdSun)"/>
+  <g class="cd-spin" stroke="#fde047" stroke-width="1.6" stroke-linecap="round" opacity="0.55" fill="none">
+    <circle cx="60" cy="58" r="36" stroke-dasharray="4 4"/>
+    <path d="M 60 12 L 60 20 M 60 96 L 60 104 M 14 58 L 22 58 M 98 58 L 106 58 M 28 26 L 34 32 M 86 84 L 92 90 M 92 26 L 86 32 M 34 84 L 28 90"/>
+  </g>
+
+  <ellipse cx="60" cy="110" rx="34" ry="4.8" fill="#4e2a10" opacity="0.22"/>
+
+  <g class="cd-hop">
+    <!-- Duoi -->
+    <g stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M 79 81 L 96 68 Q 99 65 96 61 L 88 59 Q 84 59 82 64 L 76 75 Z" fill="url(#cdCoral)"/>
+      <path d="M 80 85 L 98 75 Q 102 72 98 68 L 91 67 L 78 78 Z" fill="url(#cdBody)"/>
+    </g>
+
+    <!-- Canh trai nang ly ca phe sua da an mung -->
+    <g class="cd-wing-l">
+      <path d="M 40 72 C 28 65, 20 69, 21 77 C 28 82, 38 81, 43 74 Z" fill="url(#cdBody)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+      <g transform="translate(4, 46)">
+        <path d="M 3 8 L 20 8 L 17.8 30 Q 11.5 33 5.2 30 Z" fill="#fffaf0" stroke="#5c3317" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 5 14 L 18 14 L 17 25 L 6 25 Z" fill="#6d3b17"/>
+        <path d="M 6 25 L 17 25 L 16.5 29.5 Q 11.5 31 6.5 29.5 Z" fill="#fef3c7"/>
+        <rect x="7.2" y="15.5" width="4" height="3.6" rx="0.8" fill="#ffffff" opacity="0.9"/>
+      </g>
+    </g>
+
+    <!-- Hai chan -->
+    <g fill="#f58220" stroke="#5c3317" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 50 96 L 42 100 L 46 102 L 42 105 L 52 102 L 55 98 Z"/>
+      <path d="M 66 97 L 60 103 L 64 104 L 62 108 L 71 103 L 73 98 Z"/>
+    </g>
+
+    <!-- Than + Dau -->
+    <path d="M 36 64 C 34 45, 44 33, 60 33 C 76 33, 85 45, 84 62 C 90 69, 91 81, 84 91 C 78 99, 68 101, 56 101 C 43 101, 34 92, 34 79 C 34 73, 35 68, 36 64 Z" fill="url(#cdBody)" stroke="#5c3317" stroke-width="2.3" stroke-linejoin="round"/>
+    <ellipse cx="54" cy="86" rx="15.5" ry="13" fill="#fff8e1"/>
+    <path d="M 38 49 Q 45 68 57 72 Q 70 69 79 51" fill="none" stroke="#f05a5b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Mat cuoi hanh phuc ^ ^ -->
+    <path d="M 41 55 Q 45 48 49 55" fill="none" stroke="#5c3317" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 59 56 Q 64 49 69 56" fill="none" stroke="#5c3317" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="42" cy="60" rx="4.2" ry="2.4" fill="#ff758f" opacity="0.9"/>
+    <ellipse cx="70" cy="61" rx="4.6" ry="2.6" fill="#ff758f" opacity="0.9"/>
+
+    <path d="M 55 57 C 50 53, 44 54, 38 56 C 31 59, 25 62, 22 66 C 28 65, 36 63, 44 62 C 51 62, 55 60, 55 57 Z" fill="url(#cdBeak)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Canh phai giang rong -->
+    <g class="cd-wing-r">
+      <path d="M 73 70 C 85 62, 95 66, 94 75 C 86 81, 76 80, 71 74 Z" fill="url(#cdBody)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Mao + Non La -->
+    <path d="M 68 30 C 75 18, 88 15, 95 10 C 95 18, 89 24, 80 26 C 88 26, 94 24, 99 21 C 96 30, 87 34, 76 32 Z" fill="url(#cdCoral)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="rotate(-10 57 34)">
+      <path d="M 21 44 L 58 14 L 95 44 Q 58 51 21 44 Z" fill="url(#cdHat)" stroke="#5c3317" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M 32 39 Q 58 44 84 39" fill="none" stroke="#c8922d" stroke-width="1.2" opacity="0.75"/>
+      <path d="M 31 40 Q 58 45 85 40" fill="none" stroke="#f05a5b" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="58" cy="14" r="2.3" fill="#f05a5b" stroke="#5c3317" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <path class="cd-star" d="M 16 18 L 18 23 L 23 25 L 18 27 L 16 32 L 14 27 L 9 25 L 14 23 Z" fill="#fde047"/>
+  <path class="cd-star" d="M 103 22 L 105 27 L 110 29 L 105 31 L 103 36 L 101 31 L 96 29 L 101 27 Z" fill="#ff8a80"/>
+</svg>

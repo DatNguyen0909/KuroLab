@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Gau truc Matcha (pet.svg) - Xoa dau nham tit mat ^ ^ om ly matcha giua bung -->
+  <defs>
+    <linearGradient id="mpeFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="mpeInk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <style>
+      .mpe-nuzzle { transform-origin: 60px 102px; animation: mpeNuzzle 1.15s ease-in-out infinite; }
+      .mpe-hand { transform-origin: 60px 16px; animation: mpeHand 1.15s ease-in-out infinite; }
+      .mpe-h1 { animation: mpeHeart 1.5s ease-out infinite; }
+      .mpe-h2 { animation: mpeHeart 1.5s ease-out 0.55s infinite; }
+      @keyframes mpeNuzzle { 0%, 100% { transform: rotate(-2deg) scaleY(0.98); } 50% { transform: rotate(2deg) translateY(3px) scale(1.04, 0.92); } }
+      @keyframes mpeHand { 0%, 100% { transform: translate(-5px, 0) rotate(-6deg); } 50% { transform: translate(5px, 4px) rotate(6deg); } }
+      @keyframes mpeHeart { 0% { opacity: 0; transform: translateY(6px) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px) scale(1.18); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="36" ry="4.8" fill="#365314" opacity="0.32"/>
+
+  <g class="mpe-nuzzle">
+    <ellipse cx="42" cy="101" rx="11.5" ry="6.8" fill="url(#mpeInk)" stroke="#0f172a" stroke-width="1.8"/>
+    <ellipse cx="78" cy="101" rx="11.5" ry="6.8" fill="url(#mpeInk)" stroke="#0f172a" stroke-width="1.8"/>
+    <ellipse cx="60" cy="86" rx="26" ry="20" fill="url(#mpeFur)" stroke="#1e293b" stroke-width="2.2"/>
+
+    <circle cx="31" cy="34" r="10.5" fill="url(#mpeInk)" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="89" cy="34" r="10.5" fill="url(#mpeInk)" stroke="#0f172a" stroke-width="2"/>
+    <ellipse cx="60" cy="52" rx="29" ry="24" fill="url(#mpeFur)" stroke="#1e293b" stroke-width="2.2"/>
+    <ellipse cx="45" cy="53" rx="9" ry="9.8" transform="rotate(-14 45 53)" fill="url(#mpeInk)"/>
+    <ellipse cx="75" cy="53" rx="9" ry="9.8" transform="rotate(14 75 53)" fill="url(#mpeInk)"/>
+    <path d="M 40 54 Q 45 48 50 54" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 70 54 Q 75 48 80 54" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="35" cy="62" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.92"/>
+    <ellipse cx="85" cy="62" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.92"/>
+    <ellipse cx="60" cy="59" rx="3.8" ry="2.4" fill="#1e293b"/>
+    <path d="M 54 63.5 Q 57 67 60 63.5 Q 63 67 66 63.5" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+
+    <path d="M 47 75 L 73 75 L 70 98 Q 60 101 50 98 Z" fill="#84cc16" stroke="#365314" stroke-width="1.9" stroke-linejoin="round"/>
+    <rect x="48" y="75" width="24" height="5.5" fill="#fefce8"/>
+    <ellipse cx="44" cy="86" rx="9" ry="6.2" transform="rotate(14 44 86)" fill="url(#mpeInk)" stroke="#0f172a" stroke-width="1.8"/>
+    <ellipse cx="76" cy="86" rx="9" ry="6.2" transform="rotate(-14 76 86)" fill="url(#mpeInk)" stroke="#0f172a" stroke-width="1.8"/>
+  </g>
+
+  <g class="mpe-hand">
+    <path d="M 44 18 C 44 11, 76 11, 76 18 C 76 23, 69 26, 60 26 C 51 26, 44 23, 44 18 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+  </g>
+
+  <g class="mpe-h1">
+    <path d="M 15 36 C 15 32.5, 10 32.5, 10 36 C 10 39.5, 15 43, 15 43 C 15 43, 20 39.5, 20 36 C 20 32.5, 15 32.5, 15 36 Z" fill="#ff758f"/>
+  </g>
+  <g class="mpe-h2">
+    <path d="M 101 40 C 101 36.5, 96 36.5, 96 40 C 96 43.5, 101 47, 101 47 C 101 47, 106 43.5, 106 40 C 106 36.5, 101 36.5, 101 40 Z" fill="#a3e635"/>
+  </g>
+  <text x="86" y="102" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="800" fill="#bef264">mlem~</text>
+</svg>

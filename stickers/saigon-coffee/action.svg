@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 95" width="260" height="95">
+  <!-- Chim Lac Ca Phe (action.svg) - Pho Co Ha Noi (tuong vang, mai ngoi do, cua chop xanh, ghe nhua via he)
+       Kich ban 3 nhip muot 8s: Bay cong doc Pho Co -> Dap ghe via he uong phin va rit dieu cay -> Bay di muot -->
+  <defs>
+    <clipPath id="clStageClip">
+      <rect x="0" y="0" width="260" height="71" rx="8"/>
+    </clipPath>
+    <linearGradient id="clSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#451a14" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#9a3412" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="clWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="clWall2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="clRoof" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="clBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="clCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="100%" stop-color="#f05a5b"/>
+    </linearGradient>
+    <linearGradient id="clHat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="100%" stop-color="#e2b44c"/>
+    </linearGradient>
+    <style>
+      .cl-lan-a { transform-origin: 48px 14px; animation: clLanSway 3.1s ease-in-out infinite alternate; }
+      .cl-lan-b { transform-origin: 128px 16px; animation: clLanSway 2.7s ease-in-out -1.1s infinite alternate; }
+      .cl-lan-c { transform-origin: 214px 13px; animation: clLanSway 3.3s ease-in-out -0.6s infinite alternate; }
+
+      .cl-actor { animation: clJourney 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .cl-wing { transform-origin: 24px 52px; animation: clWingCycle 8s ease-in-out infinite; }
+      .cl-head-act { transform-origin: 31px 44px; animation: clHeadAct 8s ease-in-out infinite; }
+      .cl-act-open { animation: clActEyeOpen 8s infinite; }
+      .cl-act-chill { animation: clActEyeChill 8s infinite; opacity: 0; }
+
+      .cl-s-pipe { transform-origin: 176px 68px; animation: clStagePipe 8s ease-in-out infinite; }
+      .cl-s-ember { animation: clStageEmber 8s ease-in-out infinite; opacity: 0; }
+      .cl-s-r1 { animation: clSRing1 8s ease-out infinite; opacity: 0; }
+      .cl-s-r2 { animation: clSRing2 8s ease-out infinite; opacity: 0; }
+      .cl-s-r3 { animation: clSRing3 8s ease-out infinite; opacity: 0; }
+      .cl-s-steam { animation: clSSteam 2.4s ease-in-out infinite alternate; }
+
+      @keyframes clLanSway { 0% { transform: rotate(-6deg); } 100% { transform: rotate(6deg); } }
+      @keyframes clJourney {
+        0% { transform: translate(-42px, -16px) rotate(6deg); opacity: 0; }
+        7% { opacity: 1; }
+        16% { transform: translate(52px, -22px) rotate(-4deg); opacity: 1; }
+        26% { transform: translate(112px, 5px) rotate(0deg); opacity: 1; }
+        76% { transform: translate(112px, 5px) rotate(0deg); opacity: 1; }
+        88% { transform: translate(186px, -18px) rotate(-10deg); opacity: 1; }
+        97%, 100% { transform: translate(242px, -26px) rotate(-6deg); opacity: 0; }
+      }
+      @keyframes clWingCycle {
+        0%, 6%, 12%, 18%, 24% { transform: rotate(-28deg) scaleY(0.86); }
+        3%, 9%, 15%, 21% { transform: rotate(22deg) scaleY(1.05); }
+        27%, 75% { transform: rotate(4deg) scaleY(1); }
+        79%, 85%, 91%, 97% { transform: rotate(-28deg) scaleY(0.86); }
+        82%, 88%, 94% { transform: rotate(22deg) scaleY(1.05); }
+      }
+      @keyframes clHeadAct {
+        0%, 28%, 100% { transform: rotate(0deg); }
+        34%, 44% { transform: rotate(16deg) translate(3px, 3px); }
+        50%, 60% { transform: rotate(9deg) translate(2px, 1px); }
+        64%, 74% { transform: rotate(-12deg) translate(-2px, -2px); }
+        78% { transform: rotate(0deg); }
+      }
+      @keyframes clActEyeOpen { 0%, 61%, 77%, 100% { opacity: 1; } 63%, 75% { opacity: 0; } }
+      @keyframes clActEyeChill { 0%, 61%, 77%, 100% { opacity: 0; } 63%, 75% { opacity: 1; } }
+      @keyframes clStagePipe {
+        0%, 46%, 76%, 100% { transform: rotate(0deg) translate(0, 0); }
+        51%, 61% { transform: rotate(-24deg) translate(-11px, -7px); }
+        66%, 73% { transform: rotate(-6deg) translate(-3px, -2px); }
+      }
+      @keyframes clStageEmber {
+        0%, 50%, 64%, 100% { opacity: 0; transform: scale(0.5); }
+        54%, 60% { opacity: 1; transform: scale(1.25); }
+      }
+      @keyframes clSRing1 {
+        0%, 62%, 85%, 100% { opacity: 0; transform: translate(0, 0) scale(0.35); }
+        68% { opacity: 0.95; transform: translate(6px, -12px) scale(0.9); }
+        82% { opacity: 0; transform: translate(14px, -28px) scale(1.45); }
+      }
+      @keyframes clSRing2 {
+        0%, 65%, 88%, 100% { opacity: 0; transform: translate(0, 0) scale(0.35); }
+        71% { opacity: 0.9; transform: translate(11px, -15px) scale(0.95); }
+        86% { opacity: 0; transform: translate(20px, -32px) scale(1.55); }
+      }
+      @keyframes clSRing3 {
+        0%, 68%, 92%, 100% { opacity: 0; transform: translate(0, 0) scale(0.35); }
+        74% { opacity: 0.85; transform: translate(4px, -16px) scale(0.9); }
+        90% { opacity: 0; transform: translate(10px, -34px) scale(1.45); }
+      }
+      @keyframes clSSteam { 0% { opacity: 0.25; transform: translateY(2px); } 100% { opacity: 0.78; transform: translateY(-4px); } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clStageClip)">
+    <g transform="translate(0, -14)">
+    <!-- Bau troi hoang hon Ha Noi -->
+    <rect x="0" y="14" width="260" height="71" rx="8" fill="url(#clSky)"/>
+
+    <!-- Day nha Pho Co Ha Noi (tuong vang + mai ngoi do + cua chop xanh) -->
+    <g opacity="0.88">
+      <!-- Nha co 1 (trai): tuong vang + mai ngoi + cua chop xanh -->
+      <rect x="6" y="34" width="44" height="45" fill="url(#clWall)" stroke="#5c3317" stroke-width="1.2"/>
+      <polygon points="3,34 28,21 53,34" fill="url(#clRoof)" stroke="#5c3317" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Cua so chop xanh Ha Noi -->
+      <rect x="13" y="42" width="11" height="14" rx="5.5" fill="#15803d" stroke="#5c3317" stroke-width="1"/>
+      <line x1="18.5" y1="42" x2="18.5" y2="56" stroke="#fde68a" stroke-width="0.8"/>
+      <rect x="31" y="42" width="11" height="14" rx="5.5" fill="#15803d" stroke="#5c3317" stroke-width="1"/>
+      <line x1="36.5" y1="42" x2="36.5" y2="56" stroke="#fde68a" stroke-width="0.8"/>
+      <!-- Cua go tang tret -->
+      <rect x="18" y="61" width="18" height="18" rx="1" fill="#78350f" stroke="#5c3317" stroke-width="1"/>
+
+      <!-- Nha co 2 (giua trai): mai ngói rêu phong + ban cong vom -->
+      <rect x="50" y="28" width="52" height="51" fill="url(#clWall2)" stroke="#5c3317" stroke-width="1.2"/>
+      <polygon points="48,28 76,17 104,28" fill="url(#clRoof)" stroke="#5c3317" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Co do sao vang nho treo ban cong Ha Noi -->
+      <line x1="56" y1="36" x2="64" y2="29" stroke="#5c3317" stroke-width="1"/>
+      <rect x="61" y="25" width="9" height="6" rx="0.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.6"/>
+      <circle cx="65.5" cy="28" r="1.2" fill="#fde047"/>
+      <!-- Cua vom + cua chop xanh -->
+      <rect x="61" y="40" width="12" height="15" rx="6" fill="#166534" stroke="#5c3317" stroke-width="1"/>
+      <rect x="81" y="40" width="12" height="15" rx="6" fill="#166534" stroke="#5c3317" stroke-width="1"/>
+      <rect x="57" y="55" width="40" height="3" fill="#5c3317" opacity="0.55"/>
+      <!-- Bien hieu HA NOI pho co -->
+      <rect x="60" y="62" width="32" height="10" rx="2" fill="#1d4ed8" stroke="#fef08a" stroke-width="0.9"/>
+      <text x="76" y="69.2" font-family="Segoe UI, sans-serif" font-size="5.5" font-weight="800" fill="#ffffff" text-anchor="middle">HÀ NỘI</text>
+
+      <!-- Tan cay xanh ven pho co (giua) -->
+      <circle cx="116" cy="54" r="14" fill="#15803d" opacity="0.88"/>
+      <circle cx="128" cy="48" r="12" fill="#16a34a" opacity="0.85"/>
+      <circle cx="136" cy="56" r="11" fill="#15803d" opacity="0.82"/>
+      <rect x="122" y="58" width="5" height="21" fill="#5c3317"/>
+
+      <!-- Nha co 3 (phai - quan ca phe Pho Co) -->
+      <rect x="150" y="30" width="104" height="49" fill="url(#clWall)" stroke="#5c3317" stroke-width="1.2"/>
+      <polygon points="146,30 202,16 258,30" fill="url(#clRoof)" stroke="#5c3317" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Cua chop xanh tang 2 -->
+      <rect x="162" y="37" width="11" height="13" rx="1.5" fill="#15803d" stroke="#5c3317" stroke-width="1"/>
+      <rect x="232" y="37" width="11" height="13" rx="1.5" fill="#15803d" stroke="#5c3317" stroke-width="1"/>
+      <!-- Bien quan Ca Phe Pho Co -->
+      <rect x="180" y="35" width="46" height="13" rx="2.5" fill="#7f1d1d" stroke="#fde047" stroke-width="1.1"/>
+      <text x="203" y="43.8" font-family="Segoe UI, sans-serif" font-size="6.4" font-weight="800" fill="#fef08a" text-anchor="middle">PHỐ CỔ</text>
+      <!-- Mai hien ke soc do-kem quan via he -->
+      <path d="M 154 52 L 250 52 L 246 58 L 158 58 Z" fill="#ef4444" stroke="#5c3317" stroke-width="1"/>
+      <path d="M 170 52 L 170 58 M 186 52 L 186 58 M 202 52 L 202 58 M 218 52 L 218 58 M 234 52 L 234 58" stroke="#fef3c7" stroke-width="3"/>
+    </g>
+
+    <!-- Day den long vang-do giang ngang pho co -->
+    <path d="M 0 10 Q 65 21 130 12 T 260 10" fill="none" stroke="#5c3317" stroke-width="1.3" opacity="0.8"/>
+    <g class="cl-lan-a">
+      <line x1="48" y1="14" x2="48" y2="18" stroke="#fde047" stroke-width="1.1"/>
+      <ellipse cx="48" cy="23" rx="5" ry="6" fill="url(#clCoral)" stroke="#5c3317" stroke-width="1.2"/>
+    </g>
+    <g class="cl-lan-b">
+      <line x1="128" y1="15" x2="128" y2="19" stroke="#fde047" stroke-width="1.1"/>
+      <ellipse cx="128" cy="24" rx="4.8" ry="5.8" fill="url(#clCoral)" stroke="#5c3317" stroke-width="1.2"/>
+    </g>
+    <g class="cl-lan-c">
+      <line x1="214" y1="13" x2="214" y2="17" stroke="#fde047" stroke-width="1.1"/>
+      <ellipse cx="214" cy="22" rx="5" ry="6" fill="url(#clCoral)" stroke="#5c3317" stroke-width="1.2"/>
+    </g>
+
+    <!-- Via he lat gach Ha Noi -->
+    <rect x="0" y="79" width="260" height="16" fill="#44403c"/>
+    <line x1="0" y1="79" x2="260" y2="79" stroke="#d6d3d1" stroke-width="1.4" opacity="0.65"/>
+    <path d="M 28 79 L 22 95 M 68 79 L 62 95 M 108 79 L 102 95 M 148 79 L 142 95 M 188 79 L 182 95 M 228 79 L 222 95" stroke="#292524" stroke-width="1" opacity="0.5"/>
+
+    <!-- Ghe nhua xanh via he Ha Noi (cho Chim Lac dap xuong) -->
+    <g transform="translate(132, 71)">
+      <rect x="0" y="0" width="16" height="4" rx="1.2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+      <path d="M 2 4 L 1 13 M 14 4 L 15 13" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Ban nhua / go via he Ha Noi ben phai -->
+    <g>
+      <rect x="174" y="64" width="60" height="5" rx="2" fill="#b45309" stroke="#5c3317" stroke-width="1.4"/>
+      <rect x="181" y="69" width="4" height="15" fill="#78350f" stroke="#5c3317" stroke-width="1.1"/>
+      <rect x="223" y="69" width="4" height="15" fill="#78350f" stroke="#5c3317" stroke-width="1.1"/>
+      <!-- Ly ca phe phin tren ban -->
+      <g transform="translate(193, 41)">
+        <g class="cl-s-steam" fill="none" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round">
+          <path d="M 6 -1 Q 4 -5 7 -9"/>
+          <path d="M 11 0 Q 13 -4 10 -8"/>
+        </g>
+        <path d="M 2 9 L 15 9 L 13.5 23 L 3.5 23 Z" fill="#fffaf0" stroke="#5c3317" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M 3.6 13.5 L 13.4 13.5 L 12.8 19.5 L 4.2 19.5 Z" fill="#6d3b17"/>
+        <path d="M 4.2 19.5 L 12.8 19.5 L 12.5 22.4 L 4.5 22.4 Z" fill="#fef3c7"/>
+        <ellipse cx="8.5" cy="9" rx="8.2" ry="1.8" fill="#d1d5db" stroke="#5c3317" stroke-width="1.2"/>
+        <rect x="3.5" y="2.2" width="10" height="6.8" rx="1" fill="#cbd5e1" stroke="#5c3317" stroke-width="1.3"/>
+      </g>
+      <!-- Coc tra da nho dac trung Ha Noi -->
+      <g transform="translate(215, 51)">
+        <path d="M 1 2 L 11 2 L 9.8 13 L 2.2 13 Z" fill="#fef08a" fill-opacity="0.82" stroke="#5c3317" stroke-width="1.2"/>
+        <rect x="3.5" y="4" width="3" height="3" rx="0.5" fill="#ffffff" opacity="0.85"/>
+      </g>
+    </g>
+
+    <!-- Dieu cay tre tua canh ban -->
+    <g class="cl-s-pipe">
+      <g transform="rotate(14 176 66)">
+        <rect x="173" y="48" width="5.8" height="31" rx="2.2" fill="#a4b84b" stroke="#5c3317" stroke-width="1.4"/>
+        <line x1="173" y1="59" x2="178.8" y2="59" stroke="#5c3317" stroke-width="1.2"/>
+        <line x1="173" y1="69" x2="178.8" y2="69" stroke="#5c3317" stroke-width="1.2"/>
+        <path d="M 178.8 67 L 183.5 64 L 185 66.5 L 178.8 70 Z" fill="#8fa33b" stroke="#5c3317" stroke-width="1.2"/>
+        <g class="cl-s-ember">
+          <circle cx="184.5" cy="64.8" r="2.8" fill="#ff758f" opacity="0.65"/>
+          <circle cx="184.5" cy="64.8" r="1.4" fill="#ef4444"/>
+          <circle cx="184.2" cy="64.5" r="0.7" fill="#fef08a"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 3 Vong khoi O-ring bay len tren pho co -->
+    <g class="cl-s-r1">
+      <ellipse cx="164" cy="44" rx="4.5" ry="2.6" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+      <ellipse cx="164" cy="44" rx="4.5" ry="2.6" fill="none" stroke="#5c3317" stroke-width="1.1"/>
+    </g>
+    <g class="cl-s-r2">
+      <ellipse cx="170" cy="40" rx="5.8" ry="3.2" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+      <ellipse cx="170" cy="40" rx="5.8" ry="3.2" fill="none" stroke="#5c3317" stroke-width="1.1"/>
+    </g>
+    <g class="cl-s-r3">
+      <ellipse cx="160" cy="38" rx="4.8" ry="2.7" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+      <ellipse cx="160" cy="38" rx="4.8" ry="2.7" fill="none" stroke="#5c3317" stroke-width="1"/>
+    </g>
+
+    <!-- Chim Lac Mau 1 doi Non La bay doc Pho Co -> dap ghe via he -> uong cf va hut thuoc lao -> bay di -->
+    <g class="cl-actor">
+      <path d="M 15 58 L 4 50 Q 2 47 6 45 L 12 46 L 19 54 Z" fill="url(#clCoral)" stroke="#5c3317" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 15 61 L 3 56 Q 1 53 6 51 L 12 52 L 19 58 Z" fill="url(#clBody)" stroke="#5c3317" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 24 68 L 22 73 M 31 68 L 32 73" stroke="#5c3317" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="28" cy="57" rx="13.5" ry="12" fill="url(#clBody)" stroke="#5c3317" stroke-width="1.7"/>
+      <ellipse cx="30" cy="60" rx="8" ry="7.2" fill="#fff8e1"/>
+
+      <g class="cl-head-act">
+        <ellipse cx="30" cy="45" rx="11.5" ry="10.2" fill="url(#clBody)" stroke="#5c3317" stroke-width="1.7"/>
+        <ellipse cx="34" cy="48.5" rx="2.8" ry="1.6" fill="#ff758f" opacity="0.85"/>
+        <g class="cl-act-open">
+          <ellipse cx="34" cy="44.5" rx="2.7" ry="3.1" fill="#4a2511"/>
+          <circle cx="33.1" cy="43.3" r="1.1" fill="#ffffff"/>
+        </g>
+        <g class="cl-act-chill" fill="none" stroke="#5c3317" stroke-width="1.8" stroke-linecap="round">
+          <path d="M 31 45 Q 34 42 37 45"/>
+        </g>
+        <path d="M 39 44 C 44 43.5, 49 45, 51 47.5 C 47 48.5, 42 48, 39 46.5 Z" fill="#ff9e3d" stroke="#5c3317" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M 24 35 C 18 28, 10 27, 8 24 C 9 30, 14 33, 21 37 Z" fill="url(#clCoral)" stroke="#5c3317" stroke-width="1.5" stroke-linejoin="round"/>
+        <g transform="rotate(8 30 35)">
+          <path d="M 14 40 L 30 26 L 46 40 Q 30 44 14 40 Z" fill="url(#clHat)" stroke="#5c3317" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M 19 38 Q 30 41 41 38" fill="none" stroke="#f05a5b" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <g class="cl-wing">
+        <path d="M 23 53 C 13 48, 9 57, 19 62 C 25 63, 28 58, 23 53 Z" fill="url(#clBody)" stroke="#5c3317" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>
+    </g>
+    </g>
+  </g>
+</svg>

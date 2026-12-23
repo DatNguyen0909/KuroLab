@@ -150,6 +150,24 @@ const THEME_BG = {
         glow('84%', '16%', '50%', '44%', 'rgba(250,204,21,0.30)'),
         glow('18%', '86%', '54%', '46%', 'rgba(6,182,212,0.36)'),
         'linear-gradient(160deg, #082f3c 0%, #06202b 55%, #031118 100%)'
+    ].join(', '),
+    'onsen-capybara': [
+        stars('rgba(254,215,170,0.65)', 260),
+        glow('82%', '18%', '48%', '42%', 'rgba(251,146,60,0.30)'),
+        glow('16%', '86%', '52%', '46%', 'rgba(56,189,248,0.22)'),
+        'linear-gradient(160deg, #271a12 0%, #19120d 55%, #0f0a07 100%)'
+    ].join(', '),
+    'matcha-panda': [
+        stars('rgba(217,249,157,0.65)', 250),
+        glow('84%', '16%', '48%', '42%', 'rgba(132,204,22,0.28)'),
+        glow('16%', '86%', '50%', '46%', 'rgba(74,222,128,0.24)'),
+        'linear-gradient(160deg, #122410 0%, #0b180b 55%, #060e06 100%)'
+    ].join(', '),
+    'saigon-coffee': [
+        stars('rgba(253,230,138,0.72)', 250),
+        glow('80%', '18%', '48%', '44%', 'rgba(245,158,11,0.34)'),
+        glow('18%', '84%', '52%', '46%', 'rgba(251,113,133,0.28)'),
+        'linear-gradient(160deg, #2a1412 0%, #1a0d0b 55%, #0e0706 100%)'
     ].join(', ')
 };
 
@@ -174,7 +192,10 @@ const THEME_PANEL = {
     'halloween-pumpkin': 'rgba(24, 10, 32, 0.82)',
     'midautumn-carp': 'rgba(30, 14, 12, 0.82)',
     'valentine-cupid': 'rgba(34, 12, 22, 0.80)',
-    'summer-corgi': 'rgba(8, 30, 38, 0.80)'
+    'summer-corgi': 'rgba(8, 30, 38, 0.80)',
+    'onsen-capybara': 'rgba(32, 20, 14, 0.80)',
+    'matcha-panda': 'rgba(16, 30, 14, 0.80)',
+    'saigon-coffee': 'rgba(34, 16, 14, 0.82)'
 };
 
 const THEME_BG_LIGHT = {
@@ -313,6 +334,24 @@ const THEME_BG_LIGHT = {
         glow('85%', '15%', '48%', '42%', 'rgba(250,204,21,0.32)'),
         glow('15%', '86%', '52%', '44%', 'rgba(34,211,238,0.30)'),
         'linear-gradient(145deg, #ffffff 0%, #f7feff 48%, #fefce8 100%)'
+    ].join(', '),
+    'onsen-capybara': [
+        stars('rgba(234,88,12,0.26)', 250),
+        glow('84%', '16%', '48%', '42%', 'rgba(251,146,60,0.30)'),
+        glow('16%', '86%', '50%', '44%', 'rgba(56,189,248,0.22)'),
+        'linear-gradient(145deg, #fffdf9 0%, #fff7ed 50%, #fef3c7 100%)'
+    ].join(', '),
+    'matcha-panda': [
+        stars('rgba(101,163,13,0.28)', 250),
+        glow('84%', '16%', '48%', '42%', 'rgba(132,204,22,0.30)'),
+        glow('16%', '86%', '50%', '44%', 'rgba(163,230,53,0.24)'),
+        'linear-gradient(145deg, #ffffff 0%, #f7fee7 50%, #ecfccb 100%)'
+    ].join(', '),
+    'saigon-coffee': [
+        stars('rgba(225,29,72,0.22)', 250),
+        glow('84%', '16%', '48%', '42%', 'rgba(245,158,11,0.32)'),
+        glow('16%', '86%', '50%', '44%', 'rgba(251,113,133,0.24)'),
+        'linear-gradient(145deg, #fffdf9 0%, #fff7ed 50%, #ffe4e6 100%)'
     ].join(', ')
 };
 
@@ -337,5 +376,8 @@ const THEME_PANEL_LIGHT = {
     'halloween-pumpkin': 'rgba(255, 255, 255, 0.88)',
     'midautumn-carp': 'rgba(255, 255, 255, 0.88)',
     'valentine-cupid': 'rgba(255, 255, 255, 0.88)',
-    'summer-corgi': 'rgba(255, 255, 255, 0.88)'
+    'summer-corgi': 'rgba(255, 255, 255, 0.88)',
+    'onsen-capybara': 'rgba(255, 252, 246, 0.88)',
+    'matcha-panda': 'rgba(250, 255, 245, 0.88)',
+    'saigon-coffee': 'rgba(255, 252, 245, 0.88)'
 };

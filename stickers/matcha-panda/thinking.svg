@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Gau truc Matcha (thinking.svg) - Mat xanh sang liec len suy tu -->
+  <defs>
+    <linearGradient id="mkFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="mkInk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <style>
+      .mk-head { transform-origin: 60px 72px; animation: mkTilt 3s ease-in-out infinite; }
+      .mk-dot { animation: mkFloat 2.2s ease-out infinite; }
+      .mk-dot2 { animation: mkFloat 2.2s ease-out 0.7s infinite; }
+      @keyframes mkTilt { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(4deg); } }
+      @keyframes mkFloat { 0% { opacity: 0; transform: translateY(4px) scale(0.6); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px) scale(1.1); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="36" ry="4.8" fill="#365314" opacity="0.32"/>
+  <ellipse cx="42" cy="101" rx="11.5" ry="6.8" fill="url(#mkInk)" stroke="#0f172a" stroke-width="1.8"/>
+  <ellipse cx="78" cy="101" rx="11.5" ry="6.8" fill="url(#mkInk)" stroke="#0f172a" stroke-width="1.8"/>
+  <ellipse cx="60" cy="86" rx="26" ry="20" fill="url(#mkFur)" stroke="#1e293b" stroke-width="2.2"/>
+
+  <g class="mk-head">
+    <circle cx="32" cy="31" r="10.5" fill="url(#mkInk)" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="88" cy="31" r="10.5" fill="url(#mkInk)" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 60 25 C 55 14, 44 13, 42 19 C 47 23, 54 24, 60 25 Z" fill="#84cc16" stroke="#365314" stroke-width="1.6"/>
+    <path d="M 60 25 C 65 13, 76 12, 78 19 C 73 23, 66 24, 60 25 Z" fill="#a3e635" stroke="#365314" stroke-width="1.6"/>
+    <ellipse cx="60" cy="50" rx="29" ry="24.5" fill="url(#mkFur)" stroke="#1e293b" stroke-width="2.2"/>
+    <ellipse cx="45" cy="51" rx="9" ry="10.2" transform="rotate(-14 45 51)" fill="url(#mkInk)"/>
+    <ellipse cx="75" cy="51" rx="9" ry="10.2" transform="rotate(14 75 51)" fill="url(#mkInk)"/>
+    <circle cx="46" cy="49" r="4.5" fill="#ffffff"/>
+    <circle cx="47.5" cy="48.2" r="2.5" fill="#3f6212"/>
+    <circle cx="74" cy="49" r="4.5" fill="#ffffff"/>
+    <circle cx="75.5" cy="48.2" r="2.5" fill="#3f6212"/>
+    <ellipse cx="60" cy="57" rx="3.8" ry="2.5" fill="#1e293b"/>
+    <path d="M 55 62.5 Q 60 60.5 65 62.5" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <path d="M 47 73 L 73 73 L 70 98 Q 60 101 50 98 Z" fill="#65a30d" stroke="#365314" stroke-width="1.9" stroke-linejoin="round"/>
+  <rect x="48" y="73" width="24" height="5.5" fill="#fefce8"/>
+  <ellipse cx="44" cy="76" rx="9" ry="6" transform="rotate(-24 44 76)" fill="url(#mkInk)" stroke="#0f172a" stroke-width="1.8"/>
+  <ellipse cx="76" cy="86" rx="9" ry="6.2" transform="rotate(-14 76 86)" fill="url(#mkInk)" stroke="#0f172a" stroke-width="1.8"/>
+
+  <circle class="mk-dot" cx="95" cy="34" r="4.5" fill="#bef264" stroke="#365314" stroke-width="1.5"/>
+  <circle class="mk-dot2" cx="104" cy="22" r="6.5" fill="#ecfccb" stroke="#365314" stroke-width="1.6"/>
+</svg>

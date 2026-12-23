@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="santaRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="carrotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <style>
+      /* Xoa dau (Pet): Nguoi Tuyet do mat tan chay tim - than tuyet mem tan nhe ra vung tuyet lap lanh tim hong */
+      .sm-melt { transform-origin: 60px 106px; animation: smMeltJoy 1.3s ease-in-out infinite; }
+      .sm-puddle { transform-origin: 60px 107px; animation: smPuddlePulse 1.3s ease-in-out infinite; }
+      .pet-hand { transform-origin: 60px 18px; animation: handPat 1.3s ease-in-out infinite; }
+      .h1 { animation: hRise 1.5s ease-out infinite; }
+      .h2 { animation: hRise 1.5s ease-out 0.55s infinite; }
+      .h3 { animation: hRise 1.5s ease-out 1.05s infinite; }
+
+      @keyframes smMeltJoy {
+        0%, 100% { transform: scale(1.02, 0.96); }
+        50% { transform: scale(1.12, 0.86) translateY(2px); }
+      }
+      @keyframes smPuddlePulse {
+        0%, 100% { transform: scaleX(0.95); }
+        50% { transform: scaleX(1.16); }
+      }
+      @keyframes handPat {
+        0%, 100% { transform: translate(-4px, 0) rotate(-5deg); }
+        50% { transform: translate(5px, 6px) rotate(5deg); }
+      }
+      @keyframes hRise {
+        0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-22px) scale(1.15); }
+      }
+    </style>
+  </defs>
+
+  <!-- Vung nuoc tuyet tan chay lap lanh -->
+  <ellipse class="sm-puddle" cx="60" cy="107" rx="38" ry="7.5" fill="#7dd3fc" opacity="0.72"/>
+  <ellipse class="sm-puddle" cx="60" cy="107" rx="28" ry="4.5" fill="#e0f2fe" opacity="0.9"/>
+
+  <g class="sm-melt">
+    <g stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M 38 76 L 20 62"/>
+      <path d="M 82 76 L 100 62"/>
+    </g>
+
+    <circle cx="60" cy="84" r="24" fill="url(#snowGrad)" stroke="#7dd3fc" stroke-width="1.2"/>
+    <circle cx="60" cy="78" r="2.5" fill="#1e293b"/>
+    <circle cx="60" cy="88" r="2.5" fill="#1e293b"/>
+
+    <circle cx="60" cy="53" r="20" fill="url(#snowGrad)" stroke="#7dd3fc" stroke-width="1.2"/>
+
+    <!-- Khan quang do vang -->
+    <path d="M 41 65 Q 60 73 79 65 Q 81 71 76 73 Q 60 79 44 73 Q 39 71 41 65 Z" fill="url(#santaRed)"/>
+    <path d="M 47 70 L 42 89 L 51 90 L 53 72 Z" fill="url(#santaRed)"/>
+    <path d="M 43 84 L 51 85" stroke="#facc15" stroke-width="2.2"/>
+
+    <!-- Ma do ruc tan chay -->
+    <ellipse cx="44" cy="58" rx="6" ry="3.4" fill="#fb7185" opacity="0.95"/>
+    <ellipse cx="76" cy="58" rx="6" ry="3.4" fill="#fb7185" opacity="0.95"/>
+
+    <!-- Mat cuoi hanh phuc ^ ^ -->
+    <path d="M 46 52 Q 51 45 56 52" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 64 52 Q 69 45 74 52" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 52 60 Q 60 67 68 60" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 59 54 L 73 57 L 59 59 Z" fill="url(#carrotGrad)" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/>
+
+    <!-- Mu Noel -->
+    <path d="M 39 41 Q 56 15 84 29 Q 92 34 90 45 Q 77 35 76 41 Z" fill="url(#santaRed)"/>
+    <rect x="37" y="36" width="46" height="9" rx="4.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <circle cx="90" cy="45" r="6.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+
+  <g class="pet-hand">
+    <path d="M 46 21 C 46 14, 74 14, 74 21 C 74 26, 68 29, 60 29 C 52 29, 46 26, 46 21 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+  </g>
+
+  <g class="h1">
+    <path d="M 22 38 C 22 34.5, 17 34.5, 17 38 C 17 41.5, 22 45, 22 45 C 22 45, 27 41.5, 27 38 C 27 34.5, 22 34.5, 22 38 Z" fill="#fb7185"/>
+  </g>
+  <g class="h2">
+    <path d="M 98 34 C 98 30.5, 93 30.5, 93 34 C 93 37.5, 98 41, 98 41 C 98 41, 103 37.5, 103 34 C 103 30.5, 98 30.5, 98 34 Z" fill="#f43f5e"/>
+  </g>
+  <g class="h3">
+    <text x="6" y="96" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#bae6fd">melt~</text>
+  </g>
+</svg>

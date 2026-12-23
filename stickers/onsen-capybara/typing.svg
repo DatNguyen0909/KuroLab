@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Capybara Onsen (typing.svg) - Ngoi TRONG chau nuoc, 2 tay go nhip len thanh bon go -->
+  <defs>
+    <linearGradient id="octFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c99e70"/>
+      <stop offset="100%" stop-color="#9e6f45"/>
+    </linearGradient>
+    <linearGradient id="octWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d49c66"/>
+      <stop offset="100%" stop-color="#8f592c"/>
+    </linearGradient>
+    <style>
+      .oct-bob { transform-origin: 60px 84px; animation: octBob 0.42s ease-in-out infinite alternate; }
+      .oct-paw-l { animation: octTap 0.3s ease-in-out infinite alternate; }
+      .oct-paw-r { animation: octTap 0.3s ease-in-out 0.15s infinite alternate; }
+      .oct-yuzu { transform-origin: 60px 28px; animation: octYuzu 0.42s ease-in-out infinite alternate; }
+      @keyframes octBob { 0% { transform: translateY(0); } 100% { transform: translateY(-2.5px); } }
+      @keyframes octTap { 0% { transform: translateY(0); } 100% { transform: translateY(-4.5px); } }
+      @keyframes octYuzu { 0% { transform: translateY(0) rotate(-4deg); } 100% { transform: translateY(-3.5px) rotate(4deg); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="42" ry="4.8" fill="#3a2010" opacity="0.28"/>
+
+  <!-- 1. Mat nuoc sau -->
+  <ellipse cx="60" cy="80" rx="44" ry="11" fill="#7c4a24" stroke="#4a2b14" stroke-width="2.2"/>
+  <ellipse cx="60" cy="80" rx="41" ry="8.8" fill="#7dd3fc"/>
+
+  <!-- 2. Capybara ngoi TRONG nuoc -->
+  <g class="oct-bob">
+    <ellipse cx="60" cy="82" rx="28" ry="15" fill="url(#octFur)" stroke="#4a2b14" stroke-width="2.1"/>
+    <ellipse cx="33" cy="52" rx="5.2" ry="6.5" transform="rotate(-14 33 52)" fill="#7d5230" stroke="#4a2b14" stroke-width="2"/>
+    <ellipse cx="87" cy="52" rx="5.2" ry="6.5" transform="rotate(14 87 52)" fill="#7d5230" stroke="#4a2b14" stroke-width="2"/>
+    <ellipse cx="60" cy="56" rx="27" ry="21.5" fill="url(#octFur)" stroke="#4a2b14" stroke-width="2.2"/>
+    <ellipse cx="60" cy="63" rx="14.5" ry="9.5" fill="#7d5230"/>
+    <path d="M 54 64 Q 60 68 66 64" fill="none" stroke="#3b200d" stroke-width="2" stroke-linecap="round"/>
+
+    <circle cx="45" cy="52" r="3.4" fill="#3b200d"/>
+    <circle cx="43.8" cy="50.8" r="1.3" fill="#ffffff"/>
+    <circle cx="75" cy="52" r="3.4" fill="#3b200d"/>
+    <circle cx="73.8" cy="50.8" r="1.3" fill="#ffffff"/>
+    <ellipse cx="38" cy="59.5" rx="4.8" ry="2.6" fill="#ff758f" opacity="0.88"/>
+    <ellipse cx="82" cy="59.5" rx="4.8" ry="2.6" fill="#ff758f" opacity="0.88"/>
+
+    <g class="oct-yuzu">
+      <circle cx="60" cy="27.5" r="8.6" fill="#fb923c" stroke="#9a3412" stroke-width="1.9"/>
+      <path d="M 60 18.8 C 63 14, 70 14, 70 17.8 C 67 20, 63 20, 60 18.8 Z" fill="#65a30d" stroke="#3f6212" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <!-- 3. Thanh bon go truoc + 2 ban chan go nhip -->
+  <path d="M 16 80 L 21 101 Q 60 110 99 101 L 104 80 Q 60 91 16 80 Z" fill="url(#octWood)" stroke="#4a2b14" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 18.5 91 Q 60 100 101.5 91" fill="none" stroke="#6b3e1b" stroke-width="3"/>
+  <ellipse class="oct-paw-l" cx="38" cy="83" rx="7" ry="4.8" fill="#8b5d38" stroke="#4a2b14" stroke-width="1.9"/>
+  <ellipse class="oct-paw-r" cx="82" cy="83" rx="7" ry="4.8" fill="#8b5d38" stroke="#4a2b14" stroke-width="1.9"/>
+</svg>

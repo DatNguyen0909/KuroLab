@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="owlBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="55%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="owlBelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <style>
+      /* Xoa dau (Pet): Cu Thong Thai xu long tron vo am ap, nham mat ^ ^ trong kinh vang, canh vo nhe + hoo~ */
+      .owl-fluff { transform-origin: 60px 98px; animation: owlFluffJoy 1.2s ease-in-out infinite; }
+      .owl-wl { transform-origin: 32px 66px; animation: owlWL 0.6s ease-in-out infinite alternate; }
+      .owl-wr { transform-origin: 88px 66px; animation: owlWR 0.6s ease-in-out infinite alternate; }
+      .pet-hand { transform-origin: 60px 16px; animation: handPat 1.2s ease-in-out infinite; }
+      .h1 { animation: hRise 1.5s ease-out infinite; }
+      .h2 { animation: hRise 1.5s ease-out 0.55s infinite; }
+
+      @keyframes owlFluffJoy {
+        0%, 100% { transform: scale(1.04, 0.96) rotate(-2deg); }
+        50% { transform: scale(1.1, 0.92) rotate(2deg); }
+      }
+      @keyframes owlWL { 0% { transform: rotate(-4deg); } 100% { transform: rotate(16deg); } }
+      @keyframes owlWR { 0% { transform: rotate(4deg); } 100% { transform: rotate(-16deg); } }
+      @keyframes handPat {
+        0%, 100% { transform: translate(-4px, 0) rotate(-5deg); }
+        50% { transform: translate(5px, 4px) rotate(5deg); }
+      }
+      @keyframes hRise {
+        0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+      }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="110" rx="28" ry="4.5" fill="#020617" opacity="0.34"/>
+
+  <g class="owl-fluff">
+    <path class="owl-wl" d="M30 58 C16 66, 15 88, 28 96 C34 90, 35 74, 34 64 Z" fill="url(#owlBody)" stroke="#270e02" stroke-width="2"/>
+    <path class="owl-wr" d="M90 58 C104 66, 105 88, 92 96 C86 90, 85 74, 86 64 Z" fill="url(#owlBody)" stroke="#270e02" stroke-width="2"/>
+
+    <ellipse cx="60" cy="66" rx="33" ry="37" fill="url(#owlBody)" stroke="#270e02" stroke-width="2.2"/>
+    <ellipse cx="60" cy="80" rx="23" ry="20" fill="url(#owlBelly)"/>
+    <path d="M47 73 Q51 77 55 73 M56 73 Q60 77 64 73 M65 73 Q69 77 73 73" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/>
+
+    <circle cx="46" cy="51" r="15" fill="url(#owlBelly)" stroke="#78350f" stroke-width="1.5"/>
+    <circle cx="74" cy="51" r="15" fill="url(#owlBelly)" stroke="#78350f" stroke-width="1.5"/>
+
+    <!-- Mu hoc gia -->
+    <polygon points="60,12 92,24 60,34 28,24" fill="#291507" stroke="url(#goldG)" stroke-width="2"/>
+    <path d="M40 28 L40 36 Q60 42 80 36 L80 28" fill="#451a03" stroke="url(#goldG)" stroke-width="1.8"/>
+    <circle cx="60" cy="23" r="3.5" fill="url(#goldG)"/>
+
+    <!-- Mat cuoi ^ ^ trong kinh vang -->
+    <path d="M 38 53 Q 46 44 54 53" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 66 53 Q 74 44 82 53" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="46" cy="51" r="12" fill="none" stroke="url(#goldG)" stroke-width="2.4"/>
+    <circle cx="74" cy="51" r="12" fill="none" stroke="url(#goldG)" stroke-width="2.4"/>
+    <path d="M58 51 Q60 48 62 51" fill="none" stroke="url(#goldG)" stroke-width="2.4"/>
+
+    <polygon points="56,56 64,56 60,64" fill="url(#goldG)" stroke="#78350f" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="34" cy="58" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.88"/>
+    <ellipse cx="86" cy="58" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.88"/>
+
+    <path d="M44 102 C44 107, 52 107, 52 102" fill="url(#goldG)" stroke="#451a03" stroke-width="1.8"/>
+    <path d="M68 102 C68 107, 76 107, 76 102" fill="url(#goldG)" stroke="#451a03" stroke-width="1.8"/>
+  </g>
+
+  <g class="pet-hand">
+    <path d="M 46 19 C 46 12, 74 12, 74 19 C 74 24, 68 27, 60 27 C 52 27, 46 24, 46 19 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+  </g>
+
+  <g class="h1">
+    <path d="M 20 34 C 20 30.5, 15 30.5, 15 34 C 15 37.5, 20 41, 20 41 C 20 41, 25 37.5, 25 34 C 25 30.5, 20 30.5, 20 34 Z" fill="#fbbf24"/>
+  </g>
+  <g class="h2">
+    <path d="M 100 32 C 100 28.5, 95 28.5, 95 32 C 95 35.5, 100 39, 100 39 C 100 39, 105 35.5, 105 32 C 105 28.5, 100 28.5, 100 32 Z" fill="#fb7185"/>
+  </g>
+  <text x="6" y="88" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#fde68a">hoo~</text>
+</svg>

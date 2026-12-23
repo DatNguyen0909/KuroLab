@@ -368,6 +368,57 @@ const THEME_DEFINITIONS = [
         sparkle: '🏖️',
         hoverBursts: ['🏖️', '🥥', '🦀', '🌺', '🌊'],
         typingFx: { particles: ['🏖️', '🐚', '🦀'], think: '🥥 chill chút đã...', thinkEn: '🥥 beach mode...' }
+    },
+    {
+        id: 'onsen-capybara',
+        name: 'Capybara suối nước nóng',
+        nameEn: 'Onsen Capybara',
+        motionDesc: '🍊 Trôi bồng bềnh suối nước nóng & quýt yuzu',
+        motionDescEn: '🍊 Floats serenely in steaming hinoki onsen with yuzu',
+        previewText: 'Ngâm suối nóng, chill hết nấc! 🍊♨️',
+        previewTextEn: 'Soak in warm yuzu onsen bliss 🍊♨️',
+        accent: '#fb923c',
+        bubbleBg: 'rgba(42, 26, 16, 0.94)',
+        bubbleBorder: 'rgba(251, 146, 60, 0.68)',
+        bubbleText: '#fff7ed',
+        inputBorder: 'rgba(251, 146, 60, 0.55)',
+        sparkle: '🍊',
+        hoverBursts: ['🍊', '♨️', '🎋', '💧', '✨'],
+        typingFx: { particles: ['🍊', '♨️', '💧'], think: '♨️ ngâm nước nóng chút...', thinkEn: '♨️ soaking in peace...' }
+    },
+    {
+        id: 'matcha-panda',
+        name: 'Gấu trúc Matcha',
+        nameEn: 'Matcha Panda',
+        motionDesc: '🍵 Lăn tròn rừng trúc ôm ly trà sữa matcha',
+        motionDescEn: '🍵 Rolls happily through bamboo forest with matcha boba',
+        previewText: 'Trà sữa matcha béo ngậy đây! 🍵🐼',
+        previewTextEn: 'Creamy matcha boba time! 🍵🐼',
+        accent: '#84cc16',
+        bubbleBg: 'rgba(20, 38, 16, 0.94)',
+        bubbleBorder: 'rgba(132, 204, 22, 0.68)',
+        bubbleText: '#f7fee7',
+        inputBorder: 'rgba(132, 204, 22, 0.55)',
+        sparkle: '🍵',
+        hoverBursts: ['🍵', '🐼', '🎋', '🧋', '✨'],
+        typingFx: { particles: ['🍵', '🧋', '🍃'], think: '🧋 nhai trân châu đã...', thinkEn: '🧋 chewing boba...' }
+    },
+    {
+        id: 'saigon-coffee',
+        name: 'Chim Lạc Cà Phê ★',
+        nameEn: 'Lac Bird Coffee ★',
+        motionDesc: '☕ Chim Lạc Việt Nam uống cà phê phin & rít bi thuốc lào',
+        motionDescEn: '☕ Vietnamese Lac Bird sipping phin coffee & puffing bamboo pipe',
+        previewText: 'Làm ly sữa đá, rít bi thuốc lào! ☕💨',
+        previewTextEn: 'Iced phin coffee & chill puff! ☕💨',
+        accent: '#f59e0b',
+        bubbleBg: 'rgba(42, 18, 16, 0.95)',
+        bubbleBorder: 'rgba(251, 113, 133, 0.70)',
+        bubbleText: '#fef3c7',
+        inputBorder: 'rgba(245, 158, 11, 0.62)',
+        sparkle: '☀️',
+        hoverBursts: ['☕', '☀️', '💨', '✨', '🏮'],
+        typingFx: { particles: ['☕', '💨', '☀️'], think: '☕ đợi phin nhỏ giọt, làm bi đã...', thinkEn: '☕ waiting for phin drip...' }
     }
 ];
 
@@ -436,7 +487,10 @@ const AI_STATUS_LABELS = {
     'halloween-pumpkin': ['🔍 Ma con đang dò kẹo...', '🔍 Scouting Candy Map...', '🍬 Boo-yah! Xong rồi!', '🍬 Boo-yah! All Done!'],
     'midautumn-carp': ['🏮 Đang soi ánh trăng...', '🏮 Reflecting by Moon...', '🌕 Rằm sáng! Xong rồi!', '🌕 Moonlit Success!'],
     'valentine-cupid': ['💘 Đang ngắm mục tiêu...', '💘 Locking Target...', '💌 Trúng tim rồi!', '💌 Bullseye! Done!'],
-    'summer-corgi': ['🗺️ Đang xem bản đồ biển...', '🗺️ Reading Beach Map...', '🥥 Aloha! Xong rồi!', '🥥 Aloha! All Done!']
+    'summer-corgi': ['🗺️ Đang xem bản đồ biển...', '🗺️ Reading Beach Map...', '🥥 Aloha! Xong rồi!', '🥥 Aloha! All Done!'],
+    'onsen-capybara': ['♨️ Đang thiền suối nóng...', '♨️ Soaking in Thought...', '🍊 Chill quá! Xong rồi!', '🍊 So Chill! All Done!'],
+    'matcha-panda': ['🍵 Đang khuấy matcha...', '🍵 Whisking Matcha...', '🧋 Ngon lành! Xong rồi!', '🧋 Matcha Ready! Done!'],
+    'saigon-coffee': ['💨 Đang rít bi suy tư...', '💨 Puffing & Thinking...', '☕ Đủ phin rồi! Xong ngay!', '☕ Phin Ready! All Done!']
 };
 
 const THEMES = THEME_DEFINITIONS.map(def => {
@@ -448,6 +502,7 @@ const THEMES = THEME_DEFINITIONS.map(def => {
         typingSticker: assets.typing || null,
         thinkingSticker: assets.thinking || null,
         doneSticker: assets.done || null,
+        petSticker: assets.pet || null,
         aiThinking: ai[0],
         aiThinkingEn: ai[1],
         aiDone: ai[2],

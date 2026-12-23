@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="mcBody" cx="45%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="48%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </radialGradient>
+    <radialGradient id="mcStarGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="60%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </radialGradient>
+    <style>
+      /* Xoa dau (Pet): Ca Chep Trung Thu nham mat cuoi hip, duoi vay manh, bong bong tim va den ong sao sang ruc */
+      .mc-happy { transform-origin: 58px 70px; animation: mcJoy 1.05s ease-in-out infinite; }
+      .mc-tail { transform-origin: 58px 98px; animation: mcTailFast 0.45s ease-in-out infinite alternate; }
+      .pet-hand { transform-origin: 58px 20px; animation: handPat 1.05s ease-in-out infinite; }
+      .h1 { animation: hRise 1.5s ease-out infinite; }
+      .h2 { animation: hRise 1.5s ease-out 0.55s infinite; }
+
+      @keyframes mcJoy {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-5px) rotate(4deg); }
+      }
+      @keyframes mcTailFast { 0% { transform: rotate(-16deg); } 100% { transform: rotate(16deg); } }
+      @keyframes handPat {
+        0%, 100% { transform: translate(-4px, 0) rotate(-6deg); }
+        50% { transform: translate(5px, 4px) rotate(6deg); }
+      }
+      @keyframes hRise {
+        0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+      }
+    </style>
+  </defs>
+
+  <ellipse cx="58" cy="109" rx="30" ry="5" fill="#451a03" opacity="0.38"/>
+
+  <g class="mc-happy">
+    <g class="mc-tail">
+      <path d="M58 94 C42 104, 36 114, 48 114 C54 114, 57 107, 58 104 C59 107, 62 114, 68 114 C80 114, 74 104, 58 94 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.8"/>
+    </g>
+    <path d="M48 32 Q58 18 68 32 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
+    <circle cx="58" cy="26" r="3.5" fill="#fef08a"/>
+    <path d="M32 66 C18 62, 16 76, 32 78 Z" fill="#fb923c" stroke="#9a3412" stroke-width="1.8"/>
+    <path d="M84 66 C98 62, 100 76, 84 78 Z" fill="#fb923c" stroke="#9a3412" stroke-width="1.8"/>
+
+    <ellipse cx="58" cy="65" rx="28" ry="32" fill="url(#mcBody)" stroke="#7c2d12" stroke-width="2.3"/>
+    <ellipse cx="58" cy="74" rx="18" ry="19" fill="#fef3c7" opacity="0.88"/>
+    <path d="M48 70 a5 5 0 0 0 10 0 a5 5 0 0 0 10 0" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/>
+
+    <path d="M36 59 Q24 55 22 48" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M80 59 Q92 55 94 48" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Mat cuoi ^ ^ -->
+    <path d="M40 52 Q46 44 52 52" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+    <path d="M64 52 Q70 44 76 52" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="37" cy="58" rx="5" ry="2.8" fill="#f43f5e" opacity="0.88"/>
+    <ellipse cx="79" cy="58" rx="5" ry="2.8" fill="#f43f5e" opacity="0.88"/>
+    <path d="M52 57 Q58 63 64 57" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Den ong sao -->
+    <line x1="26" y1="65" x2="18" y2="75" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="22,69 25,78 35,78 27,84 30,93 22,87 14,93 17,84 9,78 19,78" fill="url(#mcStarGlow)" stroke="#b91c1c" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+
+  <g class="pet-hand">
+    <path d="M 44 22 C 44 15, 72 15, 72 22 C 72 27, 66 30, 58 30 C 50 30, 44 27, 44 22 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+  </g>
+
+  <g class="h1">
+    <path d="M 22 36 C 22 32.5, 17 32.5, 17 36 C 17 39.5, 22 43, 22 43 C 22 43, 27 39.5, 27 36 C 27 32.5, 22 32.5, 22 36 Z" fill="#fde047"/>
+  </g>
+  <g class="h2">
+    <path d="M 98 34 C 98 30.5, 93 30.5, 93 34 C 93 37.5, 98 41, 98 41 C 98 41, 103 37.5, 103 34 C 103 30.5, 98 30.5, 98 34 Z" fill="#fb7185"/>
+  </g>
+</svg>

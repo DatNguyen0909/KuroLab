@@ -28,7 +28,10 @@ const SVG = {
     hauntedHill: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 220' fill='none'><circle cx='255' cy='62' r='38' fill='" + c + "' fill-opacity='0.28'/><path d='M15 205 Q95 145 185 178 T330 170 L330 215 L15 215 Z' fill='#3b0764' fill-opacity='0.45' stroke='" + c + "' stroke-width='2'/><polygon points='78,172 78,96 98,58 118,96 118,172' fill='#2e1065' fill-opacity='0.55' stroke='#a855f7' stroke-width='2'/><polygon points='68,102 98,50 128,102' fill='#4c1d95' fill-opacity='0.55'/><rect x='93' y='112' width='10' height='16' rx='5' fill='#facc15' fill-opacity='0.75'/><path d='M215 178 L215 122 M215 142 L195 124 M215 134 L236 116' stroke='#a855f7' stroke-width='4' stroke-linecap='round' stroke-opacity='0.55'/></svg>",
     starLanternArt: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 240' fill='none'><circle cx='130' cy='105' r='58' stroke='" + c + "' stroke-width='3' stroke-opacity='0.55'/><polygon points='130,35 147,82 197,82 156,112 172,160 130,132 88,160 104,112 63,82 113,82' fill='#ef4444' fill-opacity='0.24' stroke='" + c + "' stroke-width='3.5' stroke-linejoin='round'/><path d='M122 165 Q116 198 110 222 M138 165 Q144 198 150 222' stroke='#ef4444' stroke-width='3' stroke-linecap='round' stroke-opacity='0.6'/></svg>",
     loveArch: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220' fill='none'><path d='M150 165 C95 120, 75 65, 115 65 C132 65, 144 76, 150 90 C156 76, 168 65, 185 65 C225 65, 205 120, 150 165 Z' fill='" + c + "' fill-opacity='0.18' stroke='" + c + "' stroke-width='3.5'/><path d='M45 135 L255 85' stroke='#facc15' stroke-width='3' stroke-linecap='round' stroke-opacity='0.6'/><polygon points='262,83 248,79 252,92' fill='#facc15' fill-opacity='0.7'/></svg>",
-    palmBeach: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 220' fill='none'><circle cx='245' cy='58' r='32' fill='#facc15' fill-opacity='0.32'/><path d='M25 198 Q115 152 225 198 Z' fill='#fde68a' fill-opacity='0.28' stroke='" + c + "' stroke-width='2.5'/><path d='M105 176 Q92 118 118 68' stroke='#b45309' stroke-width='7' stroke-linecap='round' stroke-opacity='0.55'/><path d='M118 68 Q75 55 58 82 M118 68 Q98 35 134 40 M118 68 Q162 50 174 80 M118 68 Q148 82 154 104' stroke='#22c55e' stroke-width='5' stroke-linecap='round' stroke-opacity='0.55'/></svg>"
+    palmBeach: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 220' fill='none'><circle cx='245' cy='58' r='32' fill='#facc15' fill-opacity='0.32'/><path d='M25 198 Q115 152 225 198 Z' fill='#fde68a' fill-opacity='0.28' stroke='" + c + "' stroke-width='2.5'/><path d='M105 176 Q92 118 118 68' stroke='#b45309' stroke-width='7' stroke-linecap='round' stroke-opacity='0.55'/><path d='M118 68 Q75 55 58 82 M118 68 Q98 35 134 40 M118 68 Q162 50 174 80 M118 68 Q148 82 154 104' stroke='#22c55e' stroke-width='5' stroke-linecap='round' stroke-opacity='0.55'/></svg>",
+    onsenBamboo: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 220' fill='none'><g stroke='#22c55e' stroke-width='6' stroke-opacity='0.45'><line x1='240' y1='10' x2='240' y2='210'/><line x1='268' y1='20' x2='268' y2='210'/><line x1='294' y1='5' x2='294' y2='210'/></g><ellipse cx='165' cy='182' rx='95' ry='22' fill='#7dd3fc' fill-opacity='0.2' stroke='" + c + "' stroke-width='2.5'/><path d='M125 148 Q115 124 130 105 M168 142 Q158 116 172 96 M205 150 Q196 128 208 110' stroke='#fef3c7' stroke-width='3' stroke-linecap='round' stroke-opacity='0.5'/></svg>",
+    matchaBamboo: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 220' fill='none'><g stroke='" + c + "' stroke-width='7' stroke-opacity='0.42'><line x1='235' y1='0' x2='235' y2='220'/><line x1='272' y1='10' x2='272' y2='220'/></g><ellipse cx='208' cy='76' rx='22' ry='7' transform='rotate(-25 208 76)' fill='" + c + "' fill-opacity='0.35'/><ellipse cx='295' cy='112' rx='20' ry='6.5' transform='rotate(20 295 112)' fill='" + c + "' fill-opacity='0.35'/><circle cx='148' cy='158' r='44' fill='" + c + "' fill-opacity='0.14' stroke='" + c + "' stroke-width='2.5' stroke-opacity='0.45'/></svg>",
+    saigonPhin: (c) => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220' fill='none'><path d='M105 98 L195 98 L182 195 Q150 206 118 195 Z' fill='#78350f' fill-opacity='0.28' stroke='" + c + "' stroke-width='3'/><rect x='98' y='88' width='104' height='10' rx='5' fill='" + c + "' fill-opacity='0.38'/><rect x='116' y='52' width='68' height='36' rx='4' fill='" + c + "' fill-opacity='0.26' stroke='" + c + "' stroke-width='2.5'/><path d='M132 40 Q124 22 136 10 M162 38 Q170 20 158 8' stroke='#fde68a' stroke-width='3' stroke-linecap='round' stroke-opacity='0.55'/></svg>"
 };
 
 const DECOR = {
@@ -238,6 +241,36 @@ const DECOR = {
             { type: 'bubble', color: '#a5f3fc', glow: '#06b6d4', count: 16, anim: 'rise', size: [6, 15], dur: [9, 17], o: 0.75 },
             { type: 'char', chars: ['🏖️', '🥥', '🐚', '🌺', '🦀'], count: 12, anim: 'fall', size: [12, 18], dur: [12, 22], o: 0.75 },
             { type: 'dot', color: '#fef08a', glow: '#06b6d4', count: 16, anim: 'twinkle', size: [2.5, 5], dur: [2, 5], o: 0.88 }
+        ]
+    },
+    'onsen-capybara': {
+        art: [
+            { svg: SVG.onsenBamboo('#fb923c'), css: 'right:2%;bottom:0;width:340px;height:220px;--o:0.38;opacity:0.38;animation:agArtFloat 9s ease-in-out infinite;' }
+        ],
+        particles: [
+            { type: 'bokeh', color: '#fed7aa', glow: '#fb923c', count: 8, anim: 'bokeh', size: [34, 64], dur: [14, 24], o: 0.16 },
+            { type: 'char', chars: ['🍊', '♨️', '🎋'], count: 10, anim: 'rise', size: [12, 18], dur: [12, 22], o: 0.65 },
+            { type: 'dot', color: '#fde68a', glow: '#fb923c', count: 16, anim: 'rise', size: [2.5, 5], dur: [9, 17], o: 0.75 }
+        ]
+    },
+    'matcha-panda': {
+        art: [
+            { svg: SVG.matchaBamboo('#84cc16'), css: 'right:2%;bottom:0;width:340px;height:220px;--o:0.38;opacity:0.38;animation:agArtFloat 9s ease-in-out infinite;' }
+        ],
+        particles: [
+            { type: 'char', chars: ['🍃', '🍵', '🎋'], count: 12, anim: 'fall', size: [12, 19], dur: [12, 22], o: 0.68 },
+            { type: 'bubble', color: '#d9f99d', glow: '#84cc16', count: 14, anim: 'rise', size: [6, 13], dur: [10, 18], o: 0.65 },
+            { type: 'dot', color: '#bef264', glow: '#65a30d', count: 16, anim: 'twinkle', size: [2.5, 4.5], dur: [2, 5], o: 0.82 }
+        ]
+    },
+    'saigon-coffee': {
+        art: [
+            { svg: SVG.saigonPhin('#f59e0b'), css: 'right:3%;bottom:2%;width:300px;height:220px;--o:0.34;opacity:0.34;filter:drop-shadow(0 0 14px rgba(251,113,133,0.35));animation:agArtFloat 8s ease-in-out infinite;' }
+        ],
+        particles: [
+            { type: 'bokeh', color: '#fb7185', glow: '#f59e0b', count: 9, anim: 'bokeh', size: [30, 58], dur: [14, 24], o: 0.18 },
+            { type: 'char', chars: ['☕', '☀️', '💨'], color: '#fde68a', glow: '#fb7185', count: 11, anim: 'rise', size: [12, 18], dur: [12, 22], o: 0.68 },
+            { type: 'dot', color: '#fef08a', glow: '#fb7185', count: 18, anim: 'twinkle', size: [2, 4.5], dur: [2, 5], o: 0.85 }
         ]
     }
 };

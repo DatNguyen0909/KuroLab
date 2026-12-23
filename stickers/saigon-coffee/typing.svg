@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Chim Lac Ca Phe (typing.svg) - Chuan Style Mau 1: khuay ca phe sua da lach cach -->
+  <defs>
+    <linearGradient id="ctBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="ctCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="100%" stop-color="#f05a5b"/>
+    </linearGradient>
+    <linearGradient id="ctBeak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9e3d"/>
+      <stop offset="100%" stop-color="#e86f1c"/>
+    </linearGradient>
+    <linearGradient id="ctHat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="55%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#e2b44c"/>
+    </linearGradient>
+    <style>
+      .ct-bob { transform-origin: 60px 98px; animation: ctBob 0.42s ease-in-out infinite alternate; }
+      .ct-stir { transform-origin: 13px 24px; animation: ctStir 0.34s ease-in-out infinite alternate; }
+      .ct-wing-l { transform-origin: 42px 72px; animation: ctWing 0.34s ease-in-out infinite alternate; }
+      .ct-ice { animation: ctIce 0.34s ease-in-out infinite alternate; }
+      .ct-spark { animation: ctSpark 0.68s ease-out infinite; }
+      @keyframes ctBob { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-4px) rotate(2deg); } }
+      @keyframes ctStir { 0% { transform: rotate(-11deg); } 100% { transform: rotate(11deg); } }
+      @keyframes ctWing { 0% { transform: rotate(-10deg); } 100% { transform: rotate(14deg); } }
+      @keyframes ctIce { 0% { transform: translateY(0) rotate(-4deg); } 100% { transform: translateY(-2px) rotate(6deg); } }
+      @keyframes ctSpark { 0% { opacity: 0; transform: translateY(3px) scale(0.5); } 45% { opacity: 1; transform: translateY(-3px) scale(1.1); } 100% { opacity: 0; transform: translateY(-9px) scale(0.7); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="45" ry="5" fill="#4e2a10" opacity="0.2"/>
+
+  <!-- Ly ca phe sua da dang khuay muong ben trai (muong nam gon ben trong ly) -->
+  <g transform="translate(5, 67)">
+    <path d="M 4 12 L 22 12 L 19.5 35 Q 13 38 6.5 35 Z" fill="#fffaf0" stroke="#5c3317" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M 6.2 18 L 19.8 18 L 18.6 30 L 7.4 30 Z" fill="#6d3b17"/>
+    <path d="M 7.4 30 L 18.6 30 L 18 34.5 Q 13 36.5 8 34.5 Z" fill="#fef3c7"/>
+    <!-- Muong khuay xoay quanh tam (13, 24) nam hoan toan trong ly -->
+    <g class="ct-stir">
+      <line x1="13" y1="-2" x2="13" y2="28" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="13" y1="-2" x2="13" y2="28" stroke="#5c3317" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+      <circle cx="13" cy="-3" r="2.2" fill="#fde047" stroke="#5c3317" stroke-width="1.2"/>
+    </g>
+    <g class="ct-ice">
+      <rect x="8.2" y="19.5" width="4.4" height="4" rx="0.9" fill="#ffffff" opacity="0.92"/>
+      <rect x="13.5" y="21.5" width="4" height="3.8" rx="0.9" fill="#e0f2fe" opacity="0.88"/>
+    </g>
+    <!-- Vien mieng ly phu nhe de muong cam sau vao trong -->
+    <path d="M 4 12 L 22 12" stroke="#5c3317" stroke-width="2" stroke-linecap="round"/>
+    <g class="ct-spark">
+      <path d="M 1 4 L -3 1 M 2 10 L -3 10" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="0" cy="-2" r="1.8" fill="#f05a5b"/>
+    </g>
+  </g>
+
+  <g class="ct-bob">
+    <!-- Duoi -->
+    <g stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M 79 81 L 96 68 Q 99 65 96 61 L 88 59 Q 84 59 82 64 L 76 75 Z" fill="url(#ctCoral)"/>
+      <path d="M 80 85 L 98 75 Q 102 72 98 68 L 91 67 L 78 78 Z" fill="url(#ctBody)"/>
+    </g>
+
+    <!-- Hai chan -->
+    <g fill="#f58220" stroke="#5c3317" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 50 96 L 42 100 L 46 102 L 42 105 L 52 102 L 55 98 Z"/>
+      <path d="M 66 97 L 60 103 L 64 104 L 62 108 L 71 103 L 73 98 Z"/>
+    </g>
+
+    <!-- Canh trai dua ra khuay muong -->
+    <g class="ct-wing-l">
+      <path d="M 41 68 C 30 68, 22 72, 21 79 C 28 84, 38 83, 44 76 Z" fill="url(#ctBody)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Than + Dau -->
+    <path d="M 36 64 C 34 45, 44 33, 60 33 C 76 33, 85 45, 84 62 C 90 69, 91 81, 84 91 C 78 99, 68 101, 56 101 C 43 101, 34 92, 34 79 C 34 73, 35 68, 36 64 Z" fill="url(#ctBody)" stroke="#5c3317" stroke-width="2.3" stroke-linejoin="round"/>
+    <ellipse cx="54" cy="86" rx="15.5" ry="13" fill="#fff8e1"/>
+    <path d="M 38 49 Q 45 68 57 72 Q 70 69 79 51" fill="none" stroke="#f05a5b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Mat tap trung hung khoi -->
+    <ellipse cx="42" cy="60" rx="3.8" ry="2.2" fill="#ff758f" opacity="0.88"/>
+    <ellipse cx="70" cy="61" rx="4.4" ry="2.5" fill="#ff758f" opacity="0.88"/>
+    <ellipse cx="44" cy="54" rx="4" ry="4.7" fill="#4a2511"/>
+    <circle cx="42.4" cy="52.4" r="1.6" fill="#ffffff"/>
+    <ellipse cx="63" cy="55" rx="4.6" ry="5.3" fill="#4a2511"/>
+    <circle cx="61.2" cy="53.2" r="1.9" fill="#ffffff"/>
+
+    <!-- Mo -->
+    <path d="M 55 57 C 50 53, 44 54, 38 56 C 31 59, 25 62, 22 66 C 28 65, 36 63, 44 62 C 51 62, 55 60, 55 57 Z" fill="url(#ctBeak)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 27 64 C 35 61, 44 59, 53 59" fill="none" stroke="#5c3317" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Canh phai -->
+    <path d="M 69 68 C 80 71, 88 80, 88 90 C 78 92, 68 86, 65 76 C 65 72, 66 69, 69 68 Z" fill="url(#ctBody)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Mao + Non La -->
+    <path d="M 68 30 C 75 18, 88 15, 95 10 C 95 18, 89 24, 80 26 C 88 26, 94 24, 99 21 C 96 30, 87 34, 76 32 Z" fill="url(#ctCoral)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="rotate(-10 57 34)">
+      <path d="M 21 44 L 58 14 L 95 44 Q 58 51 21 44 Z" fill="url(#ctHat)" stroke="#5c3317" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M 32 39 Q 58 44 84 39" fill="none" stroke="#c8922d" stroke-width="1.2" opacity="0.75"/>
+      <path d="M 41 31 Q 58 35 75 31" fill="none" stroke="#c8922d" stroke-width="1.1" opacity="0.75"/>
+      <path d="M 31 40 Q 58 45 85 40" fill="none" stroke="#f05a5b" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="58" cy="14" r="2.3" fill="#f05a5b" stroke="#5c3317" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

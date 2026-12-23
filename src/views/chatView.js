@@ -3,6 +3,301 @@
 // ========================================================
 
 const ChatView = (function () {
+    let speechTimer = null;
+    let petTimer = null;
+    let greetedSession = false;
+    let lastLateNightNudge = 0;
+    let eyeRestTimer = null;
+
+    const PET_QUOTES = {
+        'code-cat': {
+            vi: ['Đừng đụng, đang fix bug! 🐛', 'Uống thêm cà phê rồi code tiếp ☕', 'Commit nhỏ thôi cho dễ revert nha 💻', 'Hôm nay 0 bug, tin mình đi ✨'],
+            en: ['Hands off, debugging! 🐛', 'Refill coffee and keep shipping ☕', 'Small commits save lives 💻', 'Zero bugs today, trust me ✨']
+        },
+        'gangster-pawn': {
+            vi: ['Bình tĩnh nào đại ca 😎', 'Nước cờ này chuẩn bài rồi ♟️', 'Đừng để bug qua mặt mình 💼', 'Lên hàng 8 là hóa Hậu ngay ♛'],
+            en: ['Easy there, Boss 😎', 'Clean move, clean code ♟️', 'No bug gets past us 💼', 'One more push to promotion ♛']
+        },
+        'pixel-knight': {
+            vi: ['+10 EXP cho cú click vừa rồi! 🪙', 'Trang bị khiên chống bug sẵn sàng 🛡️', 'Tiến lên, Boss cuối sắp gục rồi 🗡️', 'INSERT COIN để code tiếp! 🕹️'],
+            en: ['+10 EXP for that pat! 🪙', 'Bug-shield equipped 🛡️', 'Onward! The final boss is near 🗡️', 'INSERT COIN to continue! 🕹️']
+        },
+        'noel-snowman': {
+            vi: ['Lạnh quá nhưng code vẫn cháy! ⛄🔥', 'Tặng bạn 1 hộp quà không có bug 🎁', 'Ho Ho Ho! Nghỉ tay chút nha 🎄', 'Tuyết rơi đẹp quá, bật nhạc nghe đi ❄️'],
+            en: ['Chilly outside, fire code inside! ⛄🔥', 'Gift-wrapped a bug-free build 🎁', 'Ho Ho Ho! Take a quick breather 🎄', 'Snowflakes + chill BGM = perfection ❄️']
+        },
+        'black-cat': {
+            vi: ['Meow~ Cho xin cá khô đi 🐟', 'Gõ nhẹ tay thôi, đang ngủ... 🐾', 'Đêm yên tĩnh code mới vào 🌙', 'Xoa đầu thêm cái nữa đi 🖤'],
+            en: ['Meow~ Got any snacks? 🐟', 'Type softer, I was napping... 🐾', 'Quiet nights make the best code 🌙', 'One more head pat please 🖤']
+        },
+        'jade-dragon': {
+            vi: ['Linh khí hội tụ, code mượt như mây 🐉', 'Bình tâm tĩnh khí sẽ thấy bug ngay ❖', 'Chân long hộ mệnh bản build này! ✨'],
+            en: ['Qi aligned, smooth commits ahead 🐉', 'Calm mind spots every bug ❖', 'Jade Dragon blesses this build! ✨']
+        },
+        'onsen-capybara': {
+            vi: ['Ngâm suối nước nóng thả trôi ưu phiền nào 🍊', 'Đội quả quýt lên đầu cho mát lòng nào ♨️', 'Hít sâu thở đều, chill hết nấc nha 🎋'],
+            en: ['Soak in the warm onsen and drift away 🍊', 'Balance a yuzu on your head & relax ♨️', 'Deep breath, warm onsen vibes only 🎋']
+        },
+        'matcha-panda': {
+            vi: ['Làm ngụm trà sữa matcha béo ngậy nào 🍵', 'Gấu trúc mời bạn xiên bánh mochi nhé! 🐼', 'Nghỉ 5 phút nhai trân châu đi bạn ơi 🧋'],
+            en: ['Sip some creamy matcha boba with me 🍵', 'Panda saved a fresh mochi for you! 🐼', 'Take a 5-min boba break! 🧋']
+        },
+        'saigon-coffee': {
+            vi: ['Chíu~ Làm ly cà phê phin, rít bi thuốc lào nhé ☕💨', '★ Chim Lạc Phố Cổ: Phin nhỏ giọt chậm, cứ thong thả thôi!', 'Làm bi thuốc lào phê pha giữa chiều Hà Nội! 💨☕', 'Xoa đầu Chim Lạc thêm cái nữa rồi ra vỉa hè trà đá nha ☀️'],
+            en: ['Chirp~ Sip Vietnamese phin coffee & chill puff with Lac Bird ☕💨', '★ Hanoi Old Quarter Lac Bird: Slow phin drip, pure chill!', 'Warm phin aroma & breezy Hanoi afternoon! 💨☕', 'One more head pat under the Nón Lá! ☀️']
+        },
+        _default: {
+            vi: ['Hehe, cảm ơn bạn đã xoa đầu! ✨', 'Bạn đang làm rất tốt, cố lên nha! 💪', 'Nhớ uống ngụm nước giữ sức nhé 💧', 'Chuột phải vào mình để mở Menu nhanh đó! 🎛️', 'Gõ đều tay vào, mình đang cổ vũ bạn! 🌟'],
+            en: ['Hehe, thanks for the pat! ✨', 'You are doing great, keep going! 💪', 'Remember to sip some water 💧', 'Right-click me for the Quick Dock! 🎛️', 'Keep typing, I am cheering for you! 🌟']
+        }
+    };
+
+    function showMascotSpeech(text, durationMs) {
+        const wrap = document.querySelector('.ag-custom-input-wrapper');
+        if (!wrap || !text) return;
+        let el = wrap.querySelector(':scope > .ag-mascot-speech');
+        if (!el) {
+            el = document.createElement('div');
+            el.className = 'ag-mascot-speech';
+            wrap.appendChild(el);
+        }
+        el.textContent = text;
+        clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => {
+            if (el && el.parentNode) el.remove();
+        }, durationMs || 4200);
+    }
+
+    function getTimeGreeting(lang, theme) {
+        const h = new Date().getHours();
+        const isEn = lang === 'en';
+        const name = isEn ? (theme.nameEn || theme.name) : theme.name;
+        if (h >= 5 && h < 12) {
+            return isEn ? `☀️ Good morning! ${name} is ready to code with you.` : `☀️ Chào buổi sáng! ${name} sẵn sàng đồng hành cùng bạn.`;
+        }
+        if (h >= 12 && h < 17) {
+            return isEn ? `🌤️ Good afternoon! Stay sharp & hydrated 💧` : `🌤️ Chào buổi chiều! Code mượt và nhớ uống nước nha 💧`;
+        }
+        if (h >= 17 && h < 23) {
+            return isEn ? `🌆 Chill evening session with ${name} ✨` : `🌆 Buổi tối chill cùng ${name} nào ✨`;
+        }
+        return isEn ? `🌙 It’s late! Remember to git push and get some rest 💤` : `🌙 Khuya rồi đó, nhớ git push rồi đi ngủ nha 💤`;
+    }
+
+    function closeQuickDock() {
+        const existing = document.getElementById('ag-quick-dock');
+        if (existing) existing.remove();
+    }
+
+    function formatClock(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function syncPomodoroPill(vm) {
+        const wrap = document.querySelector('.ag-custom-input-wrapper');
+        if (!wrap) return;
+        const p = vm.getPomodoroState();
+        let pill = wrap.querySelector(':scope > .ag-pomodoro-pill');
+        if (!p.running && p.remainingSec === p.totalSec) {
+            if (pill) pill.remove();
+            return;
+        }
+        if (!pill) {
+            pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'ag-pomodoro-pill';
+            pill.title = vm.getState().lang === 'en' ? 'Click to pause/resume Pomodoro' : 'Bấm để tạm dừng / tiếp tục Pomodoro';
+            pill.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (vm.getPomodoroState().running) vm.pausePomodoro();
+                else vm.startPomodoro();
+            });
+            wrap.appendChild(pill);
+        }
+        pill.textContent = (p.running ? '🍅 ' : '⏸️ ') + formatClock(p.remainingSec);
+    }
+
+    function openQuickDock(anchorEl, vm) {
+        closeQuickDock();
+        const st = vm.getState();
+        const isEn = st.lang === 'en';
+        const mix = st.ambientMix || {};
+        const pomo = vm.getPomodoroState();
+        const themes = vm.getThemes();
+
+        const dock = document.createElement('div');
+        dock.id = 'ag-quick-dock';
+        dock.innerHTML = `
+            <div class="ag-qd-header">
+                <span>🐾 KuroLab Quick Dock</span>
+                <span style="opacity:0.65;font-weight:500;font-size:10.5px;">Ctrl+Shift+Z</span>
+            </div>
+            <div class="ag-qd-grid">
+                <button type="button" class="ag-qd-btn ${st.bgmEnabled ? 'active' : ''}" data-act="bgm">🎶 ${isEn ? 'BGM' : 'Nhạc nền'}</button>
+                <button type="button" class="ag-qd-btn ${st.sfxEnabled !== false ? 'active' : ''}" data-act="sfx">🎹 ${isEn ? 'Keys' : 'Tiếng phím'}</button>
+                <button type="button" class="ag-qd-btn ${st.zenMode ? 'active' : ''}" data-act="zen">🧘 ${isEn ? 'Zen Mode' : 'Chế độ Zen'}</button>
+                <button type="button" class="ag-qd-btn ${pomo.running ? 'active' : ''}" data-act="pomo">🍅 ${pomo.running ? formatClock(pomo.remainingSec) : 'Pomodoro 25m'}</button>
+                <button type="button" class="ag-qd-btn ${st.eyeRestEnabled ? 'active' : ''}" data-act="eyerest">💧 ${isEn ? '20-20-20' : 'Nhắc nghỉ 20p'}</button>
+                <button type="button" class="ag-qd-btn" data-act="pomo-reset">↺ ${isEn ? 'Reset Timer' : 'Đặt lại giờ'}</button>
+            </div>
+            <div style="font-size:10.5px;opacity:0.7;margin-bottom:5px;font-weight:600;">${isEn ? '🎧 Ambient Mixer (0 KB MP3)' : '🎧 Âm thanh thiên nhiên (0 KB MP3)'}</div>
+            <div class="ag-qd-ambient">
+                <button type="button" class="ag-qd-btn ${mix.rain ? 'active' : ''}" data-amb="rain" title="Rain">🌧️</button>
+                <button type="button" class="ag-qd-btn ${mix.fire ? 'active' : ''}" data-amb="fire" title="Fireplace">🔥</button>
+                <button type="button" class="ag-qd-btn ${mix.ocean ? 'active' : ''}" data-amb="ocean" title="Ocean">🌊</button>
+                <button type="button" class="ag-qd-btn ${mix.noise ? 'active' : ''}" data-amb="noise" title="Soft Noise">☁️</button>
+            </div>
+            <div class="ag-qd-mascots">
+                ${themes.map(t => `<button type="button" class="ag-qd-mbtn ${t.id === st.activeTheme ? 'selected' : ''}" data-tid="${t.id}" title="${isEn ? t.nameEn : t.name}"><img src="${t.sticker}" alt="" /></button>`).join('')}
+            </div>
+        `;
+        document.body.appendChild(dock);
+
+        const rect = anchorEl.getBoundingClientRect();
+        const dockW = 268;
+        const left = Math.max(12, Math.min(window.innerWidth - dockW - 12, rect.right - dockW));
+        const top = Math.max(12, rect.top - dock.offsetHeight - 10);
+        dock.style.left = left + 'px';
+        dock.style.top = top + 'px';
+
+        dock.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const act = btn.getAttribute('data-act');
+            const amb = btn.getAttribute('data-amb');
+            const tid = btn.getAttribute('data-tid');
+            if (act === 'bgm') {
+                vm.setBgmEnabled(!vm.getState().bgmEnabled);
+            } else if (act === 'sfx') {
+                vm.setSfxEnabled(vm.getState().sfxEnabled === false);
+            } else if (act === 'zen') {
+                const on = vm.toggleZenMode();
+                showMascotSpeech(on ? (isEn ? '🧘 Zen Mode ON — Focus!' : '🧘 Đã bật Zen Mode — Tập trung thôi!') : (isEn ? '✨ Zen Mode OFF' : '✨ Đã tắt Zen Mode'), 2600);
+            } else if (act === 'pomo') {
+                if (vm.getPomodoroState().running) vm.pausePomodoro();
+                else {
+                    vm.startPomodoro();
+                    showMascotSpeech(isEn ? '🍅 Pomodoro started! 25 mins of deep work.' : '🍅 Bắt đầu 25 phút tập trung nào!', 3200);
+                }
+            } else if (act === 'pomo-reset') {
+                vm.resetPomodoro(25);
+            } else if (act === 'eyerest') {
+                const nextVal = !vm.getState().eyeRestEnabled;
+                vm.setEyeRestEnabled(nextVal);
+                showMascotSpeech(nextVal ? (isEn ? '💧 20-20-20 eye-rest reminder ON!' : '💧 Đã bật nhắc nghỉ mắt & uống nước mỗi 20 phút!') : (isEn ? '💧 Eye-rest reminder OFF' : '💧 Đã tắt nhắc nghỉ mắt'), 3000);
+            } else if (amb) {
+                const cur = !!(vm.getState().ambientMix && vm.getState().ambientMix[amb]);
+                vm.setAmbientChannel(amb, !cur);
+            } else if (tid) {
+                vm.setActiveTheme(tid);
+                if (vm.getState().sfxEnabled !== false) SoundService.playKeystroke(tid, true);
+            }
+            openQuickDock(anchorEl, vm);
+        });
+    }
+
+    function wireMascotInteractions(img, wrap, vm) {
+        if (img.dataset.agInteractive) return;
+        img.dataset.agInteractive = '1';
+        img.title = vm.getState().lang === 'en'
+            ? 'Left-click: Pet mascot • Right-click: Quick Dock'
+            : 'Click trái: Xoa đầu • Click phải: Menu nhanh';
+
+        img.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const st = vm.getState();
+            const lang = st.lang === 'en' ? 'en' : 'vi';
+            wrap.classList.add('ag-petting');
+            clearTimeout(petTimer);
+            petTimer = setTimeout(() => {
+                wrap.classList.remove('ag-petting');
+                syncInputSticker(wrap, vm);
+            }, 3000);
+            syncInputSticker(wrap, vm);
+            img.classList.remove('ag-pet-hop');
+            void img.offsetWidth;
+            img.classList.add('ag-pet-hop');
+            spawnHoverBurst(wrap, st.activeTheme);
+            if (st.sfxEnabled !== false) SoundService.playKeystroke(st.activeTheme, true);
+
+            const pool = (PET_QUOTES[st.activeTheme] && PET_QUOTES[st.activeTheme][lang]) || PET_QUOTES._default[lang];
+            const fallback = PET_QUOTES._default[lang];
+            const merged = pool === fallback ? pool : pool.concat(fallback);
+            const quote = merged[Math.floor(Math.random() * merged.length)];
+            showMascotSpeech(quote, 3800);
+        });
+
+        img.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openQuickDock(img, vm);
+        });
+    }
+
+    function syncSleepyZzz(wrap, vm) {
+        const st = vm.getState();
+        const h = new Date().getHours();
+        const isLate = st.timeOfDayEnabled !== false && !st.zenMode && (h >= 23 || h < 3);
+        let zzz = wrap.querySelector(':scope > .ag-zzz-float');
+        if (isLate) {
+            if (!zzz) {
+                zzz = document.createElement('span');
+                zzz.className = 'ag-zzz-float';
+                zzz.textContent = 'Zzz';
+                wrap.appendChild(zzz);
+            }
+            const now = Date.now();
+            if (now - lastLateNightNudge > 35 * 60 * 1000 && greetedSession) {
+                lastLateNightNudge = now;
+                showMascotSpeech(
+                    st.lang === 'en'
+                        ? '🌙 Late night alert! Remember to git push & get some sleep 💤'
+                        : '🌙 Khuya rồi đó, nhớ git push rồi đi ngủ giữ sức nha 💤',
+                    5500
+                );
+            }
+        } else if (zzz) {
+            zzz.remove();
+        }
+    }
+
+    function syncEyeRestReminder(vm) {
+        const on = vm.getState().enabled && !!vm.getState().eyeRestEnabled;
+        if (on && !eyeRestTimer) {
+            eyeRestTimer = setInterval(() => {
+                const st = vm.getState();
+                if (!st.enabled || !st.eyeRestEnabled) return;
+                SoundService.playDoneChime(st.activeTheme);
+                showMascotSpeech(
+                    st.lang === 'en'
+                        ? '💧 20-20-20 Break: Look 20ft away for 20s & sip water!'
+                        : '💧 Nghỉ mắt 20 giây nhìn ra xa & uống một ngụm nước đi bạn ơi!',
+                    6500
+                );
+            }, 20 * 60 * 1000);
+        } else if (!on && eyeRestTimer) {
+            clearInterval(eyeRestTimer);
+            eyeRestTimer = null;
+        }
+    }
+
+    function onPomodoroDone(vm) {
+        const st = vm.getState();
+        syncPomodoroPill(vm);
+        SoundService.playDoneChime(st.activeTheme, true);
+        const wrap = document.querySelector('.ag-custom-input-wrapper');
+        if (wrap) spawnHoverBurst(wrap, st.activeTheme);
+        showMascotSpeech(
+            st.lang === 'en'
+                ? '🍅 Pomodoro complete! Stand up, stretch & drink water 💧'
+                : '🍅 Hết 25 phút tập trung rồi! Đứng dậy vươn vai & uống nước nha 💧',
+            7000
+        );
+    }
+
     function spawnHoverBurst(containerEl, themeId) {
         const theme = ThemeViewModel.getThemeById(themeId);
         const list = theme.hoverBursts || ThemeViewModel.getThemeById('fox-chibi').hoverBursts;
@@ -29,17 +324,19 @@ const ChatView = (function () {
         if (!img) return;
         const theme = vm.getActiveTheme();
         const aiState = typeof vm.getAiState === 'function' ? vm.getAiState() : 'idle';
-        const typingNow = theme.typingSticker && wrap.classList.contains('ag-typing') && !wrap.classList.contains('ag-typing-pause');
-        const aiThinkingNow = !typingNow && aiState === 'thinking' && !!theme.thinkingSticker;
-        const aiDoneNow = !typingNow && aiState === 'done' && !!theme.doneSticker;
+        const pettingNow = wrap.classList.contains('ag-petting') && !!theme.petSticker;
+        const typingNow = !pettingNow && theme.typingSticker && wrap.classList.contains('ag-typing') && !wrap.classList.contains('ag-typing-pause');
+        const aiThinkingNow = !pettingNow && !typingNow && aiState === 'thinking' && !!theme.thinkingSticker;
+        const aiDoneNow = !pettingNow && !typingNow && aiState === 'done' && !!theme.doneSticker;
 
         wrap.classList.toggle('ag-has-typing-svg', !!theme.typingSticker);
-        wrap.classList.toggle('ag-ai-thinking', aiState === 'thinking' && !typingNow);
-        wrap.classList.toggle('ag-ai-done', aiState === 'done' && !typingNow);
+        wrap.classList.toggle('ag-ai-thinking', aiState === 'thinking' && !typingNow && !pettingNow);
+        wrap.classList.toggle('ag-ai-done', aiState === 'done' && !typingNow && !pettingNow);
         wrap.classList.toggle('ag-has-ai-svg', aiThinkingNow || aiDoneNow);
 
         let want = theme.sticker;
-        if (typingNow) want = theme.typingSticker;
+        if (pettingNow) want = theme.petSticker;
+        else if (typingNow) want = theme.typingSticker;
         else if (aiThinkingNow) want = theme.thinkingSticker;
         else if (aiDoneNow) want = theme.doneSticker;
 
@@ -113,8 +410,23 @@ const ChatView = (function () {
         if (window.__agTypeWired) return;
         window.__agTypeWired = true;
         const IGNORED_KEYS = /^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|PageUp|PageDown|Home|End|Insert|F\d+)$/;
+
+        document.addEventListener('click', (e) => {
+            const dock = document.getElementById('ag-quick-dock');
+            if (dock && !dock.contains(e.target)) closeQuickDock();
+        });
+
         document.addEventListener('keydown', (e) => {
             const st = vm.getState();
+            if (e.ctrlKey && e.shiftKey && (e.key === 'Z' || e.key === 'z')) {
+                if (!st.enabled) return;
+                e.preventDefault();
+                const on = vm.toggleZenMode();
+                const isEn = st.lang === 'en';
+                showMascotSpeech(on ? (isEn ? '🧘 Zen Mode ON (Ctrl+Shift+Z)' : '🧘 Bật Zen Mode (Ctrl+Shift+Z)') : (isEn ? '✨ Zen Mode OFF' : '✨ Tắt Zen Mode'), 2500);
+                return;
+            }
+            if (e.key === 'Escape') closeQuickDock();
             if (!st.enabled || st.sfxEnabled === false) return;
             if (e.ctrlKey || e.metaKey || e.altKey) return;
             if (IGNORED_KEYS.test(e.key || '')) return;
@@ -137,6 +449,8 @@ const ChatView = (function () {
             }
 
             const result = vm.recordKeystroke();
+            const zen = !!vm.getState().zenMode;
+
             wrap.classList.add('ag-typing');
             wrap.classList.toggle('ag-typing-fast', result.fast);
             wrap.classList.remove('ag-typing-pause');
@@ -144,7 +458,7 @@ const ChatView = (function () {
             wrap.querySelectorAll(':scope > .ag-think-bubble').forEach(n => n.remove());
             syncInputSticker(wrap, vm);
 
-            if (result.shouldSpawnParticle) {
+            if (result.shouldSpawnParticle && !zen) {
                 spawnTypeParticle(wrap, result.fx);
             }
 
@@ -186,11 +500,13 @@ const ChatView = (function () {
     }
 
     function cleanupAll() {
+        closeQuickDock();
+        if (eyeRestTimer) { clearInterval(eyeRestTimer); eyeRestTimer = null; }
         document.querySelectorAll('.ag-custom-user-bubble').forEach(el => el.classList.remove('ag-custom-user-bubble'));
         document.querySelectorAll('.ag-custom-input-wrapper').forEach(el => {
             el.classList.remove('ag-custom-input-wrapper', 'ag-typing', 'ag-typing-fast', 'ag-typing-pause', 'ag-ai-thinking', 'ag-ai-done', 'ag-has-ai-svg');
         });
-        document.querySelectorAll('.ag-bubble-sticker, .ag-bubble-sticker-action, .ag-input-sticker, .ag-input-sticker-action, .ag-sparkle, .ag-type-p, .ag-think-bubble, .ag-ai-badge').forEach(el => el.remove());
+        document.querySelectorAll('.ag-bubble-sticker, .ag-bubble-sticker-action, .ag-input-sticker, .ag-input-sticker-action, .ag-sparkle, .ag-type-p, .ag-think-bubble, .ag-ai-badge, .ag-mascot-speech, .ag-zzz-float, .ag-pomodoro-pill').forEach(el => el.remove());
     }
 
     function updateElements(vm) {
@@ -220,16 +536,30 @@ const ChatView = (function () {
             inputContainer.classList.add('ag-custom-input-wrapper');
         }
         const existingInputStickers = inputContainer.querySelectorAll(':scope > .ag-input-sticker');
+        let activeStickerImg = null;
         if (existingInputStickers.length === 0) {
             const img = document.createElement('img');
             img.className = 'ag-input-sticker';
             img.src = stickerData;
             inputContainer.appendChild(img);
+            activeStickerImg = img;
         } else {
             existingInputStickers.forEach((img, idx) => {
                 if (idx > 0) img.remove();
+                else activeStickerImg = img;
             });
             syncInputSticker(inputContainer, vm);
+        }
+        if (activeStickerImg) {
+            wireMascotInteractions(activeStickerImg, inputContainer, vm);
+        }
+        syncSleepyZzz(inputContainer, vm);
+        syncPomodoroPill(vm);
+        syncEyeRestReminder(vm);
+        if (!greetedSession && config.timeOfDayEnabled !== false) {
+            greetedSession = true;
+            lastLateNightNudge = Date.now();
+            setTimeout(() => showMascotSpeech(getTimeGreeting(config.lang, theme), 4800), 900);
         }
         inputContainer.querySelectorAll(':scope > .ag-input-sticker-action').forEach(img => img.remove());
         updateTypingSafetyNet(inputContainer, textarea, vm);
@@ -364,6 +694,9 @@ const ChatView = (function () {
         spawnHoverBurst,
         syncInputSticker,
         celebrateAiDone,
+        syncPomodoroPill,
+        onPomodoroDone,
+        showMascotSpeech,
         wireTypingEvents,
         makeContainersTransparent,
         cleanupAll,

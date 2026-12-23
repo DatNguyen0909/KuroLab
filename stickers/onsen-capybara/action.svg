@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 95" width="260" height="95">
+  <!-- Capybara Onsen (action.svg) - Chuan Style Mau 1: Kich ban 3 nhip muot trong san suoi nuoc nong Nhat -->
+  <defs>
+    <clipPath id="ocStageClip"><rect x="0" y="0" width="260" height="71" rx="8"/></clipPath>
+    <linearGradient id="ocSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b1d0c" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#7c2d12" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="ocPool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="ocFur2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e5ba8a"/>
+      <stop offset="100%" stop-color="#b87e4b"/>
+    </linearGradient>
+    <style>
+      .oc-lan { transform-origin: 48px 18px; animation: ocLanSway 3s ease-in-out infinite alternate; }
+      .oc-actor { animation: ocJourney 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .oc-float { animation: ocFloat 1.6s ease-in-out infinite alternate; }
+      .oc-splash { animation: ocSplash 0.6s ease-in-out infinite alternate; }
+      .oc-steam { animation: ocStageSteam 2.4s ease-in-out infinite alternate; }
+      .oc-zen { animation: ocZenPop 8s ease-out infinite; opacity: 0; }
+
+      @keyframes ocLanSway { 0% { transform: rotate(-5deg); } 100% { transform: rotate(5deg); } }
+      @keyframes ocFloat { 0% { transform: translateY(-2px) rotate(-1.5deg); } 100% { transform: translateY(2px) rotate(1.5deg); } }
+      @keyframes ocSplash { 0% { opacity: 0.55; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.15); } }
+      @keyframes ocStageSteam { 0% { opacity: 0.25; transform: translateY(2px); } 100% { opacity: 0.72; transform: translateY(-5px); } }
+      @keyframes ocJourney {
+        0% { transform: translate(-42px, 0); opacity: 0; }
+        8% { opacity: 1; }
+        28% { transform: translate(118px, 0); opacity: 1; }
+        /* Dung duoi ong tre xa nuoc am */
+        74% { transform: translate(118px, 0); opacity: 1; }
+        94%, 100% { transform: translate(236px, 0); opacity: 0; }
+      }
+      @keyframes ocZenPop {
+        0%, 34%, 74%, 100% { opacity: 0; transform: translateY(4px) scale(0.7); }
+        42%, 68% { opacity: 1; transform: translateY(-4px) scale(1); }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#ocStageClip)">
+    <g transform="translate(0, -14)">
+    <rect x="0" y="14" width="260" height="71" rx="8" fill="url(#ocSky)"/>
+
+    <!-- Hang rao go va tre suoi nuoc nong -->
+    <g opacity="0.82">
+      <rect x="0" y="34" width="260" height="34" fill="#78350f" stroke="#4e2d18" stroke-width="1.2"/>
+      <path d="M 24 34 L 24 68 M 48 34 L 48 68 M 72 34 L 72 68 M 96 34 L 96 68 M 120 34 L 120 68 M 144 34 L 144 68 M 168 34 L 168 68 M 192 34 L 192 68 M 216 34 L 216 68 M 240 34 L 240 68" stroke="#4e2d18" stroke-width="1.1"/>
+      <rect x="0" y="32" width="260" height="4" fill="#92400e" stroke="#4e2d18" stroke-width="1"/>
+    </g>
+
+    <!-- Den long go onsen ben trai -->
+    <g class="oc-lan">
+      <line x1="48" y1="0" x2="48" y2="18" stroke="#4e2d18" stroke-width="1.5"/>
+      <path d="M 37 18 L 48 11 L 59 18 Z" fill="#78350f" stroke="#4e2d18" stroke-width="1.2"/>
+      <rect x="41" y="18" width="14" height="16" rx="2" fill="#fef08a" stroke="#4e2d18" stroke-width="1.3"/>
+      <text x="48" y="29" font-family="Segoe UI, sans-serif" font-size="8" font-weight="900" fill="#9a3412" text-anchor="middle">♨</text>
+    </g>
+
+    <!-- Ong tre Shishi-odoshi xa nuoc am ben phai -->
+    <g>
+      <rect x="218" y="28" width="8" height="40" rx="2" fill="#65a30d" stroke="#4e2d18" stroke-width="1.4"/>
+      <path d="M 222 36 L 162 42 L 163 48 L 222 44 Z" fill="#84cc16" stroke="#4e2d18" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Dong nuoc am chay xuong -->
+      <path d="M 162 45 Q 155 56 155 72" fill="none" stroke="#e0f2fe" stroke-width="4.5" stroke-linecap="round" opacity="0.88"/>
+      <g class="oc-splash" fill="#ffffff">
+        <circle cx="151" cy="70" r="2.2"/>
+        <circle cx="159" cy="69" r="2"/>
+      </g>
+    </g>
+
+    <!-- Hoi nuoc am -->
+    <g class="oc-steam" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+      <path d="M 86 58 Q 81 46 88 36"/>
+      <path d="M 190 56 Q 185 44 192 34"/>
+    </g>
+
+    <!-- Nhan vat chinh: Capybara troi vao duoi dong nuoc am -> chill -> troi di muot -->
+    <g class="oc-actor">
+      <g class="oc-float">
+        <ellipse cx="30" cy="66" rx="18" ry="11" fill="url(#ocFur2)" stroke="#4e2d18" stroke-width="1.8"/>
+        <ellipse cx="42" cy="54" rx="13" ry="10.5" fill="url(#ocFur2)" stroke="#4e2d18" stroke-width="1.8"/>
+        <ellipse cx="51" cy="56" rx="6.2" ry="4.5" fill="#8c5832" stroke="#4e2d18" stroke-width="1.5"/>
+        <path d="M 38 52 Q 41 50 44 52" fill="none" stroke="#4e2d18" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="36" cy="56" rx="2.6" ry="1.5" fill="#ff758f" opacity="0.85"/>
+        <!-- Quyt yuzu tren dau -->
+        <circle cx="40" cy="40" r="5.5" fill="#fb923c" stroke="#4e2d18" stroke-width="1.5"/>
+        <path d="M 40 34.5 L 44 33" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Bong zen chill -->
+    <g class="oc-zen">
+      <rect x="128" y="16" width="44" height="14" rx="7" fill="#7c2d12" stroke="#fdba74" stroke-width="1.1"/>
+      <text x="150" y="25.5" font-family="Segoe UI, sans-serif" font-size="7" font-weight="800" fill="#ffedd5" text-anchor="middle">♨️ ZEN</text>
+    </g>
+
+    <!-- Mat nuoc suoi xanh am va quyt yuzu troi -->
+    <path d="M 0 68 Q 65 63 130 68 T 260 68 L 260 95 L 0 95 Z" fill="url(#ocPool)" stroke="#4e2d18" stroke-width="1.4"/>
+    <circle cx="76" cy="79" r="5" fill="#fb923c" stroke="#4e2d18" stroke-width="1.4"/>
+    <circle cx="204" cy="78" r="5.2" fill="#fb923c" stroke="#4e2d18" stroke-width="1.4"/>
+    </g>
+  </g>
+</svg>

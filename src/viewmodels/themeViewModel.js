@@ -15,7 +15,16 @@ const ThemeViewModel = (function () {
         sfxEnabled: true,
         bgmEnabled: false,
         aiChimeEnabled: true,
-        soundVolume: 55
+        soundVolume: 55,
+        sidebarOpacity: 42,       // 0..90% translucent glassmorphism
+        particleDensity: 'medium', // 'off' | 'low' | 'medium' | 'high'
+        customDecorOverlay: true,
+        parallaxEnabled: true,
+        ambientGlow: true,
+        timeOfDayEnabled: true,
+        zenMode: false,
+        ambientMix: { rain: false, fire: false, ocean: false, noise: false },
+        eyeRestEnabled: false
     };
 
     const typingState = {
@@ -23,6 +32,14 @@ const ThemeViewModel = (function () {
         lastParticle: 0,
         pauseTimer: null,
         clearTimer: null
+    };
+
+    const pomodoroState = {
+        running: false,
+        mode: 'focus',            // 'focus' | 'break'
+        remainingSec: 25 * 60,
+        totalSec: 25 * 60,
+        timerId: null
     };
 
     const aiTracker = {
@@ -177,6 +194,122 @@ const ThemeViewModel = (function () {
         StorageService.save(config);
     }
 
+    function setSidebarOpacity(val) {
+        const parsed = parseInt(val, 10);
+        config.sidebarOpacity = isNaN(parsed) ? 42 : Math.max(0, Math.min(90, parsed));
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    function setParticleDensity(density) {
+        if (!['off', 'low', 'medium', 'high'].includes(density)) density = 'medium';
+        config.particleDensity = density;
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    function setCustomDecorOverlay(enabled) {
+        config.customDecorOverlay = !!enabled;
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    function setParallaxEnabled(enabled) {
+        config.parallaxEnabled = !!enabled;
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    function setAmbientGlow(enabled) {
+        config.ambientGlow = !!enabled;
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    function setTimeOfDayEnabled(enabled) {
+        config.timeOfDayEnabled = !!enabled;
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    function setZenMode(enabled) {
+        config.zenMode = !!enabled;
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    function toggleZenMode() {
+        setZenMode(!config.zenMode);
+        return config.zenMode;
+    }
+
+    function setAmbientChannel(channel, enabled) {
+        if (!config.ambientMix || typeof config.ambientMix !== 'object') {
+            config.ambientMix = { rain: false, fire: false, ocean: false, noise: false };
+        }
+        config.ambientMix = Object.assign({}, config.ambientMix, { [channel]: !!enabled });
+        notify('sound-changed');
+        StorageService.save(config);
+    }
+
+    function setEyeRestEnabled(enabled) {
+        config.eyeRestEnabled = !!enabled;
+        notify('config-changed');
+        StorageService.save(config);
+    }
+
+    // ---- Pomodoro Timer State ----
+    function getPomodoroState() {
+        return {
+            running: pomodoroState.running,
+            mode: pomodoroState.mode,
+            remainingSec: pomodoroState.remainingSec,
+            totalSec: pomodoroState.totalSec
+        };
+    }
+
+    function startPomodoro(mins) {
+        if (typeof mins === 'number' && mins > 0) {
+            pomodoroState.totalSec = mins * 60;
+            pomodoroState.remainingSec = mins * 60;
+            pomodoroState.mode = 'focus';
+        } else if (pomodoroState.remainingSec <= 0) {
+            pomodoroState.remainingSec = pomodoroState.totalSec;
+        }
+        if (pomodoroState.running) return;
+        pomodoroState.running = true;
+        clearInterval(pomodoroState.timerId);
+        pomodoroState.timerId = setInterval(() => {
+            if (!pomodoroState.running) return;
+            pomodoroState.remainingSec = Math.max(0, pomodoroState.remainingSec - 1);
+            if (pomodoroState.remainingSec === 0) {
+                pomodoroState.running = false;
+                clearInterval(pomodoroState.timerId);
+                pomodoroState.timerId = null;
+                notify('pomodoro-done');
+            } else {
+                notify('pomodoro-tick');
+            }
+        }, 1000);
+        notify('pomodoro-tick');
+    }
+
+    function pausePomodoro() {
+        pomodoroState.running = false;
+        clearInterval(pomodoroState.timerId);
+        pomodoroState.timerId = null;
+        notify('pomodoro-tick');
+    }
+
+    function resetPomodoro(mins) {
+        pausePomodoro();
+        const m = (typeof mins === 'number' && mins > 0) ? mins : 25;
+        pomodoroState.mode = 'focus';
+        pomodoroState.totalSec = m * 60;
+        pomodoroState.remainingSec = m * 60;
+        notify('pomodoro-tick');
+    }
+
     // ---- AI Working / Done Reaction State Machine ----
     function getAiState() {
         return aiTracker.status;
@@ -277,6 +410,20 @@ const ThemeViewModel = (function () {
         setBgmEnabled,
         setAiChimeEnabled,
         setSoundVolume,
+        setSidebarOpacity,
+        setParticleDensity,
+        setCustomDecorOverlay,
+        setParallaxEnabled,
+        setAmbientGlow,
+        setTimeOfDayEnabled,
+        setZenMode,
+        toggleZenMode,
+        setAmbientChannel,
+        setEyeRestEnabled,
+        getPomodoroState,
+        startPomodoro,
+        pausePomodoro,
+        resetPomodoro,
         getAiState,
         syncAiStatus,
         recordKeystroke,

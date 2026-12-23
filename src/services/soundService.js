@@ -23,8 +23,11 @@ const SoundService = (function () {
         sfxEnabled: true,
         bgmEnabled: false,
         volume: 65,
-        themeId: 'jade-dragon'
+        themeId: 'jade-dragon',
+        ambientMix: { rain: false, fire: false, ocean: false, noise: false }
     };
+
+    const ambientNodes = {}; // { rain, fire, ocean, noise } -> { stop() }
 
     let lastKeyTime = 0;
     let keyToggle = 0;
@@ -54,7 +57,10 @@ const SoundService = (function () {
         'halloween-pumpkin': { vi: 'Gõ mộc cầm gỗ • Bản Nocturne Hộp Nhạc & Piano Bí Ẩn',  en: 'Wooden Xylophone • Enchanted Moonlight Piano & Celesta' },
         'midautumn-carp':    { vi: 'Đàn Tranh & Trống ếch • Đàn Tranh, Guitar & Piano Trăng Rằm', en: 'Lotus Zither • Moonlit Đàn Tranh, Guitar & Piano' },
         'valentine-cupid':   { vi: 'Cung đàn Hạc • Guitar Nylon & Jazz Piano Lãng Mạn',    en: 'Harp Bowstring • Romantic Nylon Guitar & Felt Piano' },
-        'summer-corgi':      { vi: 'Ukulele nắng biển • Guitar Acoustic, Ukulele & Sóng Biển', en: 'Sunny Ukulele • Breezy Acoustic Guitar & Ocean Surf' }
+        'summer-corgi':      { vi: 'Ukulele nắng biển • Guitar Acoustic, Ukulele & Sóng Biển', en: 'Sunny Ukulele • Breezy Acoustic Guitar & Ocean Surf' },
+        'onsen-capybara':    { vi: 'Ống tre & Giọt nước suối • Đàn Koto & Piano Suối Ấm',  en: 'Bamboo Shishi-odoshi • Warm Onsen Koto & Felt Piano' },
+        'matcha-panda':      { vi: 'Phím cơ Thocky kem mịn • Lo-Fi Matcha Piano & Guitar', en: 'Creamy Matcha Thock • Lo-Fi Tea House Piano & Guitar' },
+        'saigon-coffee':     { vi: 'Đàn Tranh & Sáo Trúc ★ • Dân ca Bèo Dạt Mây Trôi', en: 'Đàn Tranh & Bamboo Flute ★ • Bèo Dạt Mây Trôi Folk' }
     };
 
     function getMeta(themeId, lang) {
@@ -788,6 +794,36 @@ const SoundService = (function () {
                 const uke = [60, 64, 67, 69, 72];
                 stringAt('ukulele', uke[keyToggle % uke.length], 0.16, now, fxGain);
             }
+        },
+        'onsen-capybara': (sp) => {
+            const now = ctx.currentTime;
+            if (sp) {
+                toneAt('sine', 420, 260, 0.08, 0.16, now, fxGain, 1200);
+                [64, 69, 71, 76].forEach((m, i) => stringAt('zither', m, 0.13, now + i * 0.032, fxGain));
+            } else {
+                const drop = [520, 587, 659, 740, 830];
+                const f = drop[keyToggle % drop.length];
+                toneAt('sine', f * 0.85, f * 1.15, 0.055, 0.11, now, fxGain, 1600);
+            }
+        },
+        'matcha-panda': (sp) => {
+            const now = ctx.currentTime;
+            const bodyFreq = sp ? 128 : (182 + (keyToggle % 3) * 14);
+            toneAt('triangle', bodyFreq, bodyFreq * 0.6, sp ? 0.06 : 0.045, sp ? 0.19 : 0.15, now, fxGain, 950);
+            pianoAt(sp ? 74 : (67 + (keyToggle % 4) * 2), 0.11, now + 0.01, fxGain);
+        },
+        'saigon-coffee': (sp) => {
+            const now = ctx.currentTime;
+            if (sp) {
+                // Warm Vietnamese pentatonic Đàn Tranh pluck + iced glass clink
+                stringAt('zither', 79, 0.14, now, fxGain);
+                stringAt('zither', 84, 0.11, now + 0.055, fxGain);
+                pianoAt(76, 0.09, now + 0.02, fxGain);
+            } else {
+                const clink = [72, 74, 76, 79, 81];
+                fmKey(m2f(clink[keyToggle % clink.length]), 2.6, 0.85, 0.055, 0.09, 0);
+                toneAt('triangle', 155, 85, 0.035, 0.12, now, fxGain, 800);
+            }
         }
     };
 
@@ -1202,6 +1238,94 @@ const SoundService = (function () {
                 const sunny = { 0: 76, 3: 79, 6: 81, 8: 79, 12: 74, 16: 76, 19: 79, 22: 84, 24: 81, 28: 79 };
                 if (sunny[s]) stringAt('guitar', sunny[s], 0.135, t);
             }
+        },
+        // 22. Onsen Capybara: Tranquil Japanese Koto, Warm Felt Piano & Steam Mist
+        'onsen-capybara': {
+            sec: 0.26, len: 32,
+            tick: (s, t) => {
+                const bars = [[50, 57, 62, 64], [48, 55, 60, 64], [45, 52, 57, 62], [43, 50, 55, 62]];
+                const c = bars[Math.floor(s / 8)];
+                const sub = s % 8;
+                if (sub === 0) bassAt(c[0] - 12, 1.9, 0.11, t);
+                if (sub % 2 === 0) stringAt('zither', c[(sub / 2) % 4] + 12, 0.09, t);
+                const zen = { 2: 74, 6: 76, 10: 72, 14: 74, 18: 76, 22: 79, 26: 74, 30: 72 };
+                if (zen[s]) pianoAt(zen[s], 0.14, t);
+            }
+        },
+        // 23. Matcha Panda: Warm Tea-House Lo-Fi Felt Piano & Gentle Nylon Guitar
+        'matcha-panda': {
+            sec: 0.23, len: 32,
+            tick: (s, t) => {
+                const bars = [[53, 57, 60, 64], [50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]];
+                const c = bars[Math.floor(s / 8)];
+                const sub = s % 8;
+                if (sub === 0) {
+                    bassAt(c[0] - 12, 1.7, 0.12, t);
+                    c.forEach((n, i) => pianoAt(n, 0.085, t + i * 0.025));
+                }
+                const lofi = { 3: 72, 6: 76, 10: 74, 14: 72, 18: 77, 21: 76, 26: 72, 29: 74 };
+                if (lofi[s]) stringAt('guitar', lofi[s], 0.12, t);
+            }
+        },
+        // 24. Chim Lạc Cà Phê (Vietnam Heritage): Traditional "Bèo Dạt Mây Trôi" (Quan Họ Bắc Ninh) — Sáo Trúc, Đàn Tranh & Felt Piano
+        'saigon-coffee': {
+            sec: 0.28, len: 64,
+            tick: (s, t) => {
+                // C Major / A Minor Vietnamese Pentatonic (C - D - E - G - A)
+                const bars = [
+                    [48, 55, 60, 64], // C
+                    [45, 52, 57, 60], // Am
+                    [41, 48, 53, 57], // F
+                    [43, 50, 55, 59], // G
+                    [48, 55, 60, 64], // C
+                    [45, 52, 57, 60], // Am
+                    [50, 57, 60, 64], // Dm7
+                    [48, 55, 60, 64]  // C
+                ];
+                const barIdx = Math.floor(s / 8);
+                const c = bars[barIdx];
+                const sub = s % 8;
+
+                // Warm bass & lush evening pad
+                if (sub === 0) {
+                    bassAt(c[0] - 12, 2.1, 0.115, t);
+                    if (barIdx % 2 === 0) warmPadAt([c[1], c[2], c[3]], 4.2, 0.045, t);
+                }
+                // Delicate Đàn Tranh (zither) pentatonic accompaniment
+                if (sub === 0 || sub === 2 || sub === 4 || sub === 6) {
+                    stringAt('zither', c[(sub / 2) % 4] + 12, 0.075, t);
+                }
+                // Soft felt piano chord cushion on beat 4
+                if (sub === 4) {
+                    pianoAt(c[2], 0.075, t);
+                    pianoAt(c[3], 0.065, t + 0.02);
+                }
+
+                // Main Melody: "Bèo Dạt Mây Trôi" [midi, durationSec, graceMidi]
+                const melody = {
+                    // Phrase 1: Bèo dạt mây trôi, chốn xa xôi...
+                    0: [79, 0.80, 76], 3: [76, 0.30, 0], 4: [72, 0.55, 0], 6: [74, 0.28, 0], 7: [76, 0.28, 0],
+                    8: [79, 0.82, 76], 11: [76, 0.28, 0], 12: [74, 0.52, 0], 14: [72, 0.28, 0], 15: [69, 0.45, 0],
+                    // Phrase 2: Em ơi, anh vẫn đợi... chim sa tang tính tình cá lội...
+                    16: [72, 1.05, 69], 20: [76, 0.52, 0], 22: [79, 0.28, 0], 23: [81, 0.28, 0],
+                    24: [79, 0.80, 81], 27: [81, 0.28, 0], 28: [79, 0.52, 0], 30: [76, 0.28, 0], 31: [74, 0.32, 0],
+                    // Phrase 3: Em ơi, anh vẫn đợi... bèo dạt mây trôi...
+                    32: [72, 1.05, 74], 36: [76, 0.52, 0], 38: [76, 0.28, 0], 39: [74, 0.28, 0],
+                    40: [72, 0.55, 0], 42: [69, 0.55, 0], 44: [72, 0.52, 0], 46: [74, 0.28, 0], 47: [76, 0.28, 0],
+                    // Phrase 4: Chờ người mấy đợi, chan chứa xin chờ...
+                    48: [79, 0.55, 76], 50: [81, 0.52, 0], 52: [79, 0.52, 0], 54: [76, 0.28, 0], 55: [74, 0.28, 0],
+                    56: [72, 0.55, 74], 58: [74, 0.28, 0], 59: [76, 0.28, 0], 60: [72, 1.10, 0]
+                };
+                const m = melody[s];
+                if (m) {
+                    softFluteAt(m[0], m[1], 0.145, t, m[2] || 0);
+                    stringAt('zither', m[0], 0.085, t);
+                }
+                // Gentle Đàn Tranh resolving flourish at end of phrase
+                if (s === 62) {
+                    strumAt('zither', [72, 76, 79, 84], 0.10, t, 0.055);
+                }
+            }
         }
     };
 
@@ -1246,22 +1370,170 @@ const SoundService = (function () {
         lookaheadTimer = setInterval(schedulerLoop, 55);
     }
 
+    // ---- Zero-MP3 Ambient Sound Mixer (Rain, Fireplace, Ocean, Velvet Noise) ----
+    function buildPinkLoopBuffer(c, seconds) {
+        const sr = c.sampleRate;
+        const len = Math.floor(sr * seconds);
+        const buf = c.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+            const out = buf.getChannelData(ch);
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < len; i++) {
+                const w = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + w * 0.0555179;
+                b1 = 0.99332 * b1 + w * 0.0750759;
+                b2 = 0.96900 * b2 + w * 0.1538520;
+                b3 = 0.86650 * b3 + w * 0.3104856;
+                b4 = 0.55000 * b4 + w * 0.5329522;
+                b5 = -0.7616 * b5 - w * 0.0168980;
+                out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.055;
+                b6 = w * 0.115926;
+            }
+        }
+        return buf;
+    }
+
+    let pinkLoopBuf = null;
+
+    function startAmbientChannel(key) {
+        if (ambientNodes[key]) return;
+        const c = ensureContext();
+        if (!c || !masterGain) return;
+        if (!pinkLoopBuf) pinkLoopBuf = buildPinkLoopBuffer(c, 4.0);
+
+        const src = c.createBufferSource();
+        src.buffer = pinkLoopBuf;
+        src.loop = true;
+
+        const outGain = c.createGain();
+        outGain.gain.setValueAtTime(0.0001, c.currentTime);
+        outGain.connect(masterGain);
+
+        const cleanupExtras = [];
+
+        if (key === 'rain') {
+            const bp = c.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1100;
+            bp.Q.value = 0.55;
+            const hp = c.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 320;
+            src.connect(hp);
+            hp.connect(bp);
+            bp.connect(outGain);
+            outGain.gain.linearRampToValueAtTime(0.38, c.currentTime + 0.6);
+        } else if (key === 'fire') {
+            const lp = c.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.value = 175;
+            src.connect(lp);
+            lp.connect(outGain);
+            outGain.gain.linearRampToValueAtTime(0.55, c.currentTime + 0.6);
+            const crackleTimer = setInterval(() => {
+                if (!ctx || !ambientNodes.fire || !state.enabled) return;
+                if (Math.random() > 0.58) return;
+                try {
+                    const now = ctx.currentTime;
+                    const osc = ctx.createBufferSource();
+                    osc.buffer = pinkLoopBuf;
+                    const f = ctx.createBiquadFilter();
+                    f.type = 'bandpass';
+                    f.frequency.value = 1600 + Math.random() * 2400;
+                    f.Q.value = 3.2;
+                    const g = ctx.createGain();
+                    const peak = 0.06 + Math.random() * 0.14;
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(peak, now + 0.004);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+                    osc.connect(f);
+                    f.connect(g);
+                    g.connect(outGain);
+                    osc.start(now, Math.random() * 3.5, 0.03);
+                } catch (e) {}
+            }, 220);
+            cleanupExtras.push(() => clearInterval(crackleTimer));
+        } else if (key === 'ocean') {
+            const lp = c.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.value = 520;
+            lp.Q.value = 0.8;
+            const lfo = c.createOscillator();
+            lfo.type = 'sine';
+            lfo.frequency.value = 0.11;
+            const lfoDepth = c.createGain();
+            lfoDepth.gain.value = 340;
+            lfo.connect(lfoDepth);
+            lfoDepth.connect(lp.frequency);
+            lfo.start();
+            src.connect(lp);
+            lp.connect(outGain);
+            outGain.gain.linearRampToValueAtTime(0.46, c.currentTime + 0.8);
+            cleanupExtras.push(() => { try { lfo.stop(); lfo.disconnect(); } catch (e) {} });
+        } else {
+            // Soft velvet brown/pink focus noise
+            const lp = c.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.value = 480;
+            src.connect(lp);
+            lp.connect(outGain);
+            outGain.gain.linearRampToValueAtTime(0.32, c.currentTime + 0.6);
+        }
+
+        src.start();
+        ambientNodes[key] = {
+            stop() {
+                cleanupExtras.forEach(fn => { try { fn(); } catch (e) {} });
+                try {
+                    const now = c.currentTime;
+                    outGain.gain.cancelScheduledValues(now);
+                    outGain.gain.setValueAtTime(outGain.gain.value, now);
+                    outGain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+                    setTimeout(() => {
+                        try { src.stop(); src.disconnect(); outGain.disconnect(); } catch (e) {}
+                    }, 300);
+                } catch (e) {}
+            }
+        };
+    }
+
+    function stopAmbientChannel(key) {
+        if (!ambientNodes[key]) return;
+        try { ambientNodes[key].stop(); } catch (e) {}
+        delete ambientNodes[key];
+    }
+
+    function syncAmbientMixer() {
+        const mix = state.ambientMix || {};
+        ['rain', 'fire', 'ocean', 'noise'].forEach(key => {
+            if (state.enabled && mix[key]) {
+                startAmbientChannel(key);
+            } else {
+                stopAmbientChannel(key);
+            }
+        });
+    }
+
     function wireUserGestureUnlock() {
         if (unlockWired || typeof document === 'undefined') return;
         unlockWired = true;
         const unlock = () => {
             if (!state.enabled) return;
+            const hasAmbient = state.ambientMix && Object.values(state.ambientMix).some(Boolean);
             if (ctx) {
                 unlockMobileAudio(ctx);
                 if (ctx.state !== 'running') {
                     ctx.resume().then(() => {
                         if (state.bgmEnabled && !lookaheadTimer) restartBgmIfNeeded();
+                        if (hasAmbient) syncAmbientMixer();
                     }).catch(() => {});
-                } else if (state.bgmEnabled && !lookaheadTimer) {
-                    restartBgmIfNeeded();
+                } else {
+                    if (state.bgmEnabled && !lookaheadTimer) restartBgmIfNeeded();
+                    if (hasAmbient) syncAmbientMixer();
                 }
-            } else if (state.bgmEnabled) {
-                restartBgmIfNeeded();
+            } else {
+                if (state.bgmEnabled) restartBgmIfNeeded();
+                if (hasAmbient) syncAmbientMixer();
             }
         };
         document.addEventListener('touchstart', unlock, { passive: true });
@@ -1283,6 +1555,9 @@ const SoundService = (function () {
         if (typeof next.aiChimeEnabled === 'boolean') state.aiChimeEnabled = next.aiChimeEnabled;
         if (typeof next.volume === 'number') state.volume = next.volume;
         if (typeof next.themeId === 'string') state.themeId = next.themeId;
+        if (next.ambientMix && typeof next.ambientMix === 'object') {
+            state.ambientMix = Object.assign({ rain: false, fire: false, ocean: false, noise: false }, next.ambientMix);
+        }
 
         wireUserGestureUnlock();
         if (ctx) syncGainValues();
@@ -1292,6 +1567,7 @@ const SoundService = (function () {
         } else if (prevTheme !== state.themeId || !prevBgm || !prevEnabled || !lookaheadTimer) {
             restartBgmIfNeeded();
         }
+        syncAmbientMixer();
     }
 
     function playDoneChime(themeId, force) {

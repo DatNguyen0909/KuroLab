@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Chim Lac Ca Phe (pet.svg) - Chuan Style Mau 1: xoa dau nham tit mat ^ ^ + tim bay -->
+  <defs>
+    <linearGradient id="cpBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="cpCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="100%" stop-color="#f05a5b"/>
+    </linearGradient>
+    <linearGradient id="cpBeak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9e3d"/>
+      <stop offset="100%" stop-color="#e86f1c"/>
+    </linearGradient>
+    <linearGradient id="cpHat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="55%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#e2b44c"/>
+    </linearGradient>
+    <style>
+      .cp-nuzzle { transform-origin: 58px 98px; animation: cpNuzzle 1.15s ease-in-out infinite; }
+      .cp-tail { transform-origin: 78px 80px; animation: cpTail 0.48s ease-in-out infinite alternate; }
+      .cp-wing { transform-origin: 70px 72px; animation: cpWing 0.45s ease-in-out infinite alternate; }
+      .cp-hand { transform-origin: 58px 16px; animation: cpHand 1.15s ease-in-out infinite; }
+      .cp-h1 { animation: cpHeart 1.5s ease-out infinite; }
+      .cp-h2 { animation: cpHeart 1.5s ease-out 0.55s infinite; }
+      @keyframes cpNuzzle { 0%, 100% { transform: rotate(-2.5deg) scaleY(0.97); } 50% { transform: rotate(2.5deg) translateY(3px) scale(1.03, 0.92); } }
+      @keyframes cpTail { 0% { transform: rotate(-10deg); } 100% { transform: rotate(12deg); } }
+      @keyframes cpWing { 0% { transform: rotate(-8deg); } 100% { transform: rotate(12deg); } }
+      @keyframes cpHand { 0%, 100% { transform: translate(-5px, 0) rotate(-6deg); } 50% { transform: translate(5px, 4px) rotate(6deg); } }
+      @keyframes cpHeart { 0% { opacity: 0; transform: translateY(6px) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px) scale(1.18); } }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="109" rx="45" ry="5" fill="#4e2a10" opacity="0.2"/>
+
+  <!-- Ly ca phe ben trai -->
+  <g transform="translate(4, 70) scale(0.9)">
+    <path d="M 5 12 L 22 12 L 19.5 34 Q 13.5 37 7.5 34 Z" fill="#fffaf0" stroke="#5c3317" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M 7 18 L 20 18 L 18.8 29 L 8.2 29 Z" fill="#6d3b17"/>
+    <path d="M 8.2 29 L 18.8 29 L 18.2 33.5 Q 13.5 35.2 8.8 33.5 Z" fill="#fef3c7"/>
+  </g>
+
+  <g class="cp-tail" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M 79 81 L 96 68 Q 99 65 96 61 L 88 59 Q 84 59 82 64 L 76 75 Z" fill="url(#cpCoral)"/>
+    <path d="M 80 85 L 98 75 Q 102 72 98 68 L 91 67 L 78 78 Z" fill="url(#cpBody)"/>
+  </g>
+
+  <g fill="#f58220" stroke="#5c3317" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 50 96 L 42 100 L 46 102 L 42 105 L 52 102 L 55 98 Z"/>
+    <path d="M 66 97 L 60 103 L 64 104 L 62 108 L 71 103 L 73 98 Z"/>
+  </g>
+
+  <g class="cp-nuzzle">
+    <path d="M 39 67 C 29 73, 30 88, 42 92 C 44 84, 44 74, 39 67 Z" fill="url(#cpBody)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 36 65 C 34 46, 44 35, 60 35 C 76 35, 85 46, 84 63 C 90 70, 91 82, 84 91 C 78 99, 68 101, 56 101 C 43 101, 34 92, 34 79 C 34 73, 35 69, 36 65 Z" fill="url(#cpBody)" stroke="#5c3317" stroke-width="2.3" stroke-linejoin="round"/>
+    <ellipse cx="54" cy="86" rx="15.5" ry="13" fill="#fff8e1"/>
+    <path d="M 38 51 Q 45 70 57 74 Q 70 71 79 53" fill="none" stroke="#f05a5b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Mat nham tit ^ ^ -->
+    <path d="M 41 56 Q 45 50 49 56" fill="none" stroke="#5c3317" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 59 57 Q 64 51 69 57" fill="none" stroke="#5c3317" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="42" cy="62" rx="4.8" ry="2.6" fill="#ff758f" opacity="0.92"/>
+    <ellipse cx="70" cy="63" rx="5.2" ry="2.8" fill="#ff758f" opacity="0.92"/>
+
+    <path d="M 55 59 C 50 55, 44 56, 38 58 C 31 61, 25 64, 22 68 C 28 67, 36 65, 44 64 C 51 64, 55 62, 55 59 Z" fill="url(#cpBeak)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <g class="cp-wing">
+      <path d="M 69 69 C 80 72, 88 81, 88 91 C 78 93, 68 87, 65 77 C 65 73, 66 70, 69 69 Z" fill="url(#cpBody)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+
+    <path d="M 68 32 C 75 20, 88 17, 95 12 C 95 20, 89 26, 80 28 C 88 28, 94 26, 99 23 C 96 32, 87 36, 76 34 Z" fill="url(#cpCoral)" stroke="#5c3317" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="rotate(-12 57 36)">
+      <path d="M 21 46 L 58 17 L 95 46 Q 58 53 21 46 Z" fill="url(#cpHat)" stroke="#5c3317" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M 31 42 Q 58 47 85 42" fill="none" stroke="#f05a5b" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="58" cy="17" r="2.2" fill="#f05a5b" stroke="#5c3317" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Ban tay xoa dau -->
+  <g class="cp-hand">
+    <path d="M 42 18 C 42 11, 70 11, 70 18 C 70 23, 64 26, 56 26 C 48 26, 42 23, 42 18 Z" fill="#fed7aa" stroke="#5c3317" stroke-width="1.8"/>
+  </g>
+
+  <g class="cp-h1">
+    <path d="M 16 36 C 16 32.5, 11 32.5, 11 36 C 11 39.5, 16 43, 16 43 C 16 43, 21 39.5, 21 36 C 21 32.5, 16 32.5, 16 36 Z" fill="#f05a5b"/>
+  </g>
+  <g class="cp-h2">
+    <path d="M 98 42 C 98 38.5, 93 38.5, 93 42 C 93 45.5, 98 49, 98 49 C 98 49, 103 45.5, 103 42 C 103 38.5, 98 38.5, 98 42 Z" fill="#fde047"/>
+  </g>
+  <text x="92" y="96" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="800" fill="#fde68a">chíu~</text>
+</svg>

@@ -30,7 +30,8 @@ for (const entry of fs.readdirSync(stickersDir, { withFileTypes: true })) {
         action: readSvgDataUri(path.join(dir, 'action.svg')),
         typing: readSvgDataUri(path.join(dir, 'typing.svg')),
         thinking: readSvgDataUri(path.join(dir, 'thinking.svg')),
-        done: readSvgDataUri(path.join(dir, 'done.svg'))
+        done: readSvgDataUri(path.join(dir, 'done.svg')),
+        pet: readSvgDataUri(path.join(dir, 'pet.svg'))
     };
 }
 

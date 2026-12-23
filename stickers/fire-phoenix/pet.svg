@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="phxBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="phxGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="phxBelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#fecdd3"/>
+    </linearGradient>
+    <style>
+      /* Xoa dau (Pet): Phuong Hoang Lua cup canh om mat ngai ngung, long mao rung rinh, tim lua vang hong bay len */
+      .phx-head { transform-origin: 60px 66px; animation: phxNuzzle 1.15s ease-in-out infinite; }
+      .phx-wl { transform-origin: 34px 72px; animation: phxHugL 0.7s ease-in-out infinite alternate; }
+      .phx-wr { transform-origin: 86px 72px; animation: phxHugR 0.7s ease-in-out infinite alternate; }
+      .pet-hand { transform-origin: 60px 18px; animation: handPat 1.15s ease-in-out infinite; }
+      .h1 { animation: hRise 1.5s ease-out infinite; }
+      .h2 { animation: hRise 1.5s ease-out 0.55s infinite; }
+
+      @keyframes phxNuzzle {
+        0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+        50% { transform: translate(2px, 3px) rotate(4deg); }
+      }
+      @keyframes phxHugL { 0% { transform: rotate(-10deg); } 100% { transform: rotate(12deg); } }
+      @keyframes phxHugR { 0% { transform: rotate(10deg); } 100% { transform: rotate(-12deg); } }
+      @keyframes handPat {
+        0%, 100% { transform: translate(-4px, 0) rotate(-6deg); }
+        50% { transform: translate(5px, 4px) rotate(6deg); }
+      }
+      @keyframes hRise {
+        0% { opacity: 0; transform: translateY(8px) scale(0.5); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+      }
+    </style>
+  </defs>
+
+  <ellipse cx="60" cy="110" rx="28" ry="4.5" fill="#020617" opacity="0.34"/>
+
+  <path d="M40 94 C18 98, 8 80, 14 64 C18 76, 28 84, 42 86 Z" fill="url(#phxGold)" stroke="#881337" stroke-width="1.8"/>
+  <path d="M80 94 C102 98, 112 80, 106 64 C102 76, 92 84, 78 86 Z" fill="url(#phxGold)" stroke="#881337" stroke-width="1.8"/>
+
+  <g class="phx-wl">
+    <path d="M34 62 C12 52, 6 70, 18 82 C12 86, 20 94, 36 86 Z" fill="url(#phxBody)" stroke="#4c0519" stroke-width="2"/>
+  </g>
+  <g class="phx-wr">
+    <path d="M86 62 C108 52, 114 70, 102 82 C108 86, 100 94, 84 86 Z" fill="url(#phxBody)" stroke="#4c0519" stroke-width="2"/>
+  </g>
+
+  <ellipse cx="60" cy="83" rx="22" ry="19" fill="url(#phxBody)" stroke="#4c0519" stroke-width="2.2"/>
+  <ellipse cx="60" cy="86" rx="14" ry="13" fill="url(#phxBelly)"/>
+  <ellipse cx="49" cy="101" rx="5.5" ry="3.5" fill="url(#phxGold)" stroke="#4c0519" stroke-width="1.6"/>
+  <ellipse cx="71" cy="101" rx="5.5" ry="3.5" fill="url(#phxGold)" stroke="#4c0519" stroke-width="1.6"/>
+
+  <!-- Trai tim lua om truoc nguc -->
+  <path d="M 60 81 C 60 76.5, 53 76.5, 53 81 C 53 85.5, 60 91, 60 91 C 60 91, 67 85.5, 67 81 C 67 76.5, 60 76.5, 60 81 Z" fill="url(#phxGold)" stroke="#be185d" stroke-width="1.2"/>
+
+  <g class="phx-head">
+    <path d="M60 28 C53 16, 57 8, 60 7 C63 8, 67 16, 60 28 Z" fill="url(#phxGold)" stroke="#881337" stroke-width="1.8"/>
+    <path d="M54 29 C42 18, 42 10, 46 10 C50 11, 53 19, 56 28 Z" fill="url(#phxBody)" stroke="#881337" stroke-width="1.6"/>
+    <path d="M66 29 C78 18, 78 10, 74 10 C70 11, 67 19, 64 28 Z" fill="url(#phxBody)" stroke="#881337" stroke-width="1.6"/>
+
+    <ellipse cx="60" cy="52" rx="28" ry="24" fill="url(#phxBody)" stroke="#4c0519" stroke-width="2.2"/>
+    <path d="M36 50 C36 38, 84 38, 84 50 C84 67, 68 74, 60 74 C52 74, 36 67, 36 50 Z" fill="url(#phxBelly)"/>
+
+    <!-- Mat nham cuoi hanh phuc ^ ^ -->
+    <path d="M 41 53 Q 47 45 53 53" fill="none" stroke="#881337" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 67 53 Q 73 45 79 53" fill="none" stroke="#881337" stroke-width="3" stroke-linecap="round"/>
+
+    <polygon points="56,56 64,56 60,62" fill="url(#phxGold)" stroke="#9a3412" stroke-width="1.4" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="59" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.9"/>
+    <ellipse cx="82" cy="59" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.9"/>
+  </g>
+
+  <g class="pet-hand">
+    <path d="M 46 22 C 46 15, 74 15, 74 22 C 74 27, 68 29, 60 29 C 52 29, 46 27, 46 22 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+  </g>
+
+  <g class="h1">
+    <path d="M 22 36 C 22 32.5, 17 32.5, 17 36 C 17 39.5, 22 43, 22 43 C 22 43, 27 39.5, 27 36 C 27 32.5, 22 32.5, 22 36 Z" fill="#fde047"/>
+  </g>
+  <g class="h2">
+    <path d="M 98 34 C 98 30.5, 93 30.5, 93 34 C 93 37.5, 98 41, 98 41 C 98 41, 103 37.5, 103 34 C 103 30.5, 98 30.5, 98 34 Z" fill="#f472b6"/>
+  </g>
+</svg>

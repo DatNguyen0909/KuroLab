@@ -339,6 +339,54 @@ body[data-ag-theme="summer-corgi"] .ag-custom-input-wrapper:hover > .ag-input-st
   filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5)) drop-shadow(0 0 14px rgba(6,182,212,0.85)) !important;
 }
 
+/* 22. Capybara Suối Nước Nóng (onsen-capybara): Trôi bồng bềnh suối nước nóng & quýt yuzu */
+body[data-ag-theme="onsen-capybara"] .ag-bubble-sticker,
+body[data-ag-theme="onsen-capybara"] .ag-input-sticker,
+.ag-theme-card[data-theme-id="onsen-capybara"] .ag-card-sticker {
+  animation: agIdleCapy 3.4s ease-in-out infinite !important;
+}
+@keyframes agIdleCapy {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+body[data-ag-theme="onsen-capybara"] .ag-custom-user-bubble:hover > .ag-bubble-sticker-action,
+body[data-ag-theme="onsen-capybara"] .ag-custom-input-wrapper:hover > .ag-input-sticker-action,
+.ag-theme-card[data-theme-id="onsen-capybara"]:hover .ag-card-sticker-action {
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5)) drop-shadow(0 0 14px rgba(251,146,60,0.8)) !important;
+}
+
+/* 23. Gấu Trúc Matcha (matcha-panda): Lăn tròn rừng trúc ôm ly trà sữa matcha */
+body[data-ag-theme="matcha-panda"] .ag-bubble-sticker,
+body[data-ag-theme="matcha-panda"] .ag-input-sticker,
+.ag-theme-card[data-theme-id="matcha-panda"] .ag-card-sticker {
+  animation: agIdlePanda 2.8s ease-in-out infinite !important;
+}
+@keyframes agIdlePanda {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2.5deg); }
+}
+body[data-ag-theme="matcha-panda"] .ag-custom-user-bubble:hover > .ag-bubble-sticker-action,
+body[data-ag-theme="matcha-panda"] .ag-custom-input-wrapper:hover > .ag-input-sticker-action,
+.ag-theme-card[data-theme-id="matcha-panda"]:hover .ag-card-sticker-action {
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5)) drop-shadow(0 0 14px rgba(132,204,22,0.8)) !important;
+}
+
+/* 24. Chim Lạc Cà Phê Việt Nam (saigon-coffee): Chim Lạc vàng & đỏ nhạt uống cà phê phin, hút thuốc lào */
+body[data-ag-theme="saigon-coffee"] .ag-bubble-sticker,
+body[data-ag-theme="saigon-coffee"] .ag-input-sticker,
+.ag-theme-card[data-theme-id="saigon-coffee"] .ag-card-sticker {
+  animation: agIdleSaigon 3.0s ease-in-out infinite !important;
+}
+@keyframes agIdleSaigon {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-5px) scale(0.98, 1.03); }
+}
+body[data-ag-theme="saigon-coffee"] .ag-custom-user-bubble:hover > .ag-bubble-sticker-action,
+body[data-ag-theme="saigon-coffee"] .ag-custom-input-wrapper:hover > .ag-input-sticker-action,
+.ag-theme-card[data-theme-id="saigon-coffee"]:hover .ag-card-sticker-action {
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5)) drop-shadow(0 0 14px rgba(251,113,133,0.72)) drop-shadow(0 0 8px rgba(245,158,11,0.75)) !important;
+}
+
 /* ========================================================
    TYPING REACTION: per-mascot keystroke particles + thinking bubble
    (3 states: typing / typing-fast / pause)
@@ -405,9 +453,10 @@ body[data-ag-theme="tet-lion"].ag-theme-active .ag-custom-input-wrapper.ag-typin
 body[data-ag-theme="code-cat"].ag-theme-active .ag-custom-input-wrapper.ag-typing > .ag-input-sticker { animation: agTyCodeCat calc(var(--ag-type-speed, 0.9s) * 0.35) ease-in-out infinite alternate !important; transform-origin: 50% 100% !important; }
 @keyframes agTyCodeCat { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-3px) rotate(-2deg); } }
 
-/* Themes with a dedicated typing/thinking/done SVG: the SVG animates itself, so disable outer CSS bounce */
+/* Themes with a dedicated typing/thinking/done/pet SVG: the SVG animates itself, so disable outer CSS bounce */
 body.ag-theme-active .ag-custom-input-wrapper.ag-typing:not(.ag-typing-pause).ag-has-typing-svg > .ag-input-sticker,
-body.ag-theme-active .ag-custom-input-wrapper.ag-has-ai-svg > .ag-input-sticker {
+body.ag-theme-active .ag-custom-input-wrapper.ag-has-ai-svg > .ag-input-sticker,
+body.ag-theme-active .ag-custom-input-wrapper.ag-petting > .ag-input-sticker:not(.ag-pet-hop) {
   animation: none !important;
 }
 
