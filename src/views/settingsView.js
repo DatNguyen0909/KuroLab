@@ -87,11 +87,11 @@ const SettingsView = (function () {
                 let hasGeneral = false, hasShortcuts = false, hasNotif = false;
                 for (let k = 0; k < kids.length; k++) {
                     if (isLeafText(kids[k], 'General')) hasGeneral = true;
-                    else if (isLeafText(kids[k], 'Shortcuts')) hasShortcuts = true;
+                    else if (isLeafText(kids[k], 'Shortcuts') || isLeafText(kids[k], 'Keyboard Shortcuts')) hasShortcuts = true;
                     else if (isLeafText(kids[k], 'Notifications')) hasNotif = true;
                 }
-                if (hasGeneral && hasShortcuts && hasNotif) {
-                    const shortNav = (list.textContent || '').length < 400;
+                if (hasGeneral && (hasShortcuts || hasNotif)) {
+                    const shortNav = (list.textContent || '').length < 600;
                     if (isInsideFloatingLayer(list) || shortNav) return { tab: tab, list: list };
                     break;
                 }
@@ -423,7 +423,10 @@ const SettingsView = (function () {
 
         let templateTab = appearanceTab;
         const allSiblings = Array.from(parentList.children);
-        const shortcutsTab = allSiblings.find(c => (c.textContent || '').trim() === 'Shortcuts');
+        const shortcutsTab = allSiblings.find(c => {
+            const t = (c.textContent || '').trim();
+            return t === 'Shortcuts' || t === 'Keyboard Shortcuts';
+        });
         const notifTab = allSiblings.find(c => (c.textContent || '').trim() === 'Notifications');
         if (shortcutsTab && !shortcutsTab.className.includes('active')) {
             templateTab = shortcutsTab;
