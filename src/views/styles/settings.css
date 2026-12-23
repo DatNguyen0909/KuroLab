@@ -44,17 +44,36 @@
 }
 
 .ag-season-callout {
-  display: inline-flex !important;
+  display: flex !important;
   align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
   margin-top: 10px !important;
-  padding: 6px 12px 6px 8px !important;
-  border-radius: 99px !important;
+  padding: 7px 12px !important;
+  border-radius: 12px !important;
   background: rgba(255, 255, 255, 0.06) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   font-size: 12px !important;
   color: #f4f4f5 !important;
+}
+
+.ag-callout-main {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+  overflow: hidden !important;
+}
+
+.ag-callout-text {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 
 .ag-season-callout-icon {
@@ -65,11 +84,13 @@
 }
 
 .ag-season-status-pill {
-  padding: 2px 8px !important;
+  padding: 3px 9px !important;
   border-radius: 99px !important;
   font-size: 10.5px !important;
   font-weight: 700 !important;
   letter-spacing: 0.02em !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
 }
 
 .ag-sound-card {
@@ -98,6 +119,8 @@
   font-size: 11px !important;
   font-weight: 600 !important;
   cursor: pointer !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
   transition: all 0.18s ease !important;
 }
 

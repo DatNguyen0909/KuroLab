@@ -12,7 +12,7 @@ const SettingsView = (function () {
             seasonTodayLabel: 'Chủ đề hôm nay:',
             seasonActiveTag: 'ĐANG ÁP DỤNG',
             seasonReadyTag: 'GỢI Ý THEO LỊCH',
-            soundTitle: '🎧 Âm thanh Tương tác & Nhạc nền (21 Bộ độc bản)',
+            soundTitle: '🎧 Âm thanh Tương tác & Nhạc nền (24 Bộ độc bản)',
             soundDesc: 'Tổng hợp trực tiếp bằng Web Audio (0 KB MP3) — mỗi linh vật sở hữu tiếng gõ phím và giai điệu nền riêng biệt.',
             soundProfileLabel: 'Âm sắc hiện tại:',
             soundTestBtn: '▶️ Nghe thử',
@@ -20,14 +20,34 @@ const SettingsView = (function () {
             bgmLabel: '🎶 Nhạc nền thư giãn theo chủ đề',
             chimeLabel: '🔔 Chuông báo khi AI hoàn thành tác vụ',
             volLabel: '🔊 Âm lượng',
+            ambientTitle: '🌧️ Âm thanh thiên nhiên trộn thêm (0 KB MP3)',
+            ambientRain: '🌧️ Mưa rơi',
+            ambientFire: '🔥 Lửa trại',
+            ambientOcean: '🌊 Sóng biển',
+            ambientNoise: '☁️ Tiếng ồn êm',
+            atmoTitle: '✨ Sidebar Kính mờ, Nền sống động & Trải nghiệm',
+            atmoDesc: 'Tùy chỉnh độ trong suốt Sidebar, chiều sâu Parallax 3D, ánh sáng cực quang, khung giờ thực và chế độ tập trung.',
+            sidebarOpacityLabel: '🪟 Độ mờ kính Sidebar (thấp = trong suốt liền nền)',
+            densityLabel: '❄️ Mật độ hạt hiệu ứng',
+            densityOff: 'Tắt',
+            densityLow: 'Nhẹ',
+            densityMed: 'Vừa',
+            densityHigh: 'Nhiều',
+            parallaxLabel: '🧭 Hiệu ứng Parallax 3D nhẹ khi rê chuột',
+            glowLabel: '🌌 Ánh sáng thở (Ambient Glow) sau khung chat',
+            todLabel: '🌗 Khung giờ thực & Nhắc đi ngủ đêm khuya (23h–2h)',
+            customDecorLabel: '✨ Giữ hạt hiệu ứng đè lên Ảnh nền riêng',
+            eyeRestLabel: '💧 Nhắc nghỉ mắt 20-20-20 & uống nước mỗi 20 phút',
+            zenLabel: '🧘 Chế độ Zen / Focus (Phím tắt: Ctrl+Shift+Z)',
+            mascotHint: '💡 Mẹo: Click trái vào Mascot để xoa đầu • Click phải để mở Quick Dock (Pomodoro, Mixer, đổi Mascot nhanh)!',
             dimTitle: 'Độ tối',
             dimDesc: 'Điều chỉnh độ rõ của nền để dễ đọc nội dung.',
             themesTitle: (n) => `Bong bóng chat & Chủ đề (${n} Mẫu)`,
             themesDesc: 'Mỗi mẫu có linh vật, màu nền và chuyển động riêng biệt (bay lượn, bơi lội, trôi nổi...).',
-            bgTitle: 'Hình nền khung chat',
+            bgTitle: 'Hình nền khung chat (Hỗ trợ ảnh tĩnh & ảnh động .GIF / .WebP)',
             bgDesc: '"Theo màu chủ đề" sẽ tự đổi nền cùng tông và hiệu ứng cảnh vật theo mẫu bạn chọn.',
             bgThemeBtn: '🎨 Theo màu chủ đề',
-            bgCustomBtn: '📁 Ảnh của tôi...'
+            bgCustomBtn: '📁 Ảnh / GIF của tôi...'
         },
         en: {
             toggleTitle: 'Enable Custom Theme',
@@ -45,14 +65,34 @@ const SettingsView = (function () {
             bgmLabel: '🎶 Theme Ambient Background Music',
             chimeLabel: '🔔 AI Task Completion Chime',
             volLabel: '🔊 Volume',
+            ambientTitle: '🌧️ Ambient Sound Mixer (0 KB MP3)',
+            ambientRain: '🌧️ Rain',
+            ambientFire: '🔥 Fireplace',
+            ambientOcean: '🌊 Ocean',
+            ambientNoise: '☁️ Soft Noise',
+            atmoTitle: '✨ Sidebar Glass, Living Background & Experience',
+            atmoDesc: 'Customize translucent sidebar glass, 3D mouse parallax, ambient aurora glow, time-of-day reactions, and focus tools.',
+            sidebarOpacityLabel: '🪟 Sidebar Glass Opacity (lower = seamless blend)',
+            densityLabel: '❄️ Particle Density',
+            densityOff: 'Off',
+            densityLow: 'Low',
+            densityMed: 'Medium',
+            densityHigh: 'High',
+            parallaxLabel: '🧭 Subtle 3D Mouse Parallax',
+            glowLabel: '🌌 Breathing Ambient Aurora Glow',
+            todLabel: '🌗 Time-of-Day Atmosphere & Late-Night Sleep Nudge',
+            customDecorLabel: '✨ Keep Theme Particles over Custom Wallpaper',
+            eyeRestLabel: '💧 20-20-20 Eye-Rest & Hydrate Reminder (every 20m)',
+            zenLabel: '🧘 Zen / Focus Mode (Shortcut: Ctrl+Shift+Z)',
+            mascotHint: '💡 Tip: Left-click Mascot to pet • Right-click for Quick Dock (Pomodoro, Mixer, instant Mascot switcher)!',
             dimTitle: 'Background Dimming',
             dimDesc: 'Adjust background contrast for comfortable text readability.',
             themesTitle: (n) => `Chat Bubbles & Mascot Themes (${n} Presets)`,
             themesDesc: 'Each preset features a unique Chibi mascot, color palette, typing pose, and hover stage.',
-            bgTitle: 'Chat Wallpaper',
+            bgTitle: 'Chat Wallpaper (Supports Static & Animated .GIF / .WebP)',
             bgDesc: '"Match Theme" automatically adapts background scenery and ambient particles to your chosen mascot.',
             bgThemeBtn: '🎨 Match Theme',
-            bgCustomBtn: '📁 Custom Image...'
+            bgCustomBtn: '📁 Custom Image / GIF...'
         }
     };
 
@@ -129,6 +169,9 @@ const SettingsView = (function () {
         const bgmOn = !!config.bgmEnabled;
         const chimeOn = config.aiChimeEnabled !== false;
         const vol = typeof config.soundVolume === 'number' ? config.soundVolume : 55;
+        const mix = config.ambientMix || {};
+        const sidebarOp = typeof config.sidebarOpacity === 'number' ? config.sidebarOpacity : 42;
+        const density = config.particleDensity || 'medium';
         const opacityStyle = config.enabled ? '1' : '0.4';
         const pointerStyle = config.enabled ? 'auto' : 'none';
 
@@ -157,15 +200,19 @@ const SettingsView = (function () {
 
             <div id="ag-theme-controls-body" style="opacity: ${opacityStyle}; pointer-events: ${pointerStyle}; transition: opacity 0.25s ease;">
                 <div class="ag-toggle-card" style="margin-bottom: 24px; background: rgba(255,255,255,0.04) !important; align-items: flex-start !important;">
-                    <div style="padding-right: 16px; flex: 1;">
+                    <div style="padding-right: 16px; flex: 1; min-width: 0;">
                         <div class="ag-section-title" style="margin: 0; font-size: 14px;">${txt.seasonTitle}</div>
                         <div class="ag-section-desc" style="margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: #a1a1aa !important;">${txt.seasonDesc}</div>
-                        <div class="ag-season-callout" style="border-color: ${seasonTheme.bubbleBorder} !important; background: ${seasonTheme.bubbleBg} !important; box-shadow: 0 2px 10px rgba(0,0,0,0.28);">
-                            <img class="ag-season-callout-icon" src="${seasonTheme.sticker}" alt="" />
-                            <span style="opacity: 0.8; font-size: 11.5px; color: ${seasonTheme.bubbleText};">${txt.seasonTodayLabel}</span>
-                            <strong style="color: ${seasonTheme.bubbleText}; font-weight: 600;">${seasonLabel}</strong>
-                            <span style="opacity: 0.6; color: ${seasonTheme.bubbleText};">•</span>
-                            <strong style="color: ${seasonTheme.accent}; font-weight: 700;">${seasonThemeLoc.name}</strong>
+                        <div class="ag-season-callout" title="${txt.seasonTodayLabel} ${seasonLabel} • ${seasonThemeLoc.name}" style="border-color: ${seasonTheme.bubbleBorder} !important; background: ${seasonTheme.bubbleBg} !important; box-shadow: 0 2px 10px rgba(0,0,0,0.28);">
+                            <div class="ag-callout-main">
+                                <img class="ag-season-callout-icon" src="${seasonTheme.sticker}" alt="" />
+                                <span class="ag-callout-text" style="color: ${seasonTheme.bubbleText};">
+                                    <span style="opacity: 0.8; font-size: 11.5px;">${txt.seasonTodayLabel}</span>
+                                    <strong style="font-weight: 600;"> ${seasonLabel}</strong>
+                                    <span style="opacity: 0.6;"> • </span>
+                                    <strong style="color: ${seasonTheme.accent}; font-weight: 700;">${seasonThemeLoc.name}</strong>
+                                </span>
+                            </div>
                             <span class="ag-season-status-pill" style="background: ${config.autoSeason ? 'rgba(16, 185, 129, 0.22)' : 'rgba(255, 255, 255, 0.10)'}; color: ${config.autoSeason ? '#6ee7b7' : '#d4d4d8'}; border: 1px solid ${config.autoSeason ? 'rgba(16, 185, 129, 0.45)' : 'rgba(255, 255, 255, 0.16)'};">
                                 ${config.autoSeason ? txt.seasonActiveTag : txt.seasonReadyTag}
                             </span>
@@ -180,10 +227,14 @@ const SettingsView = (function () {
                 <div class="ag-sound-card">
                     <div class="ag-section-title" style="margin: 0; font-size: 14px;">${txt.soundTitle}</div>
                     <div class="ag-section-desc" style="margin: 5px 0 10px; font-size: 12px; line-height: 1.5; color: #a1a1aa !important;">${txt.soundDesc}</div>
-                    <div class="ag-season-callout" style="margin: 0 0 12px; border-color: ${activeTheme.bubbleBorder} !important; background: ${activeTheme.bubbleBg} !important;">
-                        <img class="ag-season-callout-icon" src="${activeTheme.sticker}" alt="" />
-                        <span style="opacity: 0.8; font-size: 11.5px; color: ${activeTheme.bubbleText};">${txt.soundProfileLabel}</span>
-                        <strong style="color: ${activeTheme.accent}; font-weight: 700;">${activeSoundMeta}</strong>
+                    <div class="ag-season-callout" title="${txt.soundProfileLabel} ${activeSoundMeta}" style="margin: 0 0 12px; border-color: ${activeTheme.bubbleBorder} !important; background: ${activeTheme.bubbleBg} !important;">
+                        <div class="ag-callout-main">
+                            <img class="ag-season-callout-icon" src="${activeTheme.sticker}" alt="" />
+                            <span class="ag-callout-text" style="color: ${activeTheme.bubbleText};">
+                                <span style="opacity: 0.8; font-size: 11.5px;">${txt.soundProfileLabel}</span>
+                                <strong style="color: ${activeTheme.accent}; font-weight: 700;"> ${activeSoundMeta}</strong>
+                            </span>
+                        </div>
                         <button type="button" class="ag-sound-test-btn" id="ag-sound-test-btn">${txt.soundTestBtn}</button>
                     </div>
                     <div class="ag-sound-row">
@@ -207,11 +258,67 @@ const SettingsView = (function () {
                             <span class="ag-toggle-slider"></span>
                         </label>
                     </div>
-                    <div class="ag-sound-row" style="padding-bottom: 2px !important;">
+                    <div class="ag-sound-row" style="padding-bottom: 8px !important;">
                         <span style="font-size: 13px; color: #e4e4e7; font-weight: 500; min-width: 95px;">${txt.volLabel}</span>
                         <input type="range" class="ag-slider" id="ag-vol-slider" min="0" max="100" value="${vol}" />
                         <span class="ag-slider-val" id="ag-vol-val">${vol}%</span>
                     </div>
+                    <div style="margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08);">
+                        <div style="font-size: 12px; color: #a1a1aa; margin-bottom: 8px; font-weight: 600;">${txt.ambientTitle}</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button type="button" class="ag-bg-mode-btn ${mix.rain ? 'selected' : ''}" data-amb-ch="rain" style="flex:1; min-width:95px; padding:6px 10px; font-size:12px;">${txt.ambientRain}</button>
+                            <button type="button" class="ag-bg-mode-btn ${mix.fire ? 'selected' : ''}" data-amb-ch="fire" style="flex:1; min-width:95px; padding:6px 10px; font-size:12px;">${txt.ambientFire}</button>
+                            <button type="button" class="ag-bg-mode-btn ${mix.ocean ? 'selected' : ''}" data-amb-ch="ocean" style="flex:1; min-width:95px; padding:6px 10px; font-size:12px;">${txt.ambientOcean}</button>
+                            <button type="button" class="ag-bg-mode-btn ${mix.noise ? 'selected' : ''}" data-amb-ch="noise" style="flex:1; min-width:95px; padding:6px 10px; font-size:12px;">${txt.ambientNoise}</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ag-sound-card" style="margin-bottom: 22px;">
+                    <div class="ag-section-title" style="margin: 0; font-size: 14px;">${txt.atmoTitle}</div>
+                    <div class="ag-section-desc" style="margin: 5px 0 12px; font-size: 12px; line-height: 1.5; color: #a1a1aa !important;">${txt.atmoDesc}</div>
+
+                    <div class="ag-sound-row">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500; min-width: 195px;">${txt.sidebarOpacityLabel}</span>
+                        <input type="range" class="ag-slider" id="ag-sidebar-op-slider" min="8" max="90" value="${sidebarOp}" />
+                        <span class="ag-slider-val" id="ag-sidebar-op-val">${sidebarOp}%</span>
+                    </div>
+
+                    <div class="ag-sound-row" style="flex-wrap: wrap; gap: 8px;">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500;">${txt.densityLabel}</span>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" class="ag-bg-mode-btn ${density === 'off' ? 'selected' : ''}" data-density="off" style="padding:4px 10px; font-size:11.5px;">${txt.densityOff}</button>
+                            <button type="button" class="ag-bg-mode-btn ${density === 'low' ? 'selected' : ''}" data-density="low" style="padding:4px 10px; font-size:11.5px;">${txt.densityLow}</button>
+                            <button type="button" class="ag-bg-mode-btn ${density === 'medium' ? 'selected' : ''}" data-density="medium" style="padding:4px 10px; font-size:11.5px;">${txt.densityMed}</button>
+                            <button type="button" class="ag-bg-mode-btn ${density === 'high' ? 'selected' : ''}" data-density="high" style="padding:4px 10px; font-size:11.5px;">${txt.densityHigh}</button>
+                        </div>
+                    </div>
+
+                    <div class="ag-sound-row">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500;">${txt.parallaxLabel}</span>
+                        <label class="ag-switch"><input type="checkbox" id="ag-parallax-toggle" ${config.parallaxEnabled !== false ? 'checked' : ''}><span class="ag-toggle-slider"></span></label>
+                    </div>
+                    <div class="ag-sound-row">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500;">${txt.glowLabel}</span>
+                        <label class="ag-switch"><input type="checkbox" id="ag-glow-toggle" ${config.ambientGlow !== false ? 'checked' : ''}><span class="ag-toggle-slider"></span></label>
+                    </div>
+                    <div class="ag-sound-row">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500;">${txt.todLabel}</span>
+                        <label class="ag-switch"><input type="checkbox" id="ag-tod-toggle" ${config.timeOfDayEnabled !== false ? 'checked' : ''}><span class="ag-toggle-slider"></span></label>
+                    </div>
+                    <div class="ag-sound-row">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500;">${txt.customDecorLabel}</span>
+                        <label class="ag-switch"><input type="checkbox" id="ag-custom-decor-toggle" ${config.customDecorOverlay !== false ? 'checked' : ''}><span class="ag-toggle-slider"></span></label>
+                    </div>
+                    <div class="ag-sound-row">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500;">${txt.eyeRestLabel}</span>
+                        <label class="ag-switch"><input type="checkbox" id="ag-eyerest-toggle" ${config.eyeRestEnabled ? 'checked' : ''}><span class="ag-toggle-slider"></span></label>
+                    </div>
+                    <div class="ag-sound-row">
+                        <span style="font-size: 12.5px; color: #e4e4e7; font-weight: 500;">${txt.zenLabel}</span>
+                        <label class="ag-switch"><input type="checkbox" id="ag-zen-toggle" ${config.zenMode ? 'checked' : ''}><span class="ag-toggle-slider"></span></label>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 11.5px; color: #94a3b8; line-height: 1.45;">${txt.mascotHint}</div>
                 </div>
 
                 <div class="ag-section-title">${txt.dimTitle}</div>
@@ -248,7 +355,7 @@ const SettingsView = (function () {
                 <div class="ag-bg-mode-row">
                     <button class="ag-bg-mode-btn ${config.bgMode !== 'custom' ? 'selected' : ''}" data-bg-mode="theme">${txt.bgThemeBtn}</button>
                     <button class="ag-bg-mode-btn ${config.bgMode === 'custom' ? 'selected' : ''}" data-bg-mode="custom">${txt.bgCustomBtn}</button>
-                    <input type="file" id="ag-wallpaper-input" accept="image/*" style="display: none;" />
+                    <input type="file" id="ag-wallpaper-input" accept="image/*,.gif,.webp" style="display: none;" />
                 </div>
             </div>
         `;
@@ -326,6 +433,44 @@ const SettingsView = (function () {
                 volVal.innerText = vm.getState().soundVolume + '%';
             });
         }
+
+        panel.querySelectorAll('[data-amb-ch]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const ch = btn.getAttribute('data-amb-ch');
+                const cur = !!(vm.getState().ambientMix && vm.getState().ambientMix[ch]);
+                vm.setAmbientChannel(ch, !cur);
+                renderOverlay(modal, vm);
+            });
+        });
+
+        const sidebarOpSlider = panel.querySelector('#ag-sidebar-op-slider');
+        const sidebarOpVal = panel.querySelector('#ag-sidebar-op-val');
+        if (sidebarOpSlider && sidebarOpVal) {
+            sidebarOpSlider.addEventListener('input', (e) => {
+                vm.setSidebarOpacity(e.target.value);
+                sidebarOpVal.innerText = vm.getState().sidebarOpacity + '%';
+            });
+        }
+
+        panel.querySelectorAll('[data-density]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                vm.setParticleDensity(btn.getAttribute('data-density'));
+                renderOverlay(modal, vm);
+            });
+        });
+
+        const parallaxToggle = panel.querySelector('#ag-parallax-toggle');
+        if (parallaxToggle) parallaxToggle.addEventListener('change', (e) => vm.setParallaxEnabled(e.target.checked));
+        const glowToggle = panel.querySelector('#ag-glow-toggle');
+        if (glowToggle) glowToggle.addEventListener('change', (e) => vm.setAmbientGlow(e.target.checked));
+        const todToggle = panel.querySelector('#ag-tod-toggle');
+        if (todToggle) todToggle.addEventListener('change', (e) => vm.setTimeOfDayEnabled(e.target.checked));
+        const customDecorToggle = panel.querySelector('#ag-custom-decor-toggle');
+        if (customDecorToggle) customDecorToggle.addEventListener('change', (e) => vm.setCustomDecorOverlay(e.target.checked));
+        const eyeRestToggle = panel.querySelector('#ag-eyerest-toggle');
+        if (eyeRestToggle) eyeRestToggle.addEventListener('change', (e) => vm.setEyeRestEnabled(e.target.checked));
+        const zenToggle = panel.querySelector('#ag-zen-toggle');
+        if (zenToggle) zenToggle.addEventListener('change', (e) => vm.setZenMode(e.target.checked));
 
         const slider = panel.querySelector('#ag-dim-slider');
         const valSpan = panel.querySelector('#ag-dim-val');

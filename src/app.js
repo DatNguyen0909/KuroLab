@@ -10,7 +10,8 @@ function syncSound() {
         bgmEnabled: !!s.bgmEnabled,
         aiChimeEnabled: s.aiChimeEnabled !== false,
         volume: typeof s.soundVolume === 'number' ? s.soundVolume : 55,
-        themeId: s.activeTheme
+        themeId: s.activeTheme,
+        ambientMix: s.ambientMix || { rain: false, fire: false, ocean: false, noise: false }
     });
 }
 
@@ -29,6 +30,14 @@ function applyTheme() {
 ThemeViewModel.subscribe((reason) => {
     if (reason === 'sound-changed') {
         syncSound();
+        return;
+    }
+    if (reason === 'pomodoro-tick') {
+        ChatView.syncPomodoroPill(ThemeViewModel);
+        return;
+    }
+    if (reason === 'pomodoro-done') {
+        ChatView.onPomodoroDone(ThemeViewModel);
         return;
     }
     if (reason === 'ai-state-changed') {
@@ -66,18 +75,44 @@ function tick() {
     SettingsView.hookModal(ThemeViewModel);
 }
 
+let _tickTimer = null;
+let _lastTickAt = 0;
+
+function scheduleTick() {
+    const now = Date.now();
+    const elapsed = now - _lastTickAt;
+    if (elapsed >= 260) {
+        _lastTickAt = now;
+        if (_tickTimer) { clearTimeout(_tickTimer); _tickTimer = null; }
+        requestAnimationFrame(tick);
+    } else if (!_tickTimer) {
+        _tickTimer = setTimeout(() => {
+            _tickTimer = null;
+            _lastTickAt = Date.now();
+            requestAnimationFrame(tick);
+        }, 260 - elapsed);
+    }
+}
+
 function start() {
     ThemeViewModel.initPersistence();
     BackgroundView.injectStyles();
     applyTheme();
 
-    const observer = new MutationObserver(tick);
+    const observer = new MutationObserver((mutations) => {
+        for (let i = 0; i < mutations.length; i++) {
+            const t = mutations[i].target;
+            if (t && (t.id === 'ag-custom-decor' || (t.closest && t.closest('#ag-custom-decor')))) continue;
+            scheduleTick();
+            return;
+        }
+    });
     observer.observe(document.body || document.documentElement, {
         childList: true,
         subtree: true
     });
 
-    setInterval(tick, 450);
+    setInterval(scheduleTick, 1500);
 }
 
 if (document.readyState === 'loading') {

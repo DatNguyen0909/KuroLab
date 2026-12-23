@@ -11,13 +11,67 @@
   --ag-theme-input-border: rgba(225, 105, 65, 0.5);
 }
 
-/* 1. Global Wallpaper & Dimming Overlay */
+/* 1. Global Wallpaper, Parallax, Ambient Glow & Time-of-Day Atmosphere */
 #ag-custom-bg {
   position: fixed !important;
   inset: 0 !important;
   z-index: 0 !important;
   pointer-events: none !important;
-  transition: background 0.35s ease !important;
+  transition: background 0.35s ease, transform 0.25s ease-out !important;
+}
+
+body.ag-parallax-on #ag-custom-bg {
+  transform: translate3d(calc(var(--ag-px, 0px) * 0.45), calc(var(--ag-py, 0px) * 0.45), 0) scale(1.02) !important;
+}
+
+body.ag-parallax-on #ag-custom-decor {
+  transform: translate3d(var(--ag-px, 0px), var(--ag-py, 0px), 0) !important;
+  transition: transform 0.22s ease-out !important;
+}
+
+#ag-ambient-glow {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(ellipse 52% 46% at 54% 46%, var(--ag-theme-accent, #10b981) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 36% at 28% 72%, var(--ag-theme-bubble-border, rgba(16, 185, 129, 0.4)) 0%, transparent 76%) !important;
+  opacity: 0.14 !important;
+}
+body.ag-light-mode #ag-ambient-glow {
+  opacity: 0.08 !important;
+}
+
+#ag-time-tint {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  transition: background 1.2s ease, opacity 1.2s ease !important;
+}
+#ag-time-tint.ag-tod-morning {
+  background: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(125, 211, 252, 0.08), transparent 70%) !important;
+}
+#ag-time-tint.ag-tod-afternoon {
+  background: transparent !important;
+}
+#ag-time-tint.ag-tod-evening {
+  background: radial-gradient(ellipse 90% 60% at 85% 15%, rgba(251, 146, 60, 0.10), transparent 72%) !important;
+}
+#ag-time-tint.ag-tod-night {
+  background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(49, 46, 129, 0.12), rgba(5, 8, 22, 0.08)) !important;
+}
+#ag-time-tint.ag-tod-late-night {
+  background:
+    radial-gradient(1.5px 1.5px at 18% 14%, rgba(255,255,255,0.45), transparent),
+    radial-gradient(1.5px 1.5px at 42% 24%, rgba(255,255,255,0.35), transparent),
+    radial-gradient(1.5px 1.5px at 76% 12%, rgba(255,255,255,0.45), transparent),
+    radial-gradient(1.5px 1.5px at 88% 28%, rgba(255,255,255,0.35), transparent),
+    linear-gradient(180deg, rgba(4, 7, 22, 0.22) 0%, rgba(2, 4, 14, 0.14) 100%) !important;
+}
+#ag-time-tint.is-light.ag-tod-late-night {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.04) 100%) !important;
 }
 
 #ag-custom-overlay {
@@ -48,32 +102,80 @@ body.ag-theme-active section {
   --background: transparent !important;
 }
 
-/* Left Sidebar: frosted glass matching template (Dark & Light adaptive) */
+/* Left Sidebar: seamless frosted glassmorphism matching custom background */
 body.ag-theme-active nav,
 body.ag-theme-active aside,
 body.ag-theme-active [class*="sidebar"] {
-  background-color: var(--ag-theme-panel, rgba(18, 14, 16, 0.78)) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background-color: var(--ag-theme-panel, rgba(18, 14, 16, 0.42)) !important;
+  backdrop-filter: blur(20px) saturate(1.18) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.18) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03), 4px 0 28px rgba(0, 0, 0, 0.18) !important;
+  transition: background-color 0.3s ease !important;
+}
+body.ag-theme-active nav button,
+body.ag-theme-active nav a,
+body.ag-theme-active aside button,
+body.ag-theme-active aside a,
+body.ag-theme-active [class*="sidebar"] button,
+body.ag-theme-active [class*="sidebar"] a,
+body.ag-theme-active [class*="sidebar"] [role="button"],
+body.ag-theme-active [class*="sidebar"] li {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+body.ag-theme-active nav a,
+body.ag-theme-active aside a,
+body.ag-theme-active [class*="sidebar"] a {
+  color: inherit !important;
+}
+body.ag-theme-active nav button:hover,
+body.ag-theme-active nav a:hover,
+body.ag-theme-active aside button:hover,
+body.ag-theme-active aside a:hover,
+body.ag-theme-active [class*="sidebar"] [role="button"]:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-radius: 8px !important;
+}
+body.ag-theme-active nav [aria-current="page"],
+body.ag-theme-active aside [aria-current="page"],
+body.ag-theme-active [class*="sidebar"] [aria-selected="true"],
+body.ag-theme-active [class*="sidebar"] [data-active="true"] {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: inset 3px 0 0 var(--ag-theme-accent, #10b981) !important;
+  border-radius: 8px !important;
 }
 body.ag-theme-active.ag-light-mode nav,
 body.ag-theme-active.ag-light-mode aside,
 body.ag-theme-active.ag-light-mode [class*="sidebar"] {
   border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
-  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.05) !important;
+}
+body.ag-theme-active.ag-light-mode nav button:hover,
+body.ag-theme-active.ag-light-mode aside button:hover,
+body.ag-theme-active.ag-light-mode [class*="sidebar"] [role="button"]:hover {
+  background-color: rgba(15, 23, 42, 0.06) !important;
 }
 
-/* Right Editor Pane (keep readable code view in both Dark & Light modes) */
+/* Zen / Focus Mode: calm visuals for deep reading & diff review */
+body.ag-theme-active.ag-zen-mode .ag-custom-user-bubble {
+  animation: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
+body.ag-theme-active.ag-zen-mode .ag-custom-user-bubble::before,
+body.ag-theme-active.ag-zen-mode .ag-sparkle {
+  display: none !important;
+}
+
+/* Right Editor Pane (keep readable code view in both Dark & Light modes without heavy blur lag) */
 body.ag-theme-active:not(.ag-light-mode) [class*="editor"],
 body.ag-theme-active:not(.ag-light-mode) [class*="monaco"] {
-  background-color: rgba(15, 15, 18, 0.90) !important;
-  backdrop-filter: blur(12px) !important;
+  background-color: rgba(15, 15, 18, 0.92) !important;
 }
 body.ag-theme-active.ag-light-mode [class*="editor"],
 body.ag-theme-active.ag-light-mode [class*="monaco"] {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(12px) !important;
+  background-color: rgba(255, 255, 255, 0.94) !important;
 }
 
 /* Theme-matching accents: selection, scrollbars, links */
@@ -92,7 +194,7 @@ body.ag-theme-active a {
   color: var(--ag-theme-accent, #e06030) !important;
 }
 
-/* 2. User Chat Bubble Styling - Single Bubble Only, Crisp Border & Text */
+/* 2. User Chat Bubble Styling - Single Bubble Only, Crisp Border & Text (GPU-friendly: no continuous box-shadow/backdrop repaint) */
 body.ag-theme-active .ag-custom-user-bubble {
   position: relative !important;
   overflow: visible !important;
@@ -101,34 +203,10 @@ body.ag-theme-active .ag-custom-user-bubble {
   color: var(--ag-theme-bubble-text, #fff5eb) !important;
   border-radius: 18px 18px 4px 18px !important;
   padding: 12px 18px !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 14px var(--ag-theme-bubble-border, rgba(220, 100, 60, 0.25));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 12px var(--ag-theme-bubble-border, rgba(220, 100, 60, 0.28));
   margin-top: 34px !important;
   margin-bottom: 6px !important;
-  backdrop-filter: blur(8px) !important;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
-  animation: agGlowPulse 3.2s ease-in-out infinite !important;
-}
-
-@keyframes agGlowPulse {
-  0%, 100% { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 8px var(--ag-theme-bubble-border, rgba(220, 100, 60, 0.25)); }
-  50% { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 22px var(--ag-theme-bubble-border, rgba(220, 100, 60, 0.45)), 0 0 3px var(--ag-theme-accent, #e06030); }
-}
-
-/* Light sweep (shimmer) across the bubble */
-body.ag-theme-active .ag-custom-user-bubble::before {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: inherit !important;
-  pointer-events: none !important;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.10) 50%, transparent 65%) !important;
-  background-size: 300% 100% !important;
-  animation: agShimmer 5.5s ease-in-out infinite !important;
-}
-
-@keyframes agShimmer {
-  0% { background-position: 150% 0; }
-  55%, 100% { background-position: -50% 0; }
+  transition: transform 0.2s ease, border-color 0.2s ease !important;
 }
 
 /* Prevent any child element inside the user bubble from creating a second inner bubble */
@@ -242,7 +320,7 @@ body.ag-theme-active .ag-custom-user-bubble:hover > .ag-bubble-sticker-action,
   border-radius: 50% 0 50% 50% !important;
   filter: blur(1px) !important;
 }
-#ag-custom-decor .ag-p.bokeh { border-radius: 50% !important; filter: blur(14px) !important; }
+#ag-custom-decor .ag-p.bokeh { border-radius: 50% !important; opacity: 0.12 !important; }
 #ag-custom-decor .ag-p.shoot {
   height: 2px !important;
   border-radius: 2px !important;
@@ -355,8 +433,177 @@ body.ag-theme-active .ag-custom-input-wrapper > .ag-input-sticker {
   width: 66px !important;
   height: 66px !important;
   object-fit: contain !important;
-  pointer-events: none !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
   z-index: 50 !important;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)) !important;
   transform-origin: 50% 90% !important;
+  transition: transform 0.16s ease !important;
+}
+body.ag-theme-active .ag-custom-input-wrapper > .ag-input-sticker:hover {
+  transform: scale(1.08) translateY(-2px) !important;
+}
+body.ag-theme-active .ag-custom-input-wrapper > .ag-input-sticker.ag-pet-hop {
+  animation: agPetHop 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@keyframes agPetHop {
+  0% { transform: scale(1, 1) translateY(0); }
+  25% { transform: scale(1.16, 0.84) translateY(2px); }
+  55% { transform: scale(0.92, 1.14) translateY(-16px) rotate(-6deg); }
+  80% { transform: scale(1.06, 0.95) translateY(-2px) rotate(3deg); }
+  100% { transform: scale(1, 1) translateY(0) rotate(0deg); }
+}
+
+@keyframes agFlowPop {
+  from { opacity: 0; transform: translateY(4px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Mascot Speech Bubble (Pet / Greeting / Late-Night / Pomodoro) */
+.ag-mascot-speech {
+  position: absolute !important;
+  top: -96px !important;
+  right: 8px !important;
+  max-width: 260px !important;
+  padding: 7px 12px !important;
+  border-radius: 14px 14px 4px 14px !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  background: var(--ag-theme-bubble-bg, rgba(18, 20, 26, 0.95)) !important;
+  border: 1px solid var(--ag-theme-bubble-border, rgba(255, 255, 255, 0.28)) !important;
+  color: var(--ag-theme-bubble-text, #f8fafc) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+  pointer-events: none !important;
+  z-index: 65 !important;
+  animation: agFlowPop 0.22s ease-out !important;
+}
+
+/* Late-Night Sleepy Zzz Float */
+.ag-zzz-float {
+  position: absolute !important;
+  top: -70px !important;
+  right: 4px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: var(--ag-theme-accent, #93c5fd) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7) !important;
+  pointer-events: none !important;
+  z-index: 54 !important;
+  animation: agZzzDrift 2.8s ease-in-out infinite !important;
+}
+@keyframes agZzzDrift {
+  0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
+  35% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(10px, -16px) scale(1.15); }
+}
+
+/* Pomodoro Mini Pill next to Mascot */
+.ag-pomodoro-pill {
+  position: absolute !important;
+  top: -28px !important;
+  right: 84px !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  background: rgba(15, 18, 26, 0.88) !important;
+  border: 1px solid var(--ag-theme-bubble-border, rgba(255, 255, 255, 0.25)) !important;
+  color: #fde68a !important;
+  cursor: pointer !important;
+  z-index: 56 !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Mascot Right-Click Quick Dock Popover */
+#ag-quick-dock {
+  position: fixed !important;
+  width: 268px !important;
+  padding: 12px !important;
+  border-radius: 16px !important;
+  background: rgba(15, 17, 23, 0.94) !important;
+  border: 1px solid var(--ag-theme-bubble-border, rgba(255, 255, 255, 0.22)) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  z-index: 99999 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  animation: agFlowPop 0.16s ease-out !important;
+}
+#ag-quick-dock .ag-qd-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--ag-theme-accent, #10b981) !important;
+}
+#ag-quick-dock .ag-qd-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 6px !important;
+  margin-bottom: 8px !important;
+}
+#ag-quick-dock .ag-qd-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 6px 8px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #e2e8f0 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+#ag-quick-dock .ag-qd-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+#ag-quick-dock .ag-qd-btn.active {
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: var(--ag-theme-accent, #10b981) !important;
+  color: #fff !important;
+}
+#ag-quick-dock .ag-qd-ambient {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 5px !important;
+  margin-bottom: 8px !important;
+}
+#ag-quick-dock .ag-qd-mascots {
+  display: flex !important;
+  gap: 5px !important;
+  overflow-x: auto !important;
+  padding: 4px 2px 6px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin-top: 6px !important;
+}
+#ag-quick-dock .ag-qd-mbtn {
+  flex: 0 0 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  border: 1.5px solid transparent !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  padding: 3px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#ag-quick-dock .ag-qd-mbtn.selected {
+  border-color: var(--ag-theme-accent, #10b981) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+#ag-quick-dock .ag-qd-mbtn img {
+  width: 26px !important;
+  height: 26px !important;
+  object-fit: contain !important;
 }
