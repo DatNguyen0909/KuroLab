@@ -368,6 +368,10 @@ body.ag-theme-active.ag-zen-mode .ag-bubble-frame {
   0%, 100% { transform: rotate(calc(var(--r, 0deg) - 2.5deg)); opacity: 0.85; }
   50% { transform: rotate(calc(var(--r, 0deg) + 2.5deg)); opacity: 1; }
 }
+@keyframes agOrnHang {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
 @keyframes agOrnSteam {
   0% { opacity: 0; transform: rotate(var(--r, 0deg)) translate3d(0, 4px, 0) scaleY(0.88); }
   45% { opacity: 0.85; }
