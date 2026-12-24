@@ -566,23 +566,201 @@ body.ag-theme-active .ag-custom-input-wrapper.ag-ai-done > .ag-input-sticker {
   100% { transform: translate(var(--bx, 0px), var(--by, -40px)) scale(1.15) rotate(var(--br, 45deg)); opacity: 0; }
 }
 
-/* Twinkling sparkles around the bubble */
-body.ag-theme-active .ag-custom-user-bubble > .ag-sparkle {
-  position: absolute !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  background: transparent !important;
-  color: var(--ag-theme-accent, #e06030) !important;
-  -webkit-text-fill-color: var(--ag-theme-accent, #e06030) !important;
-  text-shadow: 0 0 6px var(--ag-theme-accent, #e06030), 0 0 12px var(--ag-theme-bubble-border, rgba(225,105,65,0.6)) !important;
-  font-size: 13px !important;
-  line-height: 1 !important;
-  z-index: 51 !important;
-  animation: agTwinkle 2.4s ease-in-out infinite !important;
+/* ========================================================
+   PER-THEME BESPOKE CHAT BUBBLE SKINS (ALL 24 THEMES)
+   (Each theme transforms the entire bubble's material & border!)
+   ======================================================== */
+
+/* Pixel Knight (8-bit RPG Dialogue Box — user-approved benchmark!) */
+body[data-ag-theme="pixel-knight"] .ag-custom-user-bubble {
+  border-radius: 4px !important;
+  border-width: 2px !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
-body.ag-theme-active .ag-custom-user-bubble > .ag-sparkle.s1 { top: -9px !important; left: -7px !important; animation-delay: 0s !important; }
-body.ag-theme-active .ag-custom-user-bubble > .ag-sparkle.s2 { bottom: -8px !important; right: -6px !important; font-size: 11px !important; animation-delay: 0.8s !important; }
-body.ag-theme-active .ag-custom-user-bubble > .ag-sparkle.s3 { top: 45% !important; left: -15px !important; font-size: 9px !important; animation-delay: 1.6s !important; }
+
+/* Noel Snowman: Festive Winter Velvet + Frost Glow */
+body[data-ag-theme="noel-snowman"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(48, 16, 22, 0.95) 0%, rgba(16, 36, 26, 0.94) 100%) !important;
+  border: 1.5px solid rgba(254, 240, 138, 0.48) !important;
+  border-radius: 16px 16px 4px 16px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42), inset 0 1px 10px rgba(240, 249, 255, 0.14) !important;
+}
+
+/* Code Cat: Authentic Dark IDE / Terminal Window Card */
+body[data-ag-theme="code-cat"] .ag-custom-user-bubble {
+  background: linear-gradient(180deg, rgba(30, 38, 48, 0.96) 0px, rgba(30, 38, 48, 0.96) 22px, rgba(13, 17, 23, 0.95) 22px, rgba(13, 17, 23, 0.96) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  border-radius: 10px 10px 3px 10px !important;
+  padding-top: 28px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 22px 0 rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Wise Owl: Authentic Aged Ancient Scroll Parchment */
+body[data-ag-theme="wise-owl"] .ag-custom-user-bubble {
+  border-radius: 8px !important;
+  border: 1.5px solid rgba(180, 120, 50, 0.78) !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.36), inset 0 0 0 3px rgba(180, 120, 50, 0.2), inset 0 0 18px rgba(180, 120, 50, 0.14) !important;
+}
+
+/* Saigon Coffee: Vietnamese Lacquerware (Sơn Mài) + Gold Double Frame */
+body[data-ag-theme="saigon-coffee"] .ag-custom-user-bubble {
+  background: linear-gradient(145deg, rgba(52, 22, 16, 0.96) 0%, rgba(28, 13, 11, 0.96) 100%) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.62) !important;
+  border-radius: 14px 16px 4px 14px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 0 0 3px rgba(251, 191, 36, 0.14) !important;
+}
+
+/* Tet Lion: Imperial Red-Gold Couplet Frame (Câu Đối Tết) */
+body[data-ag-theme="tet-lion"] .ag-custom-user-bubble {
+  background: linear-gradient(150deg, rgba(84, 12, 16, 0.95) 0%, rgba(44, 7, 10, 0.96) 100%) !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.72) !important;
+  border-radius: 12px 12px 4px 12px !important;
+  box-shadow: 0 6px 22px rgba(127, 29, 29, 0.45), inset 0 0 0 3px rgba(250, 204, 21, 0.18) !important;
+}
+
+/* Matcha Panda: Velvety Matcha Cream */
+body[data-ag-theme="matcha-panda"] .ag-custom-user-bubble {
+  background: linear-gradient(160deg, rgba(24, 48, 20, 0.95) 0%, rgba(14, 30, 13, 0.96) 100%) !important;
+  border: 1.5px solid rgba(163, 230, 53, 0.58) !important;
+  border-radius: 16px 18px 4px 16px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 2px 8px rgba(236, 252, 203, 0.12) !important;
+}
+
+/* Onsen Capybara: Warm Hinoki Cedar Wood Slats + Lantern Glow */
+body[data-ag-theme="onsen-capybara"] .ag-custom-user-bubble {
+  background: repeating-linear-gradient(0deg, rgba(254, 215, 170, 0.03) 0px, rgba(254, 215, 170, 0.03) 1px, transparent 1px, transparent 9px), linear-gradient(155deg, rgba(54, 33, 20, 0.95) 0%, rgba(32, 20, 13, 0.96) 100%) !important;
+  border: 1.5px solid rgba(251, 146, 60, 0.55) !important;
+  border-radius: 14px 14px 4px 14px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42), inset 0 0 16px rgba(251, 146, 60, 0.12) !important;
+}
+
+/* Jade Dragon: Carved Imperial Jade Tablet */
+body[data-ag-theme="jade-dragon"] .ag-custom-user-bubble {
+  background: linear-gradient(150deg, rgba(10, 48, 36, 0.95) 0%, rgba(6, 28, 22, 0.96) 100%) !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.62) !important;
+  border-radius: 14px 16px 4px 14px !important;
+  box-shadow: 0 6px 22px rgba(6, 78, 59, 0.45), inset 0 0 0 3px rgba(167, 243, 208, 0.12) !important;
+}
+
+/* Fire Phoenix: Blazing Obsidian-Ember Plate */
+body[data-ag-theme="fire-phoenix"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(56, 16, 42, 0.95) 0%, rgba(34, 10, 22, 0.96) 100%) !important;
+  border: 1.5px solid rgba(244, 114, 182, 0.58) !important;
+  border-radius: 16px 16px 4px 16px !important;
+  box-shadow: 0 6px 22px rgba(190, 24, 93, 0.35), inset 0 -10px 18px rgba(251, 146, 60, 0.14) !important;
+}
+
+/* Space Astronaut: Starship Cockpit HUD Visor */
+body[data-ag-theme="space-astronaut"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(15, 28, 58, 0.95) 0%, rgba(8, 14, 32, 0.96) 100%) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.58) !important;
+  border-radius: 14px 18px 4px 14px !important;
+  box-shadow: 0 6px 24px rgba(14, 165, 233, 0.25), inset 0 1px 12px rgba(56, 189, 248, 0.16) !important;
+}
+
+/* Moon Witch: Velvet Grimoire Spellbook Frame */
+body[data-ag-theme="moon-witch"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(44, 20, 68, 0.95) 0%, rgba(22, 11, 38, 0.96) 100%) !important;
+  border: 1.5px solid rgba(192, 132, 252, 0.62) !important;
+  border-radius: 16px 16px 4px 16px !important;
+  box-shadow: 0 6px 22px rgba(88, 28, 135, 0.42), inset 0 0 0 3px rgba(233, 213, 255, 0.12) !important;
+}
+
+/* Fox Chibi: Autumn Kitsune Shrine Plaque */
+body[data-ag-theme="fox-chibi"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(58, 24, 18, 0.95) 0%, rgba(32, 13, 12, 0.96) 100%) !important;
+  border: 1.5px solid rgba(251, 146, 60, 0.6) !important;
+  border-radius: 14px 16px 4px 14px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(254, 215, 170, 0.1) !important;
+}
+
+/* Sakura Bunny: Soft Twilight Blossom Silk */
+body[data-ag-theme="sakura-bunny"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(60, 20, 38, 0.94) 0%, rgba(34, 12, 24, 0.96) 100%) !important;
+  border: 1.5px solid rgba(253, 164, 175, 0.65) !important;
+  border-radius: 20px 20px 6px 20px !important;
+  box-shadow: 0 6px 22px rgba(190, 18, 60, 0.28), inset 0 1px 12px rgba(255, 228, 230, 0.14) !important;
+}
+
+/* Ocean Shark: Deep-Sea Aquarium Glass */
+body[data-ag-theme="ocean-shark"] .ag-custom-user-bubble {
+  background: linear-gradient(160deg, rgba(8, 44, 64, 0.94) 0%, rgba(4, 24, 38, 0.96) 100%) !important;
+  border: 1.5px solid rgba(34, 211, 238, 0.58) !important;
+  border-radius: 16px 16px 6px 16px !important;
+  box-shadow: 0 6px 22px rgba(6, 182, 212, 0.24), inset 0 2px 12px rgba(165, 243, 252, 0.12) !important;
+}
+
+/* Gangster Pawn: Art Deco Monochrome Noir */
+body[data-ag-theme="gangster-pawn"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(28, 28, 32, 0.96) 0%, rgba(12, 12, 14, 0.97) 100%) !important;
+  border: 1.5px solid rgba(229, 231, 235, 0.52) !important;
+  border-radius: 6px 10px 2px 6px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Ice Penguin: Frosted Arctic Ice Block */
+body[data-ag-theme="ice-penguin"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(14, 36, 68, 0.94) 0%, rgba(8, 22, 44, 0.96) 100%) !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.65) !important;
+  border-radius: 14px 16px 4px 14px !important;
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.24), inset 0 2px 14px rgba(224, 242, 254, 0.16) !important;
+}
+
+/* AI Robot: Titanium Hologram Terminal Panel */
+body[data-ag-theme="ai-robot"] .ag-custom-user-bubble {
+  background: repeating-linear-gradient(135deg, rgba(56, 189, 248, 0.025) 0px, rgba(56, 189, 248, 0.025) 2px, transparent 2px, transparent 12px), linear-gradient(155deg, rgba(24, 28, 36, 0.95) 0%, rgba(14, 16, 22, 0.96) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.52) !important;
+  border-radius: 10px 14px 2px 10px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(186, 230, 253, 0.14) !important;
+}
+
+/* Black Cat: Midnight Rooftop + Moonlight Rim */
+body[data-ag-theme="black-cat"] .ag-custom-user-bubble {
+  background: linear-gradient(160deg, rgba(32, 28, 24, 0.96) 0%, rgba(16, 14, 13, 0.97) 100%) !important;
+  border: 1.5px solid rgba(245, 192, 96, 0.52) !important;
+  border-radius: 16px 16px 4px 16px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.52), inset 0 2px 10px rgba(245, 192, 96, 0.1) !important;
+}
+
+/* Cloud Whale: Pastel Sunset Dream Cloud */
+body[data-ag-theme="cloud-whale"] .ag-custom-user-bubble {
+  background: linear-gradient(145deg, rgba(56, 30, 78, 0.94) 0%, rgba(76, 32, 58, 0.94) 100%) !important;
+  border: 1.5px solid rgba(251, 207, 232, 0.6) !important;
+  border-radius: 22px 22px 6px 22px !important;
+  box-shadow: 0 6px 24px rgba(244, 114, 182, 0.26), inset 0 2px 12px rgba(254, 240, 138, 0.12) !important;
+}
+
+/* Halloween Pumpkin: Haunted Spooky Manor */
+body[data-ag-theme="halloween-pumpkin"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(42, 16, 62, 0.96) 0%, rgba(22, 10, 32, 0.97) 100%) !important;
+  border: 1.5px solid rgba(249, 115, 22, 0.65) !important;
+  border-radius: 14px 16px 4px 14px !important;
+  box-shadow: 0 6px 22px rgba(147, 51, 234, 0.32), inset 0 0 14px rgba(249, 115, 22, 0.12) !important;
+}
+
+/* Mid-Autumn Carp: Moonlit Festival Lantern Frame */
+body[data-ag-theme="midautumn-carp"] .ag-custom-user-bubble {
+  background: linear-gradient(150deg, rgba(54, 22, 18, 0.95) 0%, rgba(28, 14, 34, 0.96) 100%) !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.65) !important;
+  border-radius: 14px 16px 4px 14px !important;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.25), inset 0 0 0 3px rgba(254, 240, 138, 0.14) !important;
+}
+
+/* Valentine Cupid: Romantic Velvet Love Letter */
+body[data-ag-theme="valentine-cupid"] .ag-custom-user-bubble {
+  background: linear-gradient(150deg, rgba(66, 18, 38, 0.95) 0%, rgba(40, 12, 26, 0.96) 100%) !important;
+  border: 1.5px solid rgba(251, 113, 133, 0.68) !important;
+  border-radius: 20px 20px 6px 20px !important;
+  box-shadow: 0 6px 22px rgba(244, 63, 94, 0.28), inset 0 0 0 3px rgba(254, 205, 211, 0.14) !important;
+}
+
+/* Summer Corgi: Tropical Lagoon Wave Card */
+body[data-ag-theme="summer-corgi"] .ag-custom-user-bubble {
+  background: linear-gradient(155deg, rgba(10, 56, 70, 0.94) 0%, rgba(6, 36, 48, 0.96) 100%) !important;
+  border: 1.5px solid rgba(34, 211, 238, 0.62) !important;
+  border-radius: 16px 18px 6px 16px !important;
+  box-shadow: 0 6px 22px rgba(6, 182, 212, 0.26), inset 0 2px 10px rgba(254, 240, 138, 0.1) !important;
+}
 
 @keyframes agTwinkle {
   0%, 100% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
