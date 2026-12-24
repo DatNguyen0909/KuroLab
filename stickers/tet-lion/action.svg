@@ -369,7 +369,7 @@
           <line x1="15" y1="-15" x2="7" y2="-7"/><line x1="-7" y1="7" x2="-15" y2="15"/>
         </g>
         <polygon points="0,-13 4,-4 14,-5 6,2 10,12 0,6 -10,12 -6,2 -14,-5 -4,-4" fill="#ef4444" stroke="#fef08a" stroke-width="1.2"/>
-        <text x="0" y="3" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="900" fill="#fef08a" text-anchor="middle">ĐÙNG!</text>
+        <text x="0" y="3" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="900" fill="#fef08a" text-anchor="middle">BOOM!</text>
       </g>
     </g>
 
