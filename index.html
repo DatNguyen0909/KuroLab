@@ -316,7 +316,7 @@
       position: absolute;
       top: calc(100% + 7px);
       right: 0;
-      min-width: 152px;
+      min-width: 176px;
       padding: 5px;
       border-radius: 12px;
       background: rgba(15, 19, 30, 0.96);
@@ -353,6 +353,7 @@
       color: inherit;
       font-size: 12.5px;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
       text-align: left;
       transition: background 0.14s ease, color 0.14s ease, transform 0.16s var(--ease-spring);
@@ -1814,14 +1815,11 @@
           const gCard = document.createElement('div');
           gCard.className = 'gal-card';
           gCard.innerHTML = `
-            <div class="gal-head">
-              <div>
-                <div>${loc.name}</div>
-                <div style="font-size:11px; font-weight:600; opacity:0.8; margin-top:2px;">🎧 ${SoundService.getMeta(t.id, lang)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span style="font-size:11.5px; color:${t.accent};">${loc.previewText}</span>
-                <button type="button" class="seg-btn gal-play-btn" data-play-id="${t.id}" style="padding:3px 8px; font-size:11px;">▶️</button>
+            <div class="gal-head" style="gap:10px;">
+              <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${loc.name}</div>
+              <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+                <span style="font-size:11.5px; color:${t.accent}; max-width:170px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${loc.previewText}</span>
+                <button type="button" class="seg-btn gal-play-btn" data-play-id="${t.id}" title="🎵 ${SoundService.getMeta(t.id, lang)}" style="padding:3px 8px; font-size:11px;">▶️</button>
               </div>
             </div>
             <div class="gal-stages">
