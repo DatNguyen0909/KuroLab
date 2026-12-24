@@ -11,6 +11,11 @@
       <stop offset="0%" stop-color="#bef264"/>
       <stop offset="100%" stop-color="#65a30d"/>
     </linearGradient>
+    <linearGradient id="mpHeavenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#fde047" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.06"/>
+    </linearGradient>
     <style>
       .mp-bamboo { transform-origin: 40px 90px; animation: mpSway 3.6s ease-in-out infinite alternate; }
       .mp-lan { transform-origin: 214px 20px; animation: mpLanSway 2.8s ease-in-out infinite alternate; }
@@ -19,7 +24,11 @@
       .mp-act-open { animation: mpActOpen 8s infinite; }
       .mp-act-joy { animation: mpActJoy 8s infinite; opacity: 0; }
       .mp-table-cup { transform-origin: 193px 54px; animation: mpCupSip 8s ease-in-out infinite; }
-      .mp-spark { animation: mpSparkPop 8s ease-out infinite; opacity: 0; }
+      .mp-spark { transform-box: fill-box; transform-origin: center; animation: mpSparkPop 8s ease-out infinite; opacity: 0; }
+      .mp-heaven { transform-box: fill-box; transform-origin: center top; animation: mpHeavenBeam 8s ease-in-out infinite; opacity: 0; }
+      .mp-halo { transform-box: fill-box; transform-origin: center; animation: mpHaloGlow 8s ease-in-out infinite; opacity: 0; }
+      .mp-ascend-1 { animation: mpAscend 8s ease-out infinite; opacity: 0; }
+      .mp-ascend-2 { animation: mpAscend 8s ease-out 0.12s infinite; opacity: 0; }
 
       @keyframes mpSway { 0% { transform: rotate(-1.8deg); } 100% { transform: rotate(2deg); } }
       @keyframes mpLanSway { 0% { transform: rotate(-6deg); } 100% { transform: rotate(6deg); } }
@@ -46,6 +55,19 @@
       @keyframes mpSparkPop {
         0%, 55%, 76%, 100% { opacity: 0; transform: translateY(4px) scale(0.5); }
         62%, 71% { opacity: 1; transform: translateY(-5px) scale(1.1); }
+      }
+      @keyframes mpHeavenBeam {
+        0%, 57%, 77%, 100% { opacity: 0; transform: scaleX(0.45); }
+        62%, 72% { opacity: 0.92; transform: scaleX(1.06); }
+      }
+      @keyframes mpHaloGlow {
+        0%, 58%, 76%, 100% { opacity: 0; transform: translateY(4px) scale(0.7); }
+        63%, 72% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+      }
+      @keyframes mpAscend {
+        0%, 59%, 77%, 100% { opacity: 0; transform: translateY(6px); }
+        64% { opacity: 0.95; transform: translateY(-4px); }
+        74% { opacity: 0; transform: translateY(-18px); }
       }
     </style>
   </defs>
@@ -95,7 +117,14 @@
       <circle cx="221" cy="61.5" r="3.4" fill="#fda4af" stroke="#2b211a" stroke-width="1.1"/>
     </g>
 
-    <!-- Nhan vat chinh: Gau truc lan tron vao -> dung truoc ban uong matcha -> lan tron ra -->
+    <!-- Tia sang thien dan chieu thang xuong Gau truc khi uong xong (ngon qua thang thien!) -->
+    <g class="mp-heaven" pointer-events="none">
+      <polygon points="140,14 176,14 198,86 118,86" fill="url(#mpHeavenGrad)"/>
+      <polygon points="149,14 167,14 180,86 136,86" fill="#fef9c3" opacity="0.34"/>
+      <ellipse cx="158" cy="79" rx="32" ry="6" fill="#fef08a" opacity="0.5"/>
+    </g>
+
+    <!-- Nhan vat chinh: Gau truc lan tron vao -> dung truoc ban uong matcha -> thang thien -> lan tron ra -->
     <g class="mp-actor">
       <g class="mp-roll">
         <ellipse cx="28" cy="68" rx="12" ry="10.5" fill="#ffffff" stroke="#2b211a" stroke-width="1.8"/>
@@ -129,6 +158,20 @@
         <circle cx="6" cy="19" r="1.4" fill="#2b211a"/>
         <circle cx="10" cy="19.5" r="1.4" fill="#2b211a"/>
       </g>
+    </g>
+
+    <!-- Vong hao quang va hat sang bay len khi thang thien -->
+    <g class="mp-halo" pointer-events="none">
+      <ellipse cx="158" cy="39" rx="11.5" ry="3.2" fill="none" stroke="#fef08a" stroke-width="2.6"/>
+      <ellipse cx="158" cy="39" rx="11.5" ry="3.2" fill="none" stroke="#f59e0b" stroke-width="0.9"/>
+    </g>
+    <g class="mp-ascend-1" fill="#fef9c3" pointer-events="none">
+      <circle cx="144" cy="52" r="2.1"/>
+      <circle cx="172" cy="48" r="1.8"/>
+    </g>
+    <g class="mp-ascend-2" fill="#fde047" pointer-events="none">
+      <circle cx="150" cy="44" r="1.6"/>
+      <circle cx="166" cy="41" r="2"/>
     </g>
 
     <!-- Tia sang ngon lanh -->

@@ -46,10 +46,10 @@
       .cl-act-chill { animation: clActEyeChill 8s infinite; opacity: 0; }
 
       .cl-s-pipe { transform-origin: 176px 68px; animation: clStagePipe 8s ease-in-out infinite; }
-      .cl-s-ember { animation: clStageEmber 8s ease-in-out infinite; opacity: 0; }
-      .cl-s-r1 { animation: clSRing1 8s ease-out infinite; opacity: 0; }
-      .cl-s-r2 { animation: clSRing2 8s ease-out infinite; opacity: 0; }
-      .cl-s-r3 { animation: clSRing3 8s ease-out infinite; opacity: 0; }
+      .cl-s-ember { transform-box: fill-box; transform-origin: center; animation: clStageEmber 8s ease-in-out infinite; opacity: 0; }
+      .cl-s-r1 { transform-box: fill-box; transform-origin: center; animation: clSRing1 8s ease-out infinite; opacity: 0; }
+      .cl-s-r2 { transform-box: fill-box; transform-origin: center; animation: clSRing2 8s ease-out infinite; opacity: 0; }
+      .cl-s-r3 { transform-box: fill-box; transform-origin: center; animation: clSRing3 8s ease-out infinite; opacity: 0; }
       .cl-s-steam { animation: clSSteam 2.4s ease-in-out infinite alternate; }
 
       @keyframes clLanSway { 0% { transform: rotate(-6deg); } 100% { transform: rotate(6deg); } }
@@ -88,19 +88,19 @@
         54%, 60% { opacity: 1; transform: scale(1.25); }
       }
       @keyframes clSRing1 {
-        0%, 62%, 85%, 100% { opacity: 0; transform: translate(0, 0) scale(0.35); }
-        68% { opacity: 0.95; transform: translate(6px, -12px) scale(0.9); }
-        82% { opacity: 0; transform: translate(14px, -28px) scale(1.45); }
+        0%, 62%, 85%, 100% { opacity: 0; transform: translate(0px, 0px) scale(0.32); }
+        67% { opacity: 0.95; transform: translate(10px, -6px) scale(0.78); }
+        82% { opacity: 0; transform: translate(24px, -18px) scale(1.32); }
       }
       @keyframes clSRing2 {
-        0%, 65%, 88%, 100% { opacity: 0; transform: translate(0, 0) scale(0.35); }
-        71% { opacity: 0.9; transform: translate(11px, -15px) scale(0.95); }
-        86% { opacity: 0; transform: translate(20px, -32px) scale(1.55); }
+        0%, 65%, 88%, 100% { opacity: 0; transform: translate(0px, 0px) scale(0.32); }
+        70% { opacity: 0.9; transform: translate(12px, -8px) scale(0.84); }
+        86% { opacity: 0; transform: translate(28px, -22px) scale(1.42); }
       }
       @keyframes clSRing3 {
-        0%, 68%, 92%, 100% { opacity: 0; transform: translate(0, 0) scale(0.35); }
-        74% { opacity: 0.85; transform: translate(4px, -16px) scale(0.9); }
-        90% { opacity: 0; transform: translate(10px, -34px) scale(1.45); }
+        0%, 68%, 92%, 100% { opacity: 0; transform: translate(0px, 0px) scale(0.32); }
+        73% { opacity: 0.85; transform: translate(9px, -9px) scale(0.76); }
+        90% { opacity: 0; transform: translate(21px, -24px) scale(1.3); }
       }
       @keyframes clSSteam { 0% { opacity: 0.25; transform: translateY(2px); } 100% { opacity: 0.78; transform: translateY(-4px); } }
     </style>
@@ -224,18 +224,20 @@
       </g>
     </g>
 
-    <!-- 3 Vong khoi O-ring bay len tren pho co -->
-    <g class="cl-s-r1">
-      <ellipse cx="164" cy="44" rx="4.5" ry="2.6" fill="none" stroke="#ffffff" stroke-width="2.6"/>
-      <ellipse cx="164" cy="44" rx="4.5" ry="2.6" fill="none" stroke="#5c3317" stroke-width="1.1"/>
-    </g>
-    <g class="cl-s-r2">
-      <ellipse cx="170" cy="40" rx="5.8" ry="3.2" fill="none" stroke="#ffffff" stroke-width="2.4"/>
-      <ellipse cx="170" cy="40" rx="5.8" ry="3.2" fill="none" stroke="#5c3317" stroke-width="1.1"/>
-    </g>
-    <g class="cl-s-r3">
-      <ellipse cx="160" cy="38" rx="4.8" ry="2.7" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-      <ellipse cx="160" cy="38" rx="4.8" ry="2.7" fill="none" stroke="#5c3317" stroke-width="1"/>
+    <!-- 3 Vong khoi O-ring xuat phat dung ngay dau mo Chim Lac (161, 46) -->
+    <g transform="translate(161, 46)">
+      <g class="cl-s-r1">
+        <ellipse cx="0" cy="0" rx="4.2" ry="2.5" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+        <ellipse cx="0" cy="0" rx="4.2" ry="2.5" fill="none" stroke="#5c3317" stroke-width="1"/>
+      </g>
+      <g class="cl-s-r2">
+        <ellipse cx="0" cy="0" rx="5.2" ry="3" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+        <ellipse cx="0" cy="0" rx="5.2" ry="3" fill="none" stroke="#5c3317" stroke-width="1"/>
+      </g>
+      <g class="cl-s-r3">
+        <ellipse cx="0" cy="0" rx="4.4" ry="2.6" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <ellipse cx="0" cy="0" rx="4.4" ry="2.6" fill="none" stroke="#5c3317" stroke-width="0.9"/>
+      </g>
     </g>
 
     <!-- Chim Lac Mau 1 doi Non La bay doc Pho Co -> dap ghe via he -> uong cf va hut thuoc lao -> bay di -->

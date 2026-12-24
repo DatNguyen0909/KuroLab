@@ -754,6 +754,94 @@
       100% { opacity: 0; transform: translate(var(--dx, 30px), var(--dy, -260px)) scale(1.15) rotate(var(--rot, 180deg)); }
     }
 
+    /* KuroDev-Style Hero Splash Intro (~1.2s, runs once per sessionStorage) */
+    .kl-splash {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: all;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; background: #f3f0fa; color: #0f172a;
+      transition: opacity 0.32s ease;
+    }
+    .kl-splash.is-light-target { background: #130d26; color: #f8fafc; }
+    .kl-splash.is-done { display: none; }
+    .kl-splash-halo {
+      position: absolute; width: 170px; height: 170px; border-radius: 50%;
+      border: 2px solid rgba(168,85,247,0.45);
+      background: radial-gradient(circle, rgba(168,85,247,0.28) 0%, rgba(236,72,153,0.12) 52%, transparent 74%);
+      animation: klHaloPulse 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes klHaloPulse {
+      0%   { transform: scale(0.75); opacity: 0.35; }
+      52%  { transform: scale(1.1); opacity: 0.9; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    .kl-splash-logo {
+      position: relative; z-index: 2; width: 76px; height: 76px; border-radius: 22px;
+      padding: 8px; background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+      border: 2px solid rgba(255,255,255,0.42);
+      box-shadow: 0 14px 36px rgba(76,29,149,0.45);
+      animation: klPopIn 0.45s cubic-bezier(0.34, 1.24, 0.64, 1) both;
+    }
+    .kl-splash-logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 14px; }
+    .kl-splash-title {
+      position: relative; z-index: 2; margin-top: 12px; font-size: 28px; font-weight: 800;
+      letter-spacing: -0.02em; animation: klPopIn 0.45s cubic-bezier(0.34, 1.24, 0.64, 1) 0.08s both;
+    }
+    .kl-splash-title span { color: #ec4899; }
+    .kl-splash-sub {
+      position: relative; z-index: 2; margin-top: 3px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.62;
+      animation: klPopIn 0.45s cubic-bezier(0.34, 1.24, 0.64, 1) 0.12s both;
+    }
+    .kl-splash-mascots {
+      position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; margin-top: 18px;
+    }
+    .kl-splash-m {
+      width: 68px; height: 68px; padding: 6px; border-radius: 18px;
+      background: rgba(255,255,255,0.88); border: 1.5px solid rgba(168,85,247,0.28);
+      box-shadow: 0 10px 24px rgba(15,23,42,0.14);
+      object-fit: contain; opacity: 0;
+      animation: klPopIn 0.48s cubic-bezier(0.34, 1.24, 0.64, 1) forwards;
+    }
+    .kl-splash.is-light-target .kl-splash-m {
+      background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.26);
+    }
+    .kl-splash-m:nth-child(1) { animation-delay: 0.14s; }
+    .kl-splash-m:nth-child(2) { animation-delay: 0.24s; }
+    .kl-splash-m:nth-child(3) { animation-delay: 0.34s; }
+    @keyframes klPopIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.76); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kl-splash-bar {
+      position: relative; z-index: 2; margin-top: 18px; width: 140px; height: 3px;
+      border-radius: 99px; background: rgba(15,23,42,0.14); overflow: hidden;
+    }
+    .kl-splash.is-light-target .kl-splash-bar { background: rgba(255,255,255,0.18); }
+    .kl-splash-bar::after {
+      content: ""; display: block; width: 48%; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #9333ea, #ec4899, #f59e0b);
+      animation: klBar 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes klBar { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    .kl-splash-wave {
+      position: fixed; left: 50%; top: 48%; width: 48px; height: 48px;
+      margin-left: -24px; margin-top: -24px; border-radius: 50%; pointer-events: none; z-index: 10001;
+      border: 2.5px solid rgba(168,85,247,0.9);
+      box-shadow: 0 0 24px rgba(168,85,247,0.75); opacity: 0;
+    }
+    .kl-splash-wave.is-firing { animation: klWave 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes klWave {
+      0%   { opacity: 0.95; transform: scale(0.25); }
+      100% { opacity: 0; transform: scale(36); }
+    }
+    body.kl-splash-active .shell {
+      clip-path: circle(0% at 50% 48%);
+    }
+    body.kl-splash-reveal .shell {
+      clip-path: circle(150% at 50% 48%);
+      transition: clip-path 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     @media (max-width: 860px) {
       html, body { width: 100%; height: 100%; max-width: 100vw; overflow: hidden; }
       .shell {
@@ -872,7 +960,49 @@
     }
   </style>
 </head>
-<body class="ag-theme-active" data-ag-theme="jade-dragon">
+<body class="ag-theme-active" data-ag-theme="saigon-coffee">
+  <!-- Hero Splash Intro (plays once per browser session, no replay button) -->
+  <div class="kl-splash" id="kl-splash" aria-hidden="true">
+    <div class="kl-splash-halo"></div>
+    <div class="kl-splash-logo"><img src="./assets/kurolab-icon.svg" alt="KuroLab" /></div>
+    <div class="kl-splash-title">Kuro<span>Lab</span></div>
+    <div class="kl-splash-sub">24 Chibi Companions • 144 SVG</div>
+    <div class="kl-splash-mascots">
+      <img class="kl-splash-m" src="./stickers/saigon-coffee/idle.svg" alt="Chim Lạc Cà Phê" />
+      <img class="kl-splash-m" src="./stickers/onsen-capybara/idle.svg" alt="Capybara Onsen" />
+      <img class="kl-splash-m" src="./stickers/matcha-panda/idle.svg" alt="Gấu trúc Matcha" />
+    </div>
+    <div class="kl-splash-bar"></div>
+  </div>
+  <div class="kl-splash-wave" id="kl-splash-wave" aria-hidden="true"></div>
+  <script>
+    (function () {
+      var sp = document.getElementById('kl-splash');
+      var wv = document.getElementById('kl-splash-wave');
+      var seen = false;
+      try { seen = sessionStorage.getItem('kurolab_splash_seen') === '1'; } catch (e) {}
+      if (seen || !sp) {
+        if (sp) sp.remove();
+        if (wv) wv.remove();
+        return;
+      }
+      try { sessionStorage.setItem('kurolab_splash_seen', '1'); } catch (e) {}
+      document.body.classList.add('kl-splash-active');
+      setTimeout(function () {
+        if (wv) wv.classList.add('is-firing');
+        document.body.classList.remove('kl-splash-active');
+        document.body.classList.add('kl-splash-reveal');
+        setTimeout(function () {
+          sp.classList.add('is-done');
+          if (wv) wv.remove();
+          document.body.classList.remove('kl-splash-reveal');
+          var s = document.querySelector('.shell');
+          if (s) s.style.clipPath = '';
+        }, 720);
+      }, 1200);
+    })();
+  </script>
+
   <div id="ag-custom-bg"></div>
   <div id="ag-ambient-glow"></div>
   <div id="ag-custom-overlay"></div>
