@@ -47,10 +47,15 @@
     </linearGradient>
 
     <style>
-      /* 3-beat 8s Mai Hoa Thung choreography: Leap across 5 poles -> Pause va pluck Li Xi with victory dance -> Fade out */
+      /* 3-beat 8.5s Comedy Skit:
+         Beat 1 (0-32%): Lion calmly hops poles 1->2->3
+         Beat 2 (32-76%): HUGE SURPRISE FIREWORK BOOMS right behind Lion ("ĐÙNG!") -> Lion jumps in shock (sweat drop + !) -> Frantically sprints up poles 4->5 to snatch Li Xi!
+         Beat 3 (76-100%): Celebrates va scurries off smoothly */
       .lion-dancer {
-        animation: maiHoaThungJump 8s cubic-bezier(0.32, 0.04, 0.35, 1) infinite;
+        animation: maiHoaThungJump 8.5s cubic-bezier(0.32, 0.04, 0.35, 1) infinite;
       }
+      .tl-big-boom { transform-box: fill-box; transform-origin: center; animation: tlBigBoom 8.5s ease-out infinite; opacity: 0; }
+      .tl-lion-panic { transform-box: fill-box; transform-origin: center; animation: tlLionPanic 8.5s ease-out infinite; opacity: 0; }
       .lion-cape-wave {
         transform-origin: 24px 18px;
         animation: capeFlutter 0.42s ease-in-out infinite alternate;
@@ -110,23 +115,34 @@
         100% { transform: translate(14px, 72px) rotate(-200deg); opacity: 0; }
       }
 
-      /* 8s 3-beat: Leap poles (0-42%) -> Pluck Li Xi va celebratory head-bob dance on final pole (42-84%) -> Fade out */
+      /* 8.5s Comedy Skit: Hop poles 1-3 -> Surprise Giant Firework Boom (35%) -> Jump in panic (38-46%) -> Sprint up va snatch Li Xi (50-66%)! */
       @keyframes maiHoaThungJump {
         0%   { transform: translate(198px, 22px) rotate(-5deg); opacity: 0; }
         5%   { transform: translate(192px, 22px) rotate(-5deg); opacity: 1; }
-        12%  { transform: translate(166px, 5px) rotate(12deg); opacity: 1; }
-        19%  { transform: translate(146px, 18px) rotate(-6deg); opacity: 1; }
-        26%  { transform: translate(122px, 3px) rotate(14deg); opacity: 1; }
-        32%  { transform: translate(102px, 14px) rotate(-8deg); opacity: 1; }
-        38%  { transform: translate(78px, 1px) rotate(14deg); opacity: 1; }
-        44%  { transform: translate(56px, 10px) rotate(-10deg); opacity: 1; }
-        52%  { transform: translate(31px, 1px) rotate(8deg) scale(1.08); opacity: 1; }
-        59%  { transform: translate(26px, 11px) rotate(-4deg) scale(1); opacity: 1; }
-        67%  { transform: translate(26px, 7px) rotate(8deg) scale(1.04); opacity: 1; }
-        75%  { transform: translate(26px, 11px) rotate(-6deg) scale(1); opacity: 1; }
-        83%  { transform: translate(26px, 9px) rotate(4deg) scale(1); opacity: 1; }
-        93%  { transform: translate(14px, 12px) rotate(-5deg) scale(0.94); opacity: 0; }
+        13%  { transform: translate(166px, 5px) rotate(10deg); opacity: 1; }
+        21%  { transform: translate(146px, 18px) rotate(-4deg); opacity: 1; }
+        29%  { transform: translate(122px, 4px) rotate(10deg); opacity: 1; }
+        34%  { transform: translate(104px, 15px) rotate(-4deg); opacity: 1; }
+        /* SURPRISE FIREWORK BOOM! Lion jumps straight up in shock! */
+        39%  { transform: translate(102px, -6px) rotate(-18deg) scale(1.08); opacity: 1; }
+        45%  { transform: translate(100px, 14px) rotate(12deg); opacity: 1; }
+        /* Panicked sprint across poles 4 -> 5 straight to snatch Li Xi! */
+        51%  { transform: translate(66px, -2px) rotate(16deg); opacity: 1; }
+        57%  { transform: translate(31px, 0px) rotate(10deg) scale(1.1); opacity: 1; }
+        65%  { transform: translate(26px, 11px) rotate(-4deg) scale(1); opacity: 1; }
+        75%  { transform: translate(26px, 8px) rotate(6deg) scale(1.03); opacity: 1; }
+        84%  { transform: translate(26px, 11px) rotate(0deg) scale(1); opacity: 1; }
+        93%  { transform: translate(12px, 12px) rotate(-6deg) scale(0.94); opacity: 0; }
         96%, 100% { transform: translate(198px, 22px) rotate(-5deg); opacity: 0; }
+      }
+      @keyframes tlBigBoom {
+        0%, 34%, 52%, 100% { opacity: 0; transform: scale(0.2); }
+        38% { opacity: 1; transform: scale(1.25); }
+        46% { opacity: 0.92; transform: scale(1.45); }
+      }
+      @keyframes tlLionPanic {
+        0%, 36%, 56%, 100% { opacity: 0; transform: translateY(3px) scale(0.6); }
+        40%, 52% { opacity: 1; transform: translateY(-4px) scale(1.15); }
       }
       @keyframes capeFlutter {
         0% { transform: rotate(-7deg) scaleY(0.95); }
@@ -141,16 +157,16 @@
         100% { transform: rotate(-12deg) translateY(-2px); }
       }
       @keyframes lixiPluck {
-        0%, 48% { opacity: 1; transform: rotate(-6deg) scale(1); }
-        53% { opacity: 1; transform: rotate(18deg) scale(1.24); }
-        59%, 94% { opacity: 0; transform: translateY(12px) scale(0.2); }
+        0%, 54% { opacity: 1; transform: rotate(-6deg) scale(1); }
+        59% { opacity: 1; transform: rotate(22deg) scale(1.25); }
+        64%, 94% { opacity: 0; transform: translateY(12px) scale(0.2); }
         100% { opacity: 1; transform: rotate(-6deg) scale(1); }
       }
       @keyframes tetBurst {
-        0%, 50% { opacity: 0; transform: scale(0.3); }
-        57% { opacity: 1; transform: scale(1.22); }
-        76% { opacity: 0.85; transform: scale(1.45) translateY(4px); }
-        88%, 100% { opacity: 0; transform: scale(1.65) translateY(10px); }
+        0%, 56% { opacity: 0; transform: scale(0.3); }
+        63% { opacity: 1; transform: scale(1.22); }
+        80% { opacity: 0.85; transform: scale(1.45) translateY(4px); }
+        90%, 100% { opacity: 0; transform: scale(1.65) translateY(10px); }
       }
       @keyframes swayLantern {
         0% { transform: rotate(-7deg); }
@@ -342,8 +358,28 @@
       <text x="38" y="14" font-size="9" font-weight="900" fill="#fef08a" text-anchor="middle">✨LỘC✨</text>
     </g>
 
+    <!-- HUGE SURPRISE FIREWORK EXPLOSION ("ĐÙNG!") right behind pole 3! -->
+    <g transform="translate(152, 24)">
+      <g class="tl-big-boom" pointer-events="none">
+        <circle cx="0" cy="0" r="22" fill="#fef08a" opacity="0.32"/>
+        <g stroke="#facc15" stroke-width="2.2" stroke-linecap="round">
+          <line x1="0" y1="-22" x2="0" y2="-10"/><line x1="0" y1="10" x2="0" y2="22"/>
+          <line x1="-22" y1="0" x2="-10" y2="0"/><line x1="10" y1="0" x2="22" y2="0"/>
+          <line x1="-15" y1="-15" x2="-7" y2="-7"/><line x1="7" y1="7" x2="15" y2="15"/>
+          <line x1="15" y1="-15" x2="7" y2="-7"/><line x1="-7" y1="7" x2="-15" y2="15"/>
+        </g>
+        <polygon points="0,-13 4,-4 14,-5 6,2 10,12 0,6 -10,12 -6,2 -14,-5 -4,-4" fill="#ef4444" stroke="#fef08a" stroke-width="1.2"/>
+        <text x="0" y="3" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="900" fill="#fef08a" text-anchor="middle">ĐÙNG!</text>
+      </g>
+    </g>
+
     <!-- FOREGROUND: Acrobatic Chibi Lion Dancer leaping across the Mai Hoa Thung poles! -->
     <g class="lion-dancer">
+      <!-- Panic Shock Mark + Sweat Drop when surprise firework explodes! -->
+      <g class="tl-lion-panic">
+        <text x="14" y="-2" font-family="Segoe UI, sans-serif" font-size="11" font-weight="900" fill="#fef08a" stroke="#991b1b" stroke-width="0.6">!!</text>
+        <path d="M 27 -2 C 25 2, 24 4.5, 27 4.5 C 30 4.5, 29 2, 27 -2 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="0.8"/>
+      </g>
       <!-- Flowing Silk Lion Body Cape va Tail (Trailing to the right) -->
       <g class="lion-cape-wave">
         <path d="M 20 18 Q 38 8 52 20 Q 58 26 50 31 Q 36 24 20 28 Z" fill="url(#actTetRed)" stroke="url(#actTetGold)" stroke-width="1.5"/>
