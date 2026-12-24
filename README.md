@@ -14,6 +14,9 @@
 <img src="./stickers/code-cat/idle.svg" width="54" alt="Hacker Code Cat" />
 <img src="./stickers/pixel-knight/idle.svg" width="54" alt="8-Bit Pixel Knight" />
 <img src="./stickers/cloud-whale/idle.svg" width="54" alt="Sunset Cloud Whale" />
+<img src="./stickers/onsen-capybara/idle.svg" width="54" alt="Onsen Capybara" />
+<img src="./stickers/matcha-panda/idle.svg" width="54" alt="Matcha Panda" />
+<img src="./stickers/saigon-coffee/idle.svg" width="54" alt="Vietnamese Lac Bird" />
 
 </div>
 
@@ -26,9 +29,9 @@
 
 <p align="center">
   <b>Bộ bạn đồng hành Chibi chuyển động có tính cách &amp; phản ứng theo từng dòng code dành cho lập trình viên</b><br /><br />
-  <img src="https://img.shields.io/badge/Ch%E1%BB%A7_%C4%91%E1%BB%81_Chibi-21_M%E1%BA%ABu-10b981?style=for-the-badge" alt="21 mẫu" />
-  <img src="https://img.shields.io/badge/Vector_Animations-105_File_SVG-f59e0b?style=for-the-badge" alt="105 SVG" />
-  <img src="https://img.shields.io/badge/Velvet_Studio_Audio-21_OST_(0_KB_MP3)-06b6d4?style=for-the-badge" alt="Studio Audio" />
+  <img src="https://img.shields.io/badge/Ch%E1%BB%A7_%C4%91%E1%BB%81_Chibi-24_M%E1%BA%ABu-10b981?style=for-the-badge" alt="24 mẫu" />
+  <img src="https://img.shields.io/badge/Vector_Animations-144_File_SVG-f59e0b?style=for-the-badge" alt="144 SVG" />
+  <img src="https://img.shields.io/badge/Velvet_Studio_Audio-24_OST_(0_KB_MP3)-06b6d4?style=for-the-badge" alt="Studio Audio" />
   <img src="https://img.shields.io/badge/L%E1%BB%85_H%E1%BB%99i_%26_M%C3%B9a-Auto_Switch-a855f7?style=for-the-badge" alt="Auto Season" />
   <img src="https://img.shields.io/badge/Giao_di%E1%BB%87n-Dark_%26_Light-ec4899?style=for-the-badge" alt="Dark & Light" />
   <br /><br />
@@ -40,8 +43,8 @@
 
 ## 🌟 Tính năng nổi bật
 
-1. **🎭 Linh vật động theo từng chủ đề (21 mẫu — 105 file SVG siêu nhẹ)**:
-   - Mỗi linh vật có **5 trạng thái SVG riêng biệt**: **Tự diễn mỗi 15s**, **Phản ứng khi bạn gõ phím**, **Sân khấu ngang khi rê chuột**, và bộ đôi **SVG phản ứng trạng thái AI (`AI Suy nghĩ` & `AI Hoàn thành`)**.
+1. **🎭 Linh vật động theo từng chủ đề (24 mẫu — 144 file SVG siêu nhẹ)**:
+   - Mỗi linh vật có **6 trạng thái SVG riêng biệt**: **Tự diễn mỗi 15s (`idle`)**, **Phản ứng khi bạn gõ phím (`typing`)**, **Sân khấu ngang 3 nhịp khi rê chuột (`action`)**, **Tương tác xoa đầu + câu thoại trend (`pet`)**, và bộ đôi **SVG phản ứng trạng thái AI (`thinking` & `done`)**.
 2. **🎧 Nhạc nền, Tiếng gõ phím & Chuông báo AI sống động (`0 KB MP3`)**:
    - Mô phỏng nhạc cụ thực tế (Piano, Guitar, Đàn Tranh, Đàn Hạc, Sáo Trúc, Contrabass) cùng Chiptune 8-bit / Synthwave; kèm **🔔 Chuông báo tinh tế khi AI xong việc (`AI Done Chime`)**.
    - Có công tắc bật/tắt độc lập cho **🎹 Tiếng phím**, **🎶 Nhạc nền**, **🔔 Chuông báo AI**, nút nghe thử và thanh chỉnh âm lượng.
@@ -56,7 +59,7 @@
 
 ---
 
-## 🖼️ Bộ sưu tập 21 Chủ đề & Câu chào đặc trưng (Xem trực tiếp)
+## 🖼️ Bộ sưu tập 24 Chủ đề & Câu chào đặc trưng (Xem trực tiếp)
 
 > 💡 Các ảnh bên dưới là **SVG chuyển động trực tiếp** từ thư mục `stickers/` — mỗi bé đều có **câu chào thương hiệu riêng**, chớp mắt tự nhiên và tự diễn trò mỗi 15s ngay trong bảng này!
 
@@ -83,6 +86,9 @@
 | 19 | **🏮 Cá Chép Trung Thu**<br/>`midautumn-carp`<br/><sub>💬 *"Rước đèn vượt Vũ Môn! 🏮🌕"*<br/>🎧 *Đàn Tranh, Guitar & Piano Trăng Rằm*</sub> | <img src="./stickers/midautumn-carp/idle.svg" width="64" /><br/><sub>Cắn bánh nướng nhân trứng muối</sub> | <img src="./stickers/midautumn-carp/typing.svg" width="64" /><br/><sub>Múa rước đèn ông sao xoay tròn</sub> | <img src="./stickers/midautumn-carp/action.svg" width="190" /><br/><sub>Cá chép vượt Vũ Môn dưới trăng rằm</sub> |
 | 20 | **💘 Tiểu Thần Cupid**<br/>`valentine-cupid`<br/><sub>💬 *"Nhắm trúng tim bạn rồi! 💘"*<br/>🎧 *Guitar Nylon & Jazz Piano Lãng Mạn*</sub> | <img src="./stickers/valentine-cupid/idle.svg" width="64" /><br/><sub>Bắn nứt tim rồi dán băng cá nhân</sub> | <img src="./stickers/valentine-cupid/typing.svg" width="64" /><br/><sub>Bắn tên tim & thư tình liên thanh</sub> | <img src="./stickers/valentine-cupid/action.svg" width="190" /><br/><sub>Bay lượn giữa bầu trời mây kẹo bông</sub> |
 | 21 | **🏖️ Corgi Mùa Hè**<br/>`summer-corgi`<br/><sub>💬 *"Aloha! Lướt sóng uống dừa 🏖️🥥"*<br/>🎧 *Guitar Acoustic, Ukulele & Sóng Biển*</sub> | <img src="./stickers/summer-corgi/idle.svg" width="64" /><br/><sub>Uống dừa bị cua đỏ kẹp mũi</sub> | <img src="./stickers/summer-corgi/typing.svg" width="64" /><br/><sub>Xúc xẻng đắp lâu đài cát vàng</sub> | <img src="./stickers/summer-corgi/action.svg" width="190" /><br/><sub>Đeo kính râm lướt ván sóng biển</sub> |
+| 22 | **🍊 Capybara Suối Nước Nóng** `NEW`<br/>`onsen-capybara`<br/><sub>💬 *"Ngâm suối nóng, chill hết nấc! 🍊♨️"*<br/>🎧 *Ống tre, Giọt nước suối & Đàn Koto*</sub> | <img src="./stickers/onsen-capybara/idle.svg" width="64" /><br/><sub>Đội quýt yuzu thả trôi suối ấm</sub> | <img src="./stickers/onsen-capybara/typing.svg" width="64" /><br/><sub>Khua nước bắn bọt nhẹ nhàng</sub> | <img src="./stickers/onsen-capybara/action.svg" width="190" /><br/><sub>Trôi 3 nhịp dưới ống tre Shishi-odoshi</sub> |
+| 23 | **🍵 Gấu Trúc Matcha** `NEW`<br/>`matcha-panda`<br/><sub>💬 *"Trà sữa matcha béo ngậy đây! 🍵🐼"*<br/>🎧 *Phím cơ Thocky & Lo-Fi Matcha Piano*</sub> | <img src="./stickers/matcha-panda/idle.svg" width="64" /><br/><sub>Đánh trà chổi chasen & nhâm nhi</sub> | <img src="./stickers/matcha-panda/typing.svg" width="64" /><br/><sub>Lắc bình trà sữa trân châu</sub> | <img src="./stickers/matcha-panda/action.svg" width="190" /><br/><sub>Lăn qua rừng trúc uống matcha thăng thiên</sub> |
+| 24 | **☕ Chim Lạc Cà Phê ★** `NEW`<br/>`saigon-coffee`<br/><sub>💬 *"Làm ly sữa đá, rít bi thuốc lào! ☕💨"*<br/>🎧 *Đàn Tranh, Sáo Trúc & Dân ca Việt*</sub> | <img src="./stickers/saigon-coffee/idle.svg" width="64" /><br/><sub>Nhâm nhi cà phê phin & rít điếu cày</sub> | <img src="./stickers/saigon-coffee/typing.svg" width="64" /><br/><sub>Khuấy ly cà phê sữa đá Phố Cổ</sub> | <img src="./stickers/saigon-coffee/action.svg" width="190" /><br/><sub>Bay Phố Cổ → đáp ghế vỉa hè rít khói → bay đi</sub> |
 
 ---
 
@@ -131,26 +137,26 @@ KuroLab hỗ trợ 2 chế độ hiệu năng linh hoạt (bật/tắt nhanh b�
 KuroLab/
 ├── index.html                      # Trang Web xem trước tương tác trực tiếp (EN / VI)
 ├── README.md                       # Tài liệu song ngữ tích hợp (English / Tiếng Việt)
-├── stickers/                       # 21 thư mục linh vật, mỗi thư mục gồm 5 trạng thái SVG (105 file)
-│   ├── jade-dragon/                # idle.svg | typing.svg | thinking.svg | done.svg | action.svg
-│   ├── halloween-pumpkin/          # idle.svg | typing.svg | thinking.svg | done.svg | action.svg
-│   ├── summer-corgi/               # idle.svg | typing.svg | thinking.svg | done.svg | action.svg
-│   └── ... (21 thư mục chủ đề)
+├── stickers/                       # 24 thư mục linh vật, mỗi thư mục gồm 6 trạng thái SVG (144 file)
+│   ├── saigon-coffee/              # idle.svg | typing.svg | thinking.svg | done.svg | pet.svg | action.svg
+│   ├── onsen-capybara/             # idle.svg | typing.svg | thinking.svg | done.svg | pet.svg | action.svg
+│   ├── matcha-panda/               # idle.svg | typing.svg | thinking.svg | done.svg | pet.svg | action.svg
+│   └── ... (24 thư mục chủ đề)
 ├── src/
 │   ├── models/                     # [MODEL] Dữ liệu thuần (Single Source of Truth - VI & EN)
-│   │   ├── themes.js               # Khai báo 21 chủ đề & lịch Auto-Season (màu, tên Anh/Việt, FX)
+│   │   ├── themes.js               # Khai báo 24 chủ đề & lịch Auto-Season (màu, tên Anh/Việt, FX)
 │   │   ├── backgrounds.js          # Bảng màu nền & Sidebar kính mờ (Dark / Light)
-│   │   └── decor.js                # Họa tiết nền SVG & cấu hình hạt bay DECOR
+│   │   └── decor.js                # Họa tiết nền 3D SVG, khung bong bóng chat & cấu hình hạt DECOR
 │   ├── services/                   # [SERVICE] Lưu trữ, môi trường & âm thanh Web Audio
 │   │   ├── storageService.js       # Đồng bộ localStorage + Electron storage.json trên ổ đĩa
 │   │   ├── environmentService.js   # Nhận diện Light/Dark mode, lọc portal/tooltip, reset SVG
-│   │   └── soundService.js         # Tổng hợp 21 bộ âm gõ phím & nhạc nền Ambient (0 KB MP3)
+│   │   └── soundService.js         # Tổng hợp 24 bộ âm gõ phím & nhạc nền Ambient (0 KB MP3)
 │   ├── viewmodels/                 # [VIEWMODEL] State & điều phối logic phản ứng
 │   │   └── themeViewModel.js       # Quản lý config, ngôn ngữ EN/VI, trạng thái gõ phím
 │   ├── views/                      # [VIEW] Giao diện DOM & CSS tách biệt
 │   │   ├── styles/
 │   │   │   ├── base.css            # Nền, overlay, sidebar, editor, bong bóng chat, ô nhập
-│   │   │   ├── mascots.css         # Animation idle, hover stage & hiệu ứng gõ của 21 linh vật
+│   │   │   ├── mascots.css         # Animation idle, hover stage & hiệu ứng gõ của 24 linh vật
 │   │   │   └── settings.css        # Giao diện bảng Settings Custom Theme
 │   │   ├── backgroundView.js       # Render #ag-custom-bg, #ag-custom-overlay, #ag-custom-decor
 │   │   ├── chatView.js             # Render bong bóng chat, ô nhập, sticker, hạt gõ phím
@@ -166,7 +172,7 @@ KuroLab/
 
 ## 🛠️ Cách tự thêm một Chủ đề mới (Chỉ 3 bước)
 
-1. Tạo thư mục mới `stickers/<ten-chu-de>/` gồm 5 file: `idle.svg`, `typing.svg`, `thinking.svg`, `done.svg` (`120×120`) và `action.svg` (`260×95`).
+1. Tạo thư mục mới `stickers/<ten-chu-de>/` gồm 6 file: `idle.svg`, `typing.svg`, `thinking.svg`, `done.svg`, `pet.svg` (`120×120`) và `action.svg` (`260×95`).
 2. Thêm cấu hình màu & hiệu ứng của `<ten-chu-de>` vào `src/models/themes.js`, `src/models/backgrounds.js`, `src/models/decor.js` và animation vào `src/views/styles/mascots.css`.
 3. Chạy `install.bat` — trình đóng gói sẽ tự động nhận diện thư mục mới và nạp vào Antigravity!
 
@@ -206,22 +212,22 @@ Bạn được tự do cài đặt và trải nghiệm cho mục đích cá nhâ
 
 <p align="center">
   <b>Interactive Chibi Coding Companions with Personality &amp; Live Reactions for Developers</b><br /><br />
-  <img src="https://img.shields.io/badge/Chibi_Themes-21_Presets-10b981?style=for-the-badge" alt="21 Presets" />
-  <img src="https://img.shields.io/badge/Vector_Animations-105_SVGs-f59e0b?style=for-the-badge" alt="105 SVGs" />
-  <img src="https://img.shields.io/badge/Velvet_Studio_Audio-21_OSTs_(0_KB_MP3)-06b6d4?style=for-the-badge" alt="Studio Audio" />
+  <img src="https://img.shields.io/badge/Chibi_Themes-24_Presets-10b981?style=for-the-badge" alt="24 Presets" />
+  <img src="https://img.shields.io/badge/Vector_Animations-144_SVGs-f59e0b?style=for-the-badge" alt="144 SVGs" />
+  <img src="https://img.shields.io/badge/Velvet_Studio_Audio-24_OSTs_(0_KB_MP3)-06b6d4?style=for-the-badge" alt="Studio Audio" />
   <img src="https://img.shields.io/badge/Seasonal_Mode-Auto_Switch-a855f7?style=for-the-badge" alt="Auto Season" />
   <img src="https://img.shields.io/badge/Appearance-Dark_%26_Light-ec4899?style=for-the-badge" alt="Dark & Light" />
   <br /><br />
   👉 <a href="https://datnguyen0909.github.io/KuroLab/?lang=en"><b>Launch Live Interactive Web &amp; Audio Preview (GitHub Pages)</b></a><br />
-  <i>(Turn on 🎶 Studio BGM, type for bespoke keystroke FX, hover bubbles, and toggle Auto-Season &amp; Dark/Light across all 21 themes!)</i>
+  <i>(Turn on 🎶 Studio BGM, type for bespoke keystroke FX, head-pat mascots, hover bubbles, and toggle Auto-Season &amp; Dark/Light across all 24 themes!)</i>
 </p>
 
 ---
 
 ## 🌟 Key Features
 
-1. **🎭 Animated Mascots per Theme (21 Presets — 105 Lightweight SVGs)**:
-   - Each mascot brings **5 dedicated SVG states**: **15s auto-skits**, **character-specific typing poses**, **panoramic hover stages**, plus **real-time AI Reaction SVGs (`AI Thinking` & `AI Done`)**.
+1. **🎭 Animated Mascots per Theme (24 Presets — 144 Lightweight SVGs)**:
+   - Each mascot brings **6 dedicated SVG states**: **15s auto-skits (`idle`)**, **character-specific typing poses (`typing`)**, **3-beat panoramic hover stages (`action`)**, **interactive head-pat reactions (`pet`)**, plus **real-time AI Reaction SVGs (`thinking` & `done`)**.
 2. **🎧 Lifelike Theme Soundtracks, Keystroke FX & AI Chime (`0 KB MP3`)**:
    - Models realistic acoustic instruments (Grand Piano, Guitar, Guzheng, Harp, Flute, Upright Bass) alongside 8-bit Chiptune & Synthwave, plus a subtle **🔔 AI Task Completion Chime**.
    - Features independent **🎹 Keystroke SFX**, **🎶 Ambient BGM**, **🔔 AI Done Chime**, **▶️ Preview**, and **🔊 Volume** controls.
@@ -236,7 +242,7 @@ Bạn được tự do cài đặt và trải nghiệm cho mục đích cá nhâ
 
 ---
 
-## 🖼️ 21 Animated Theme Showcase & Signature Catchphrases (Live SVG)
+## 🖼️ 24 Animated Theme Showcase & Signature Catchphrases (Live SVG)
 
 > 💡 Every image below is a **live animated SVG** rendered directly from `stickers/` — each mascot has its own **signature catchphrase**, natural blinking, and performs a mini-skit every 15 seconds right inside this table!
 
@@ -263,6 +269,9 @@ Bạn được tự do cài đặt và trải nghiệm cho mục đích cá nhâ
 | 19 | **🏮 Mid-Autumn Carp**<br/>`midautumn-carp`<br/><sub>💬 *"Over the Dragon Gate! 🏮🌕"*<br/>🎧 *Moonlit Đàn Tranh, Guitar & Piano*</sub> | <img src="./stickers/midautumn-carp/idle.svg" width="64" /><br/><sub>Chomps glowing salted-yolk mooncake</sub> | <img src="./stickers/midautumn-carp/typing.svg" width="64" /><br/><sub>Spins festive 5-point star lantern</sub> | <img src="./stickers/midautumn-carp/action.svg" width="190" /><br/><sub>Leaps the golden Dragon Gate</sub> |
 | 20 | **💘 Valentine Cupid**<br/>`valentine-cupid`<br/><sub>💬 *"Target Locked: Your Heart 💘"*<br/>🎧 *Romantic Nylon Guitar & Felt Piano*</sub> | <img src="./stickers/valentine-cupid/idle.svg" width="64" /><br/><sub>Cracks heart & patches with band-aid</sub> | <img src="./stickers/valentine-cupid/typing.svg" width="64" /><br/><sub>Shoots heart arrows & love letters</sub> | <img src="./stickers/valentine-cupid/action.svg" width="190" /><br/><sub>Flies across cotton-candy clouds</sub> |
 | 21 | **🏖️ Summer Beach Corgi**<br/>`summer-corgi`<br/><sub>💬 *"Surf’s Up, Good Boy! 🏖️🥥"*<br/>🎧 *Breezy Acoustic Guitar & Ocean Surf*</sub> | <img src="./stickers/summer-corgi/idle.svg" width="64" /><br/><sub>Sips coconut & crab pinches nose</sub> | <img src="./stickers/summer-corgi/typing.svg" width="64" /><br/><sub>Shovels sand to build sandcastle</sub> | <img src="./stickers/summer-corgi/action.svg" width="190" /><br/><sub>Surfs turquoise waves past palm island</sub> |
+| 22 | **🍊 Onsen Capybara** `NEW`<br/>`onsen-capybara`<br/><sub>💬 *"Warm hot spring, zero stress! 🍊♨️"*<br/>🎧 *Bamboo Fountain, Water Drops & Koto*</sub> | <img src="./stickers/onsen-capybara/idle.svg" width="64" /><br/><sub>Balances yuzu in steamy hot spring</sub> | <img src="./stickers/onsen-capybara/typing.svg" width="64" /><br/><sub>Splashes gentle warm water</sub> | <img src="./stickers/onsen-capybara/action.svg" width="190" /><br/><sub>3-beat float under Shishi-odoshi bamboo</sub> |
+| 23 | **🍵 Matcha Panda** `NEW`<br/>`matcha-panda`<br/><sub>💬 *"Creamy matcha boba time! 🍵🐼"*<br/>🎧 *Thocky Mechanical & Lo-Fi Matcha Piano*</sub> | <img src="./stickers/matcha-panda/idle.svg" width="64" /><br/><sub>Whisks matcha & sips boba</sub> | <img src="./stickers/matcha-panda/typing.svg" width="64" /><br/><sub>Shakes bubbly matcha cup</sub> | <img src="./stickers/matcha-panda/action.svg" width="190" /><br/><sub>Rolls through bamboo & ascends after sipping</sub> |
+| 24 | **☕ Vietnamese Lac Bird ★** `NEW`<br/>`saigon-coffee`<br/><sub>💬 *"Iced phin coffee & chill! ☕💨"*<br/>🎧 *Đàn Tranh, Bamboo Flute & Folk Melody*</sub> | <img src="./stickers/saigon-coffee/idle.svg" width="64" /><br/><sub>Sips phin coffee & puffs bamboo pipe</sub> | <img src="./stickers/saigon-coffee/typing.svg" width="64" /><br/><sub>Stirs iced milk coffee in Old Quarter</sub> | <img src="./stickers/saigon-coffee/action.svg" width="190" /><br/><sub>Flies Old Quarter → perches & puffs → takes off</sub> |
 
 ---
 
@@ -296,26 +305,26 @@ Whenever Antigravity updates to a newer version, its updater replaces `app.asar`
 KuroLab/
 ├── index.html                      # Interactive Live Web Simulator & Gallery (EN / VI)
 ├── README.md                       # In-place Bilingual Documentation (English & Tiếng Việt)
-├── stickers/                       # 21 mascot folders, 5 animated SVG states each (105 SVGs)
-│   ├── jade-dragon/                # idle.svg | typing.svg | thinking.svg | done.svg | action.svg
-│   ├── halloween-pumpkin/          # idle.svg | typing.svg | thinking.svg | done.svg | action.svg
-│   ├── summer-corgi/               # idle.svg | typing.svg | thinking.svg | done.svg | action.svg
-│   └── ... (21 theme folders)
+├── stickers/                       # 24 mascot folders, 6 animated SVG states each (144 SVGs)
+│   ├── saigon-coffee/              # idle.svg | typing.svg | thinking.svg | done.svg | pet.svg | action.svg
+│   ├── onsen-capybara/             # idle.svg | typing.svg | thinking.svg | done.svg | pet.svg | action.svg
+│   ├── matcha-panda/               # idle.svg | typing.svg | thinking.svg | done.svg | pet.svg | action.svg
+│   └── ... (24 theme folders)
 ├── src/
 │   ├── models/                     # [MODEL] Single Source of Truth (EN & VI metadata)
-│   │   ├── themes.js               # 21 theme definitions + Auto-Season calendar
+│   │   ├── themes.js               # 24 theme definitions + Auto-Season calendar
 │   │   ├── backgrounds.js          # Dark & Light gradients + frosted sidebar palettes
-│   │   └── decor.js                # Background SVG scenery & ambient particle configs
+│   │   └── decor.js                # 3D SVG scenery, chat bubble frames & ambient particle configs
 │   ├── services/                   # [SERVICE] Persistence, runtime & Web Audio synthesis
 │   │   ├── storageService.js       # Syncs localStorage + Electron disk storage.json
 │   │   ├── environmentService.js   # Light/Dark detection, portal filtering, SVG reset
-│   │   └── soundService.js         # 21 bespoke keystroke FX & procedural BGM (0 KB MP3)
+│   │   └── soundService.js         # 24 bespoke keystroke FX & procedural BGM (0 KB MP3)
 │   ├── viewmodels/                 # [VIEWMODEL] Reactive state & user commands
 │   │   └── themeViewModel.js       # State store, EN/VI language state, typing timers
 │   ├── views/                      # [VIEW] Decoupled DOM renderers & stylesheets
 │   │   ├── styles/
 │   │   │   ├── base.css            # Background, overlay, sidebar, bubbles, composer
-│   │   │   ├── mascots.css         # Keyframe animations for all 21 mascots
+│   │   │   ├── mascots.css         # Keyframe animations for all 24 mascots
 │   │   │   └── settings.css        # Settings -> Custom Theme modal UI
 │   │   ├── backgroundView.js       # Renders #ag-custom-bg, #ag-custom-overlay, #ag-custom-decor
 │   │   ├── chatView.js             # Renders chat bubbles, input stickers, typing particles
@@ -331,7 +340,7 @@ KuroLab/
 
 ## 🛠️ How to Add a New Theme (3 Easy Steps)
 
-1. Create `stickers/<theme-id>/` containing `idle.svg`, `typing.svg`, `thinking.svg`, `done.svg` (`120×120`), and `action.svg` (`260×95`).
+1. Create `stickers/<theme-id>/` containing `idle.svg`, `typing.svg`, `thinking.svg`, `done.svg`, `pet.svg` (`120×120`), and `action.svg` (`260×95`).
 2. Add `<theme-id>` entries to `src/models/themes.js`, `src/models/backgrounds.js`, `src/models/decor.js`, and its CSS rules in `src/views/styles/mascots.css`.
 3. Run `install.bat` — the bundler automatically embeds the new folder and deploys it into Antigravity!
 

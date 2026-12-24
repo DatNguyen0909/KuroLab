@@ -42,24 +42,24 @@
       /* Neon circuit grid travelling pulse */
       .cc-pulse-dot { animation: ccCircuitPulse 2.8s linear infinite; }
 
-      /* Cat rides giant mouse cursor: linear X + decoupled pure-sine Y bob */
-      .cc-rider { animation: ccFly 3.2s linear infinite; }
-      .cc-bob { animation: ccBob 0.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+      /* 3-beat 8s bug-hunting choreography: Swoop in -> Hover va catch bugs -> Boost away cleanly */
+      .cc-rider { animation: ccFly 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .cc-bob { animation: ccBob 0.72s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .cc-net {
         transform-origin: 30px 30px;
-        animation: ccSwing 0.53s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation: ccSwing 0.48s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
       .cc-trail { animation: ccTrail 0.4s linear infinite; }
       .cc-spark1 { animation: ccSparkDrift 0.6s linear infinite; }
       .cc-spark2 { animation: ccSparkDrift 0.6s linear -0.3s infinite; }
 
-      /* Bugs crawling and popping into "✓ fixed" */
-      .cc-bug1 { transform-origin: 150px 52px; animation: ccBug1 3.2s linear infinite; }
-      .cc-bug2 { transform-origin: 95px 34px; animation: ccBug2 3.2s linear infinite; }
-      .cc-bug3 { transform-origin: 40px 54px; animation: ccBug3 3.2s linear infinite; }
-      .cc-pop1 { animation: ccPop1 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
-      .cc-pop2 { animation: ccPop2 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
-      .cc-pop3 { animation: ccPop3 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
+      /* Bugs crawling and popping into "✓ fixed" synced to 8s choreography */
+      .cc-bug1 { transform-box: fill-box; transform-origin: center; animation: ccBug1 8s ease-out infinite; }
+      .cc-bug2 { transform-box: fill-box; transform-origin: center; animation: ccBug2 8s ease-out infinite; }
+      .cc-bug3 { transform-box: fill-box; transform-origin: center; animation: ccBug3 8s ease-out infinite; }
+      .cc-pop1 { animation: ccPop1 8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
+      .cc-pop2 { animation: ccPop2 8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
+      .cc-pop3 { animation: ccPop3 8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
       .cc-bug-legs { animation: ccLegs 0.18s linear infinite alternate; }
 
       @keyframes ccMatrixFall {
@@ -77,12 +77,18 @@
         100% { transform: translateX(244px); opacity: 0; }
       }
       @keyframes ccFly {
-        0% { transform: translate(160px, -4px); }
-        100% { transform: translate(-100px, -4px); }
+        0%   { transform: translate(215px, -4px); opacity: 0; }
+        7%   { opacity: 1; }
+        22%  { transform: translate(146px, 0px); opacity: 1; }
+        38%  { transform: translate(96px, -9px); opacity: 1; }
+        56%  { transform: translate(42px, 1px); opacity: 1; }
+        72%  { transform: translate(52px, -6px); opacity: 1; }
+        92%  { transform: translate(-86px, -6px); opacity: 1; }
+        98%, 100% { transform: translate(-112px, -6px); opacity: 0; }
       }
       @keyframes ccBob {
-        0% { transform: translateY(-3px) rotate(-2deg); }
-        100% { transform: translateY(3px) rotate(2deg); }
+        0% { transform: translateY(-2.5px) rotate(-2deg); }
+        100% { transform: translateY(2.5px) rotate(2deg); }
       }
       @keyframes ccSwing {
         0% { transform: rotate(-24deg); }
@@ -102,32 +108,34 @@
       }
 
       @keyframes ccBug1 {
-        0%, 8% { opacity: 1; transform: scale(1); }
-        11%, 100% { opacity: 0; transform: scale(0) rotate(180deg); }
+        0%, 18% { opacity: 1; transform: scale(1); }
+        23%, 96% { opacity: 0; transform: scale(0) rotate(160deg); }
+        100% { opacity: 1; transform: scale(1); }
       }
       @keyframes ccBug2 {
-        0%, 30% { opacity: 1; transform: scale(1); }
-        33%, 100% { opacity: 0; transform: scale(0) rotate(180deg); }
+        0%, 35% { opacity: 1; transform: scale(1); }
+        40%, 96% { opacity: 0; transform: scale(0) rotate(160deg); }
+        100% { opacity: 1; transform: scale(1); }
       }
       @keyframes ccBug3 {
-        0%, 52% { opacity: 1; transform: scale(1); }
-        55%, 96% { opacity: 0; transform: scale(0) rotate(180deg); }
+        0%, 53% { opacity: 1; transform: scale(1); }
+        58%, 96% { opacity: 0; transform: scale(0) rotate(160deg); }
         100% { opacity: 1; transform: scale(1); }
       }
       @keyframes ccPop1 {
-        0%, 9% { opacity: 0; transform: translateY(0); }
-        12% { opacity: 1; }
-        28%, 100% { opacity: 0; transform: translateY(-16px); }
+        0%, 20% { opacity: 0; transform: translateY(0); }
+        24% { opacity: 1; }
+        36%, 100% { opacity: 0; transform: translateY(-16px); }
       }
       @keyframes ccPop2 {
-        0%, 31% { opacity: 0; transform: translateY(0); }
-        34% { opacity: 1; }
-        50%, 100% { opacity: 0; transform: translateY(-16px); }
+        0%, 37% { opacity: 0; transform: translateY(0); }
+        41% { opacity: 1; }
+        53%, 100% { opacity: 0; transform: translateY(-16px); }
       }
       @keyframes ccPop3 {
-        0%, 53% { opacity: 0; transform: translateY(0); }
-        56% { opacity: 1; }
-        72%, 100% { opacity: 0; transform: translateY(-16px); }
+        0%, 55% { opacity: 0; transform: translateY(0); }
+        59% { opacity: 1; }
+        73%, 100% { opacity: 0; transform: translateY(-16px); }
       }
     </style>
   </defs>

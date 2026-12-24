@@ -7,7 +7,7 @@ Theo dõi trạng thái nâng cấp mỹ thuật **Chibi Vector v2** (6 file SVG
 | 1 | `saigon-coffee` | **Chim Lạc Cà Phê ★** *(đổi từ Mèo Kuro)* | 🔴 Pilot #1 | ✅ Đã hoàn tất | Đã dựng trọn bộ 6 SVG động theo **Style Mẫu 1 đã duyệt** (nét nâu ấm `#5c3317` + Nón Lá + cà phê phin & thuốc lào + sân khấu ngang 3 nhịp mượt) |
 | 2 | `matcha-panda` | Gấu trúc Matcha | 🔴 Cao | ✅ Đã hoàn tất | Nâng cấp trọn bộ 6 SVG theo **Style Mẫu 1** (nét `#2b211a`, chổi chasen đánh trà, sân khấu ngang rừng trúc + quán trà 3 nhịp mượt) |
 | 3 | `onsen-capybara` | Capybara suối nước nóng | 🔴 Cao | ✅ Đã hoàn tất | Nâng cấp trọn bộ 6 SVG theo **Style Mẫu 1** (nét `#4e2d18`, bồn gỗ Hinoki + quýt yuzu, sân khấu ngang ống tre xả nước 3 nhịp mượt) |
-| 4 | `jade-dragon` | Rồng ngọc | 🟡 Trung bình | ⬜ Chờ | Nâng cấp nét viền màu, đổ bóng ngọc & tinh chỉnh `agTyDragon` |
+| 4 | `jade-dragon` | Rồng ngọc | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (lượn ra từ mây ngọc → dừng tụ sáng Minh Châu → bay khuất mượt) + `clipPath y=71` |
 | 5 | `fire-phoenix` | Phượng hoàng lửa | 🟡 Trung bình | ⬜ Chờ | Nâng cấp hiệu ứng lông lửa đa lớp & quỹ đạo bay mượt |
 | 6 | `space-astronaut` | Phi hành gia thiên hà | 🟡 Trung bình | ⬜ Chờ | Nâng cấp kính mũ phản chiếu & bỏ xoay 360° cứng ở `agTyAstro` |
 | 7 | `wise-owl` | Cú thông thái cổ thư | 🟡 Trung bình | ⬜ Chờ | Nâng cấp lông vũ mềm & cảnh núi sương có chiều sâu |
@@ -18,10 +18,10 @@ Theo dõi trạng thái nâng cấp mỹ thuật **Chibi Vector v2** (6 file SVG
 | 12 | `gangster-pawn` | Chốt gangster | 🟡 Trung bình | ⬜ Chờ | Tinh gọn chất liệu bóng kính & nhịp kịch bản sân khấu ngang |
 | 13 | `ice-penguin` | Cánh cụt băng tuyết | 🟡 Trung bình | ⬜ Chờ | Nâng cấp hiệu ứng băng pha lê & đường trượt bụng mềm |
 | 14 | `ai-robot` | Robot AI tối giản | 🟡 Trung bình | ⬜ Chờ | Nâng cấp vật liệu kim loại mờ + hologram mượt |
-| 15 | `black-cat` | Mèo than | 🟡 Trung bình | ⬜ Chờ | Nâng cấp lông mượt, ánh mắt hổ phách & bước nhảy mái nhà |
+| 15 | `black-cat` | Mèo than | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (phóng qua mái nhà → dừng vờn cuộn len đỏ + sao lóe → nhảy mượt ra ngoài) |
 | 16 | `noel-snowman` | Người tuyết Giáng Sinh | 🟡 Trung bình | ⬜ Chờ | Nâng cấp chất liệu tuyết mềm & xe tuần lộc |
 | 17 | `tet-lion` | Kỳ Lân Múa Tết | 🟡 Trung bình | ⬜ Chờ | Nâng cấp họa tiết vàng son & bước nhảy Mai Hoa Thung |
-| 18 | `code-cat` | Mèo Code dạo | 🟡 Trung bình | ⬜ Chờ | Nâng cấp ánh sáng màn hình & cảnh vợt bug |
+| 18 | `code-cat` | Mèo Code dạo | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (lao vào terminal → lượn vợt 3 bug hiện `✓ fixed` → tăng tốc rời khung mượt) |
 | 19 | `pixel-knight` | Pixel Hiệp Sĩ 8-bit | 🟢 Giữ chất 8-bit | ⬜ Chờ | Giữ phong cách pixel sắc nét, làm mượt nhịp nhảy ống nước |
 | 20 | `cloud-whale` | Cá Voi Mây | 🟡 Trung bình | ⬜ Chờ | Nâng cấp mây hoàng hôn đa tầng & nhịp bơi |
 | 21 | `halloween-pumpkin` | Bí Ngô Ma Trơi | 🟡 Trung bình | ⬜ Chờ | Nâng cấp ánh nến phát sáng bên trong & cảnh trăng máu |
