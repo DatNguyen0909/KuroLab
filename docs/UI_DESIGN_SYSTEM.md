@@ -48,3 +48,11 @@ Lấy cảm hứng từ **Trống Đồng Đông Sơn**, **Hoa Sen / Sơn Mài**
 | Kem Ngà / Sữa Đặc | `#FFFBEB` / `#FEF3C7` | Bụng lông mềm, lớp sữa đặc, làn khói thuốc lào |
 | Nâu Cà Phê / Gỗ Gụ | `#78350F` / `#451A03` | Cà phê phin, nét viền nâu ấm đồng tông |
 | Tre Điếu Cày | `#A3E635` / `#65A30D` / `#D97706` | Thân điếu cày tre vàng-xanh tự nhiên & nõ điếu ánh đỏ lửa |
+
+
+---
+
+## 5. Chuẩn Chuyển Tư thế Đa góc (Multi-Pose Swap) cho `action.svg`
+Để tránh cảm giác cứng nhắc khi nhân vật chỉ có duy nhất 1 tư thế nhìn ngang xuyên suốt cả 3 nhịp:
+- **Nhịp 1 (`0–26%`) & Nhịp 3 (`72–100%`) — Di chuyển:** Dùng **Pose góc ngang (Side-Profile)** chạy / nhảy / bay / bơi mượt vào và rời khỏi khung.
+- **Nhịp 2 (`26–72%`) — Dừng tương tác:** Chuyển mượt (`step-end` opacity swap) sang **Pose góc 3/4 hoặc chính diện** riêng (ngồi vờn đồ vật, uống trà, nhảy múa, tung hứng, biểu cảm gương mặt) để tự do sáng tạo hoạt cảnh sinh động nhất!
