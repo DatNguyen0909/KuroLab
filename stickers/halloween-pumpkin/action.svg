@@ -33,10 +33,13 @@
       .hpa-ghost-x { animation: hpaGhostFollowX 8.5s ease-in-out infinite; }
       .hpa-ghost-y { transform-origin: 0px 4px; animation: hpaGhostFollowY 8.5s ease-in-out infinite; }
 
-      /* Comedy SFX Badges */
+      /* Comedy SFX Badges va Anya-style Shock Expression */
       .hpa-boo { transform-box: fill-box; transform-origin: center; animation: hpaBooPop 8.5s ease-out infinite; opacity: 0; }
       .hpa-eek { transform-box: fill-box; transform-origin: center; animation: hpaEekPop 8.5s ease-out infinite; opacity: 0; }
       .hpa-hehe { transform-box: fill-box; transform-origin: center; animation: hpaHehePop 8.5s ease-out infinite; opacity: 0; }
+      .hpa-face-normal { animation: hpaFaceNormal 8.5s linear infinite; }
+      .hpa-face-shock { animation: hpaFaceShock 8.5s linear infinite; opacity: 0; }
+      .hpa-shock-zaps { animation: hpaShockZaps 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
 
       .hpa-bat-flap1 { transform-origin: 0px 0px; animation: hpaBatFlap 0.32s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .hpa-bat-flap2 { transform-origin: 0px 0px; animation: hpaBatFlap 0.38s cubic-bezier(0.37, 0, 0.63, 1) -0.15s infinite alternate; }
@@ -45,6 +48,10 @@
       .hpa-cloud-drift { animation: hpaCloudDrift 18s linear infinite; }
       .hpa-candy1 { animation: hpaDropCandy1 8.5s ease-out infinite; opacity: 0; }
       .hpa-candy2 { animation: hpaDropCandy2 8.5s ease-out infinite; opacity: 0; }
+      .hpa-candy3 { animation: hpaDropCandy3 8.5s ease-out infinite; opacity: 0; }
+      .hpa-candy4 { animation: hpaDropCandy4 8.5s ease-out infinite; opacity: 0; }
+      .hpa-candy5 { animation: hpaDropCandy5 8.5s ease-out infinite; opacity: 0; }
+      .hpa-candy6 { animation: hpaDropCandy6 8.5s ease-out infinite; opacity: 0; }
       .hpa-spark1 { animation: hpaSparkle 1.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .hpa-spark2 { animation: hpaSparkle 1.9s cubic-bezier(0.37, 0, 0.63, 1) -0.8s infinite alternate; }
       .hpa-eye-flicker { animation: hpaEyeFlicker 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
@@ -122,15 +129,50 @@
         59%, 70%  { opacity: 1; transform: scale(1.05); }
         76%, 100% { opacity: 0; transform: scale(0.8); }
       }
+      @keyframes hpaFaceNormal {
+        0%, 39%   { opacity: 1; }
+        40%, 58%  { opacity: 0; }
+        59%, 100% { opacity: 1; }
+      }
+      @keyframes hpaFaceShock {
+        0%, 39%   { opacity: 0; }
+        40%, 58%  { opacity: 1; }
+        59%, 100% { opacity: 0; }
+      }
+      @keyframes hpaShockZaps {
+        0%, 39%   { opacity: 0; transform: scale(0.4); }
+        43%, 55%  { opacity: 1; transform: scale(1.1); }
+        59%, 100% { opacity: 0; transform: scale(0.8); }
+      }
       @keyframes hpaDropCandy1 {
-        0%, 41%   { opacity: 0; transform: translate(118px, 34px) rotate(0deg); }
-        48%       { opacity: 1; transform: translate(102px, 48px) rotate(110deg); }
-        60%, 100% { opacity: 0; transform: translate(94px, 64px) rotate(220deg); }
+        0%, 40%   { opacity: 0; transform: translate(118px, 32px) rotate(0deg) scale(0.5); }
+        46%       { opacity: 1; transform: translate(88px, 16px) rotate(130deg) scale(1); }
+        60%, 100% { opacity: 0; transform: translate(74px, 64px) rotate(290deg) scale(0.9); }
       }
       @keyframes hpaDropCandy2 {
-        0%, 42%   { opacity: 0; transform: translate(124px, 32px) rotate(0deg); }
-        50%       { opacity: 1; transform: translate(134px, 50px) rotate(-120deg); }
-        62%, 100% { opacity: 0; transform: translate(140px, 64px) rotate(-220deg); }
+        0%, 40%   { opacity: 0; transform: translate(122px, 32px) rotate(0deg) scale(0.5); }
+        47%       { opacity: 1; transform: translate(148px, 18px) rotate(-140deg) scale(1); }
+        62%, 100% { opacity: 0; transform: translate(162px, 64px) rotate(-280deg) scale(0.9); }
+      }
+      @keyframes hpaDropCandy3 {
+        0%, 40%   { opacity: 0; transform: translate(116px, 30px) rotate(0deg) scale(0.5); }
+        46%       { opacity: 1; transform: translate(104px, 10px) rotate(95deg) scale(1.05); }
+        61%, 100% { opacity: 0; transform: translate(96px, 63px) rotate(240deg) scale(0.9); }
+      }
+      @keyframes hpaDropCandy4 {
+        0%, 41%   { opacity: 0; transform: translate(120px, 34px) rotate(0deg) scale(0.5); }
+        48%       { opacity: 1; transform: translate(134px, 12px) rotate(-110deg) scale(1); }
+        63%, 100% { opacity: 0; transform: translate(144px, 65px) rotate(-250deg) scale(0.9); }
+      }
+      @keyframes hpaDropCandy5 {
+        0%, 41%   { opacity: 0; transform: translate(114px, 36px) rotate(0deg) scale(0.5); }
+        48%       { opacity: 1; transform: translate(78px, 34px) rotate(160deg) scale(1); }
+        62%, 100% { opacity: 0; transform: translate(62px, 64px) rotate(320deg) scale(0.85); }
+      }
+      @keyframes hpaDropCandy6 {
+        0%, 41%   { opacity: 0; transform: translate(124px, 36px) rotate(0deg) scale(0.5); }
+        49%       { opacity: 1; transform: translate(152px, 38px) rotate(-160deg) scale(1); }
+        63%, 100% { opacity: 0; transform: translate(166px, 65px) rotate(-310deg) scale(0.85); }
       }
       @keyframes hpaBatFlap {
         0%   { transform: scaleY(1); }
@@ -264,7 +306,7 @@
       </g>
     </g>
 
-    <!-- Spilled Halloween Candies when startled -->
+    <!-- Full Candy Explosion bursting out when startled! -->
     <g class="hpa-candy1">
       <polygon points="-5,-3 -2,0 -5,3" fill="#ec4899"/>
       <polygon points="5,-3 2,0 5,3" fill="#ec4899"/>
@@ -274,6 +316,28 @@
       <polygon points="-4.5,-2.5 -1.8,0 -4.5,2.5" fill="#a855f7"/>
       <polygon points="4.5,-2.5 1.8,0 4.5,2.5" fill="#a855f7"/>
       <circle cx="0" cy="0" r="2.8" fill="#fb923c"/>
+    </g>
+    <g class="hpa-candy3">
+      <!-- Swirl Lollipop -->
+      <line x1="0" y1="3" x2="0" y2="8.5" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="3.6" fill="#f43f5e" stroke="#fff1f2" stroke-width="0.8"/>
+      <path d="M -2 0 Q 0 -2.2 2 0 Q 0 1.8 -1 0.5" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+    </g>
+    <g class="hpa-candy4">
+      <!-- Candy Corn -->
+      <polygon points="0,-4.5 3.6,3.5 -3.6,3.5" fill="#f97316"/>
+      <polygon points="0,-4.5 1.6,-0.8 -1.6,-0.8" fill="#ffffff"/>
+      <polygon points="2.5,1 3.6,3.5 -3.6,3.5 -2.5,1" fill="#facc15"/>
+    </g>
+    <g class="hpa-candy5">
+      <polygon points="-4.5,-2.5 -1.8,0 -4.5,2.5" fill="#22d3ee"/>
+      <polygon points="4.5,-2.5 1.8,0 4.5,2.5" fill="#22d3ee"/>
+      <circle cx="0" cy="0" r="2.8" fill="#4ade80"/>
+    </g>
+    <g class="hpa-candy6">
+      <polygon points="-4.5,-2.5 -1.8,0 -4.5,2.5" fill="#f472b6"/>
+      <polygon points="4.5,-2.5 1.8,0 4.5,2.5" fill="#f472b6"/>
+      <circle cx="0" cy="0" r="2.8" fill="#fef08a"/>
     </g>
 
     <!-- Mischievous Baby Ghost Buddy -->
@@ -298,11 +362,42 @@
         <line x1="22" y1="19" x2="22" y2="28" stroke="#facc15" stroke-width="2"/>
         <!-- Flowing Purple Witch Cape -->
         <path d="M 6 16 Q 20 14 26 22 Q 18 28 6 24 Z" fill="#7e22ce" stroke="#3b0764" stroke-width="1.3"/>
+        <!-- Electric Blue Anya-Style Shock Bolts behind Pumpkin Head -->
+        <g transform="translate(4, 10)">
+          <g class="hpa-shock-zaps" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="-18,-6 -13,-2 -16,2 -11,5"/>
+            <polyline points="16,-7 12,-2 15,2 11,6"/>
+            <circle cx="-17" cy="-9" r="1.3" fill="#bae6fd" stroke="none"/>
+            <circle cx="17" cy="-8" r="1.2" fill="#bae6fd" stroke="none"/>
+          </g>
+        </g>
+
         <!-- Chibi Pumpkin Head -->
         <ellipse cx="4" cy="12" rx="14" ry="11.5" fill="url(#hpa-pump)" stroke="#431407" stroke-width="1.6"/>
-        <polygon points="-5,10 -1,5 2,10" fill="#fef08a"/>
-        <polygon points="4,10 8,5 11,10" fill="#fef08a"/>
-        <path d="M -5 15 Q 3 21 11 15" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Normal Jack-o-Lantern Face -->
+        <g class="hpa-face-normal">
+          <polygon points="-5,10 -1,5 2,10" fill="#fef08a"/>
+          <polygon points="4,10 8,5 11,10" fill="#fef08a"/>
+          <path d="M -5 15 Q 3 21 11 15" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Anya-Style Ultra-Shock Face (Huge White Bulging Eyes + Dread Lines + Screaming Mouth!) -->
+        <g class="hpa-face-shock">
+          <!-- Vertical gloom/dread lines -->
+          <g stroke="#431407" stroke-width="0.7" opacity="0.75">
+            <line x1="1" y1="3.5" x2="1" y2="9.5"/>
+            <line x1="3" y1="3" x2="3" y2="10"/>
+            <line x1="5" y1="3.5" x2="5" y2="9.5"/>
+          </g>
+          <!-- Giant bulging white saucer eyes with pinpoint pupils -->
+          <ellipse cx="-2.5" cy="9.5" rx="4.2" ry="4.8" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.2"/>
+          <circle cx="-2.2" cy="9.2" r="0.9" fill="#0f172a"/>
+          <ellipse cx="9.2" cy="9.2" rx="4.2" ry="4.8" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.2"/>
+          <circle cx="8.9" cy="8.9" r="0.9" fill="#0f172a"/>
+          <!-- Wide-open screaming mouth -->
+          <rect x="-0.5" y="14.5" width="7.5" height="6.2" rx="2.2" fill="#7f1d1d" stroke="#1e1b4b" stroke-width="1.1"/>
+          <rect x="0.5" y="15.1" width="5.5" height="1.4" rx="0.5" fill="#ffffff"/>
+          <ellipse cx="3.2" cy="19.3" rx="2.6" ry="1.1" fill="#fb7185"/>
+        </g>
         <!-- Purple Witch Hat (pops up on shock!) -->
         <g class="hpa-hat-pop">
           <ellipse cx="4" cy="1" rx="15" ry="4" fill="#7e22ce" stroke="#2e1065" stroke-width="1.5"/>

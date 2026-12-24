@@ -57,7 +57,7 @@
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
     </radialGradient>
     <style>
-      /* 8.5s 3-Beat Comedy Skit: Proud Flight -> Mid-Air Nap Freefall -> Panic Catch -> Play It Cool */
+      /* 9.0s 3-Beat Comedy Skit: Proud Flight -> Drowsy Slow-Down -> Nap Freefall -> Panic Catch -> Play It Cool */
       .wo-mist-drift { animation: woMistDrift 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .wo-cloud-fg { animation: woCloudFg 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .wo-lantern-l {
@@ -69,37 +69,38 @@
         animation: woLanternSwayR 2.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
 
-      .wo-fly-x { animation: woFlyX 8.5s ease-in-out infinite; }
+      .wo-fly-x { animation: woFlyX 9.0s ease-in-out infinite; }
       .wo-wave-y {
         transform-origin: 0px 41px;
-        animation: woWaveY 8.5s ease-in-out infinite;
+        animation: woWaveY 9.0s ease-in-out infinite;
       }
       .wo-wing-front {
         transform-origin: -2px 37px;
-        animation: woWingFront 8.5s ease-in-out infinite;
+        animation: woWingFront 9.0s ease-in-out infinite;
       }
       .wo-wing-back {
         transform-origin: 4px 36px;
-        animation: woWingBack 8.5s ease-in-out infinite;
+        animation: woWingBack 9.0s ease-in-out infinite;
       }
       .wo-cap {
         transform-origin: 9px 26px;
-        animation: woCapPop 8.5s ease-in-out infinite;
+        animation: woCapPop 9.0s ease-in-out infinite;
       }
       .wo-tassel {
         transform-origin: 9px 25px;
         animation: woTassel 0.55s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
 
-      /* Eye expression swaps */
-      .wo-eye-wise { animation: woEyeWise 8.5s linear infinite; }
-      .wo-eye-sleep { animation: woEyeSleep 8.5s linear infinite; opacity: 0; }
-      .wo-eye-panic { animation: woEyePanic 8.5s linear infinite; opacity: 0; }
+      /* Eye expression swaps: Wise -> Drowsy half-lid -> Asleep -> Panic -> Wise */
+      .wo-eye-wise { animation: woEyeWise 9.0s linear infinite; }
+      .wo-eye-drowsy { animation: woEyeDrowsy 9.0s linear infinite; opacity: 0; }
+      .wo-eye-sleep { animation: woEyeSleep 9.0s linear infinite; opacity: 0; }
+      .wo-eye-panic { animation: woEyePanic 9.0s linear infinite; opacity: 0; }
 
       /* Comedy SFX */
-      .wo-zzz { animation: woZzzPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
-      .wo-whoa { animation: woWhoaPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
-      .wo-cool-spark { animation: woCoolSpark 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .wo-zzz { animation: woZzzPop 9.0s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .wo-whoa { animation: woWhoaPop 9.0s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .wo-cool-spark { animation: woCoolSpark 9.0s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
 
       .wo-mote-1 { animation: woMoteFloat 2.6s linear infinite; }
       .wo-mote-2 { animation: woMoteFloat 3.1s linear 1.0s infinite; }
@@ -108,91 +109,111 @@
       @keyframes woFlyX {
         0%      { transform: translateX(-42px); opacity: 0; }
         5%      { opacity: 1; }
-        26%     { transform: translateX(118px); }
-        48%     { transform: translateX(132px); }
-        58%     { transform: translateX(126px); }
-        70%     { transform: translateX(136px); }
+        /* Beat 1: Proud steady flight */
+        20%     { transform: translateX(78px); }
+        /* Beat 1.5: Slowing down drowsily ("bay tu tu buon ngu") */
+        36%     { transform: translateX(118px); }
+        /* Beat 2a: Fully asleep drift va freefall */
+        52%     { transform: translateX(132px); }
+        /* Beat 2b: Panic catch */
+        62%     { transform: translateX(126px); }
+        73%     { transform: translateX(136px); }
+        /* Beat 3: Calm cruise off right */
         94%     { opacity: 1; }
         100%    { transform: translateX(300px); opacity: 0; }
       }
       @keyframes woWaveY {
         0%      { transform: translateY(-6px) rotate(-3deg); }
-        13%     { transform: translateY(2px) rotate(2deg); }
-        26%     { transform: translateY(-8px) rotate(-2deg); }
-        /* Beat 2a: Falls asleep and nose-dives toward peaks */
-        34%     { transform: translateY(-4px) rotate(6deg); }
-        47%     { transform: translateY(15px) rotate(26deg); }
+        10%     { transform: translateY(1px) rotate(2deg); }
+        20%     { transform: translateY(-6px) rotate(-2deg); }
+        /* Beat 1.5: Drowsy slow nod-dips (fighting sleep) */
+        26%     { transform: translateY(2px) rotate(6deg); }
+        30%     { transform: translateY(-2px) rotate(0deg); }
+        36%     { transform: translateY(4px) rotate(9deg); }
+        /* Beat 2a: Passes out and nose-dives toward peaks */
+        43%     { transform: translateY(8px) rotate(16deg); }
+        52%     { transform: translateY(16px) rotate(26deg); }
         /* Beat 2b: Wakes up in panic and swoops hard upward */
-        51%     { transform: translateY(11px) rotate(-18deg); }
-        58%     { transform: translateY(-14px) rotate(-14deg); }
+        56%     { transform: translateY(11px) rotate(-18deg); }
+        63%     { transform: translateY(-13px) rotate(-14deg); }
         /* Beat 2c: Settles smoothly and plays it cool */
-        66%     { transform: translateY(-4px) rotate(3deg); }
-        72%     { transform: translateY(-6px) rotate(0deg); }
-        86%     { transform: translateY(2px) rotate(3deg); }
+        70%     { transform: translateY(-4px) rotate(3deg); }
+        76%     { transform: translateY(-6px) rotate(0deg); }
+        88%     { transform: translateY(2px) rotate(3deg); }
         100%    { transform: translateY(-7px) rotate(-3deg); }
       }
       @keyframes woWingFront {
-        0%, 6%, 12%, 18%, 24% { transform: rotate(-22deg) scaleY(0.92); }
-        3%, 9%, 15%, 21%      { transform: rotate(18deg) scaleY(1.06); }
-        /* Drooped lazy wings while sleeping */
-        29%, 47%              { transform: rotate(-34deg) scaleY(0.85); }
+        0%, 6%, 12%, 18%      { transform: rotate(-22deg) scaleY(0.92); }
+        3%, 9%, 15%           { transform: rotate(18deg) scaleY(1.06); }
+        /* Slow heavy drowsy wingbeats */
+        24%, 34%              { transform: rotate(-16deg) scaleY(0.9); }
+        29%                   { transform: rotate(10deg) scaleY(1.0); }
+        /* Drooped lazy wings while fully asleep */
+        39%, 52%              { transform: rotate(-34deg) scaleY(0.85); }
         /* Frantic rapid panic flaps! */
-        50%, 54%, 58%, 62%    { transform: rotate(28deg) scaleY(1.1); }
-        52%, 56%, 60%         { transform: rotate(-28deg) scaleY(0.9); }
+        55%, 59%, 63%, 67%    { transform: rotate(28deg) scaleY(1.1); }
+        57%, 61%, 65%         { transform: rotate(-28deg) scaleY(0.9); }
         /* Calm proud cruise */
-        68%, 76%, 84%, 92%, 100% { transform: rotate(-20deg) scaleY(0.94); }
-        72%, 80%, 88%, 96%       { transform: rotate(18deg) scaleY(1.05); }
+        72%, 80%, 88%, 96%, 100% { transform: rotate(-20deg) scaleY(0.94); }
+        76%, 84%, 92%            { transform: rotate(18deg) scaleY(1.05); }
       }
       @keyframes woWingBack {
-        0%, 6%, 12%, 18%, 24% { transform: rotate(-14deg); }
-        3%, 9%, 15%, 21%      { transform: rotate(14deg); }
-        29%, 47%              { transform: rotate(-22deg); }
-        50%, 54%, 58%, 62%    { transform: rotate(22deg); }
-        52%, 56%, 60%         { transform: rotate(-20deg); }
-        68%, 76%, 84%, 92%, 100% { transform: rotate(-14deg); }
-        72%, 80%, 88%, 96%       { transform: rotate(14deg); }
+        0%, 6%, 12%, 18%      { transform: rotate(-14deg); }
+        3%, 9%, 15%           { transform: rotate(14deg); }
+        24%, 34%              { transform: rotate(-10deg); }
+        29%                   { transform: rotate(8deg); }
+        39%, 52%              { transform: rotate(-22deg); }
+        55%, 59%, 63%, 67%    { transform: rotate(22deg); }
+        57%, 61%, 65%         { transform: rotate(-20deg); }
+        72%, 80%, 88%, 96%, 100% { transform: rotate(-14deg); }
+        76%, 84%, 92%            { transform: rotate(14deg); }
       }
       @keyframes woCapPop {
-        0%, 47%   { transform: translateY(0px) rotate(0deg); }
-        52%       { transform: translateY(-9px) rotate(-14deg); }
-        59%       { transform: translateY(-6px) rotate(8deg); }
-        65%, 100% { transform: translateY(0px) rotate(0deg); }
+        0%, 52%   { transform: translateY(0px) rotate(0deg); }
+        57%       { transform: translateY(-9px) rotate(-14deg); }
+        63%       { transform: translateY(-6px) rotate(8deg); }
+        69%, 100% { transform: translateY(0px) rotate(0deg); }
       }
       @keyframes woTassel {
         0% { transform: rotate(-8deg); }
         100% { transform: rotate(10deg); }
       }
       @keyframes woEyeWise {
-        0%, 27%   { opacity: 1; }
-        28%, 63%  { opacity: 0; }
-        64%, 100% { opacity: 1; }
+        0%, 19%   { opacity: 1; }
+        20%, 67%  { opacity: 0; }
+        68%, 100% { opacity: 1; }
+      }
+      @keyframes woEyeDrowsy {
+        0%, 19%   { opacity: 0; }
+        20%, 36%  { opacity: 1; }
+        37%, 100% { opacity: 0; }
       }
       @keyframes woEyeSleep {
-        0%, 27%   { opacity: 0; }
-        28%, 48%  { opacity: 1; }
-        49%, 100% { opacity: 0; }
+        0%, 36%   { opacity: 0; }
+        37%, 53%  { opacity: 1; }
+        54%, 100% { opacity: 0; }
       }
       @keyframes woEyePanic {
-        0%, 48%   { opacity: 0; }
-        49%, 63%  { opacity: 1; }
-        64%, 100% { opacity: 0; }
+        0%, 53%   { opacity: 0; }
+        54%, 67%  { opacity: 1; }
+        68%, 100% { opacity: 0; }
       }
       @keyframes woZzzPop {
-        0%, 28%   { opacity: 0; transform: translate(0px, 2px) scale(0.6); }
-        34%       { opacity: 1; transform: translate(3px, -4px) scale(1); }
-        46%       { opacity: 1; transform: translate(6px, -11px) scale(1.1); }
-        50%, 100% { opacity: 0; transform: translate(8px, -14px) scale(0.8); }
+        0%, 37%   { opacity: 0; transform: translate(0px, 2px) scale(0.6); }
+        42%       { opacity: 1; transform: translate(3px, -4px) scale(1); }
+        51%       { opacity: 1; transform: translate(6px, -11px) scale(1.1); }
+        55%, 100% { opacity: 0; transform: translate(8px, -14px) scale(0.8); }
       }
       @keyframes woWhoaPop {
-        0%, 48%   { opacity: 0; transform: scale(0.4); }
-        52%       { opacity: 1; transform: scale(1.15); }
-        61%       { opacity: 1; transform: scale(1); }
-        65%, 100% { opacity: 0; transform: scale(0.8); }
+        0%, 53%   { opacity: 0; transform: scale(0.4); }
+        57%       { opacity: 1; transform: scale(1.15); }
+        65%       { opacity: 1; transform: scale(1); }
+        69%, 100% { opacity: 0; transform: scale(0.8); }
       }
       @keyframes woCoolSpark {
-        0%, 64%   { opacity: 0; transform: scale(0.4) rotate(0deg); }
-        68%       { opacity: 1; transform: scale(1.2) rotate(25deg); }
-        74%, 100% { opacity: 0; transform: scale(0.5) rotate(60deg); }
+        0%, 68%   { opacity: 0; transform: scale(0.4) rotate(0deg); }
+        72%       { opacity: 1; transform: scale(1.2) rotate(25deg); }
+        78%, 100% { opacity: 0; transform: scale(0.5) rotate(60deg); }
       }
       @keyframes woMistDrift {
         0% { transform: translateX(-6px); }
@@ -305,6 +326,13 @@
           <circle cx="13.8" cy="36.5" r="3.2" fill="#f59e0b"/>
           <circle cx="14.2" cy="36.5" r="1.8" fill="#270e02"/>
           <circle cx="12.8" cy="35.2" r="1.1" fill="#ffffff"/>
+        </g>
+        <!-- Drowsy Half-Lidded Eye (fighting sleep while flying slowly) -->
+        <g class="wo-eye-drowsy">
+          <circle cx="13.8" cy="37.4" r="2.6" fill="#f59e0b"/>
+          <circle cx="14.0" cy="37.6" r="1.4" fill="#270e02"/>
+          <path d="M 8.2 35.8 A 4.8 4.8 0 0 1 17.8 35.8 Z" fill="#b45309"/>
+          <line x1="8.4" y1="35.8" x2="17.6" y2="35.8" stroke="#451a03" stroke-width="1.3" stroke-linecap="round"/>
         </g>
         <!-- Sleepy Closed Eye -->
         <g class="wo-eye-sleep">
