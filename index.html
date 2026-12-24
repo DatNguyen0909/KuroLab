@@ -754,91 +754,140 @@
       100% { opacity: 0; transform: translate(var(--dx, 30px), var(--dy, -260px)) scale(1.15) rotate(var(--rot, 180deg)); }
     }
 
-    /* KuroDev-Style Hero Splash Intro (~1.2s, runs once per sessionStorage) */
+    /* KuroLab Game-Style Flash Intro (uses anime group key art, warm gold/coral palette, replays every load) */
     .kl-splash {
-      position: fixed; inset: 0; z-index: 9999; pointer-events: all;
+      position: fixed; inset: 0; z-index: 9999; pointer-events: all; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      overflow: hidden; background: #f3f0fa; color: #0f172a;
-      transition: opacity 0.32s ease;
+      overflow: hidden; background: #1a120b; color: #fffaf0;
+      transition: opacity 0.28s ease;
     }
-    .kl-splash.is-light-target { background: #130d26; color: #f8fafc; }
     .kl-splash.is-done { display: none; }
-    .kl-splash-halo {
-      position: absolute; width: 170px; height: 170px; border-radius: 50%;
-      border: 2px solid rgba(168,85,247,0.45);
-      background: radial-gradient(circle, rgba(168,85,247,0.28) 0%, rgba(236,72,153,0.12) 52%, transparent 74%);
-      animation: klHaloPulse 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .kl-splash-bg {
+      position: absolute; inset: -4%; z-index: 0;
+      background: url('./assets/thank-you-poster.jpg?v=3') center 62% / cover no-repeat;
+      transform: scale(1.1);
+      animation: klKeyArtZoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes klHaloPulse {
-      0%   { transform: scale(0.75); opacity: 0.35; }
-      52%  { transform: scale(1.1); opacity: 0.9; }
-      100% { transform: scale(2.5); opacity: 0; }
+    @keyframes klKeyArtZoom {
+      0%   { transform: scale(1.16) translateY(10px); filter: brightness(0.75) saturate(1.15); }
+      100% { transform: scale(1.03) translateY(-4px); filter: brightness(0.95) saturate(1.08); }
+    }
+    .kl-splash-vignette {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 245, 214, 0.14) 0%, rgba(26, 18, 11, 0.42) 56%, rgba(15, 10, 6, 0.78) 100%),
+        linear-gradient(180deg, rgba(15, 10, 6, 0.52) 0%, rgba(15, 10, 6, 0.18) 46%, rgba(15, 10, 6, 0.72) 100%);
+    }
+    .kl-splash-rays {
+      position: absolute; left: 50%; top: 44%; width: 150vmax; height: 150vmax;
+      margin-left: -75vmax; margin-top: -75vmax; z-index: 1; pointer-events: none; opacity: 0.22;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(254, 240, 138, 0.65) 0deg 8deg,
+        transparent 8deg 24deg
+      );
+      mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 58%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 58%);
+      animation: klRaysSpin 16s linear infinite;
+    }
+    @keyframes klRaysSpin { to { transform: rotate(360deg); } }
+    .kl-splash-petals {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+    }
+    .kl-petal {
+      position: absolute; top: -24px; border-radius: 70% 10% 70% 10%;
+      opacity: 0; animation: klPetalFall var(--pd, 2.6s) linear var(--pdl, 0s) infinite;
+    }
+    @keyframes klPetalFall {
+      0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+      15%  { opacity: 0.92; }
+      85%  { opacity: 0.85; }
+      100% { opacity: 0; transform: translate3d(var(--px, 70px), 108vh, 0) rotate(260deg); }
+    }
+    .kl-splash-content {
+      position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 20px; margin-top: -2vh;
     }
     .kl-splash-logo {
-      position: relative; z-index: 2; width: 76px; height: 76px; border-radius: 22px;
-      padding: 8px; background: linear-gradient(135deg, #1e1b4b, #4c1d95);
-      border: 2px solid rgba(255,255,255,0.42);
-      box-shadow: 0 14px 36px rgba(76,29,149,0.45);
-      animation: klPopIn 0.45s cubic-bezier(0.34, 1.24, 0.64, 1) both;
+      width: 82px; height: 82px; border-radius: 24px; padding: 8px;
+      background: linear-gradient(145deg, #2d1b0e, #5c3317);
+      border: 2.5px solid #fde047;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.48), 0 0 28px rgba(253, 224, 71, 0.55);
+      animation: klTitleSlam 0.52s cubic-bezier(0.34, 1.4, 0.64, 1) both;
     }
-    .kl-splash-logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 14px; }
+    .kl-splash-logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 15px; }
     .kl-splash-title {
-      position: relative; z-index: 2; margin-top: 12px; font-size: 28px; font-weight: 800;
-      letter-spacing: -0.02em; animation: klPopIn 0.45s cubic-bezier(0.34, 1.24, 0.64, 1) 0.08s both;
+      margin-top: 12px; font-size: clamp(40px, 7vw, 62px); font-weight: 900; line-height: 1;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 62%, #f59e0b 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 5px 0 rgba(69, 26, 3, 0.92)) drop-shadow(0 12px 24px rgba(0,0,0,0.55));
+      animation: klTitleSlam 0.56s cubic-bezier(0.34, 1.4, 0.64, 1) 0.08s both;
     }
-    .kl-splash-title span { color: #ec4899; }
+    @keyframes klTitleSlam {
+      0%   { opacity: 0; transform: scale(1.45) translateY(-14px); }
+      65%  { opacity: 1; transform: scale(0.95) translateY(3px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
     .kl-splash-sub {
-      position: relative; z-index: 2; margin-top: 3px; font-size: 11px; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.62;
-      animation: klPopIn 0.45s cubic-bezier(0.34, 1.24, 0.64, 1) 0.12s both;
+      margin-top: 12px; padding: 5px 16px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #fef3c7; background: rgba(45, 27, 14, 0.72);
+      border: 1.5px solid rgba(253, 224, 71, 0.58);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      animation: klSubRise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
     }
-    .kl-splash-mascots {
-      position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; margin-top: 18px;
+    @keyframes klSubRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .kl-splash-m {
-      width: 68px; height: 68px; padding: 6px; border-radius: 18px;
-      background: rgba(255,255,255,0.88); border: 1.5px solid rgba(168,85,247,0.28);
-      box-shadow: 0 10px 24px rgba(15,23,42,0.14);
-      object-fit: contain; opacity: 0;
-      animation: klPopIn 0.48s cubic-bezier(0.34, 1.24, 0.64, 1) forwards;
-    }
-    .kl-splash.is-light-target .kl-splash-m {
-      background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.26);
-    }
-    .kl-splash-m:nth-child(1) { animation-delay: 0.14s; }
-    .kl-splash-m:nth-child(2) { animation-delay: 0.24s; }
-    .kl-splash-m:nth-child(3) { animation-delay: 0.34s; }
-    @keyframes klPopIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.76); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+    .kl-splash-bar-wrap {
+      margin-top: 22px; width: min(260px, 68vw);
+      animation: klSubRise 0.4s ease 0.28s both;
     }
     .kl-splash-bar {
-      position: relative; z-index: 2; margin-top: 18px; width: 140px; height: 3px;
-      border-radius: 99px; background: rgba(15,23,42,0.14); overflow: hidden;
+      width: 100%; height: 8px; padding: 2px; border-radius: 999px;
+      background: rgba(26, 18, 11, 0.78);
+      border: 1.5px solid rgba(253, 224, 71, 0.6);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+      overflow: hidden;
     }
-    .kl-splash.is-light-target .kl-splash-bar { background: rgba(255,255,255,0.18); }
-    .kl-splash-bar::after {
-      content: ""; display: block; width: 48%; height: 100%; border-radius: 99px;
-      background: linear-gradient(90deg, #9333ea, #ec4899, #f59e0b);
-      animation: klBar 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    .kl-splash-fill {
+      width: 0%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #fb7185, #f59e0b, #fde047);
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.85);
+      animation: klFillBar 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
     }
-    @keyframes klBar { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @keyframes klFillBar {
+      0%   { width: 0%; }
+      45%  { width: 58%; }
+      78%  { width: 88%; }
+      100% { width: 100%; }
+    }
+    .kl-splash-skip {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(254, 243, 199, 0.78); text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+      animation: klSkipPulse 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes klSkipPulse { from { opacity: 0.45; } to { opacity: 0.95; } }
     .kl-splash-wave {
-      position: fixed; left: 50%; top: 48%; width: 48px; height: 48px;
-      margin-left: -24px; margin-top: -24px; border-radius: 50%; pointer-events: none; z-index: 10001;
-      border: 2.5px solid rgba(168,85,247,0.9);
-      box-shadow: 0 0 24px rgba(168,85,247,0.75); opacity: 0;
+      position: fixed; left: 50%; top: 50%; width: 52px; height: 52px;
+      margin-left: -26px; margin-top: -26px; border-radius: 50%; pointer-events: none; z-index: 10001;
+      border: 3px solid #fde047;
+      box-shadow: 0 0 28px rgba(253, 224, 71, 0.85), inset 0 0 16px rgba(251, 113, 133, 0.55);
+      opacity: 0;
     }
     .kl-splash-wave.is-firing { animation: klWave 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes klWave {
-      0%   { opacity: 0.95; transform: scale(0.25); }
+      0%   { opacity: 0.98; transform: scale(0.25); }
       100% { opacity: 0; transform: scale(36); }
     }
     body.kl-splash-active .shell {
-      clip-path: circle(0% at 50% 48%);
+      clip-path: circle(0% at 50% 50%);
     }
     body.kl-splash-reveal .shell {
-      clip-path: circle(150% at 50% 48%);
+      clip-path: circle(150% at 50% 50%);
       transition: clip-path 0.68s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -961,34 +1010,50 @@
   </style>
 </head>
 <body class="ag-theme-active" data-ag-theme="saigon-coffee">
-  <!-- Hero Splash Intro (plays once per browser session, no replay button) -->
+  <!-- Game-Style Flash Intro (replays on every visit/refresh, click anywhere to skip) -->
   <div class="kl-splash" id="kl-splash" aria-hidden="true">
-    <div class="kl-splash-halo"></div>
-    <div class="kl-splash-logo"><img src="./assets/kurolab-icon.svg" alt="KuroLab" /></div>
-    <div class="kl-splash-title">Kuro<span>Lab</span></div>
-    <div class="kl-splash-sub">24 Chibi Companions • 144 SVG</div>
-    <div class="kl-splash-mascots">
-      <img class="kl-splash-m" src="./stickers/saigon-coffee/idle.svg" alt="Chim Lạc Cà Phê" />
-      <img class="kl-splash-m" src="./stickers/onsen-capybara/idle.svg" alt="Capybara Onsen" />
-      <img class="kl-splash-m" src="./stickers/matcha-panda/idle.svg" alt="Gấu trúc Matcha" />
+    <div class="kl-splash-bg"></div>
+    <div class="kl-splash-rays"></div>
+    <div class="kl-splash-vignette"></div>
+    <div class="kl-splash-petals" id="kl-splash-petals"></div>
+    <div class="kl-splash-content">
+      <div class="kl-splash-logo"><img src="./assets/kurolab-icon.svg" alt="KuroLab" /></div>
+      <div class="kl-splash-title">KUROLAB</div>
+      <div class="kl-splash-sub">24 Companions • 144 Animations • Studio Audio</div>
+      <div class="kl-splash-bar-wrap">
+        <div class="kl-splash-bar"><div class="kl-splash-fill"></div></div>
+      </div>
     </div>
-    <div class="kl-splash-bar"></div>
+    <div class="kl-splash-skip">Click anywhere to start</div>
   </div>
   <div class="kl-splash-wave" id="kl-splash-wave" aria-hidden="true"></div>
   <script>
     (function () {
       var sp = document.getElementById('kl-splash');
       var wv = document.getElementById('kl-splash-wave');
-      var seen = false;
-      try { seen = sessionStorage.getItem('kurolab_splash_seen') === '1'; } catch (e) {}
-      if (seen || !sp) {
-        if (sp) sp.remove();
-        if (wv) wv.remove();
-        return;
+      var pt = document.getElementById('kl-splash-petals');
+      if (!sp) return;
+      if (pt) {
+        var colors = ['#fde047', '#fda4af', '#fff7ed', '#fdba74', '#bbf7d0'];
+        for (var i = 0; i < 18; i++) {
+          var el = document.createElement('span');
+          el.className = 'kl-petal';
+          var sz = 7 + Math.random() * 8;
+          el.style.width = sz + 'px';
+          el.style.height = (sz * 0.72) + 'px';
+          el.style.left = (Math.random() * 100).toFixed(1) + 'vw';
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty('--pd', (2.1 + Math.random() * 1.4).toFixed(2) + 's');
+          el.style.setProperty('--pdl', (-Math.random() * 1.8).toFixed(2) + 's');
+          el.style.setProperty('--px', ((Math.random() - 0.3) * 140).toFixed(0) + 'px');
+          pt.appendChild(el);
+        }
       }
-      try { sessionStorage.setItem('kurolab_splash_seen', '1'); } catch (e) {}
-      document.body.classList.add('kl-splash-active');
-      setTimeout(function () {
+      var finished = false;
+      function launchApp() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(autoTimer);
         if (wv) wv.classList.add('is-firing');
         document.body.classList.remove('kl-splash-active');
         document.body.classList.add('kl-splash-reveal');
@@ -998,8 +1063,11 @@
           document.body.classList.remove('kl-splash-reveal');
           var s = document.querySelector('.shell');
           if (s) s.style.clipPath = '';
-        }, 720);
-      }, 1200);
+        }, 700);
+      }
+      document.body.classList.add('kl-splash-active');
+      var autoTimer = setTimeout(launchApp, 1850);
+      sp.addEventListener('click', launchApp);
     })();
   </script>
 
