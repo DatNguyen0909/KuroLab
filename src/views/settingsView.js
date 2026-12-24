@@ -343,7 +343,7 @@ const SettingsView = (function () {
                                     <span>${loc.previewText}</span>
                                 </div>
                                 <div class="ag-card-title" style="position: relative;">${loc.name}</div>
-                                <div class="ag-card-motion-tag">${loc.motionDesc}</div>
+                                <div class="ag-card-motion-tag">🎧 ${SoundService.getMeta(t.id, lang)}</div>
                                 ${isSel ? '<span class="ag-card-check">✓</span>' : ''}
                             </div>
                         `;
