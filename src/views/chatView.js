@@ -24,44 +24,104 @@ const ChatView = (function () {
 
     const PET_QUOTES = {
         'code-cat': {
-            vi: ['Đừng đụng, đang fix bug! 🐛', 'Uống thêm cà phê rồi code tiếp ☕', 'Commit nhỏ thôi cho dễ revert nha 💻', 'Hôm nay 0 bug, tin mình đi ✨'],
-            en: ['Hands off, debugging! 🐛', 'Refill coffee and keep shipping ☕', 'Small commits save lives 💻', 'Zero bugs today, trust me ✨']
+            vi: ['Đừng đụng, đang fix bug cực căng! 🐛', 'Code 1 tiếng, uống cà phê 2 tiếng ☕', 'Commit nhỏ cho đời đỡ khổ nha 💻', 'Chạy được rồi đừng đụng vào nữa! ✨'],
+            en: ['Hands off, deep debugging! 🐛', 'Code 1 hour, sip coffee 2 hours ☕', 'Small commits save lives 💻', 'It works — nobody touch it! ✨']
         },
         'gangster-pawn': {
-            vi: ['Bình tĩnh nào đại ca 😎', 'Nước cờ này chuẩn bài rồi ♟️', 'Đừng để bug qua mặt mình 💼', 'Lên hàng 8 là hóa Hậu ngay ♛'],
-            en: ['Easy there, Boss 😎', 'Clean move, clean code ♟️', 'No bug gets past us 💼', 'One more push to promotion ♛']
+            vi: ['Bình tĩnh nào đại ca, flexing nhẹ thôi 😎', 'Nước cờ này 10 điểm không có nhưng ♟️', 'Đỉnh nóc, kịch trần, bay phấp phới luôn! ♛', 'Tín chưa đại ca? Out trình cả bàn cờ 💼'],
+            en: ['Easy Boss, light flexing only 😎', '10/10 move, no cap ♟️', 'Absolute peak energy today! ♛', 'Checkmate vibes all day long 💼']
         },
         'pixel-knight': {
-            vi: ['+10 EXP cho cú click vừa rồi! 🪙', 'Trang bị khiên chống bug sẵn sàng 🛡️', 'Tiến lên, Boss cuối sắp gục rồi 🗡️', 'INSERT COIN để code tiếp! 🕹️'],
-            en: ['+10 EXP for that pat! 🪙', 'Bug-shield equipped 🛡️', 'Onward! The final boss is near 🗡️', 'INSERT COIN to continue! 🕹️']
+            vi: ['+100 Hào quang nhân vật chính! ✨', 'Bấm thêm cái nữa là mở khóa skill ẩn đó 🗡️', 'Hết mana rồi, nạp ly trà sữa đi bạn ơi 🧋', 'Đỉnh của chóp! +1UP cho tâm trạng hôm nay 🪙'],
+            en: ['+100 Main Character Energy! ✨', 'One more pat to unlock a secret skill 🗡️', 'Low mana! Time for a snack break 🧋', 'GG! +1UP to your mood today 🪙']
         },
         'noel-snowman': {
-            vi: ['Lạnh quá nhưng code vẫn cháy! ⛄🔥', 'Tặng bạn 1 hộp quà không có bug 🎁', 'Ho Ho Ho! Nghỉ tay chút nha 🎄', 'Tuyết rơi đẹp quá, bật nhạc nghe đi ❄️'],
-            en: ['Chilly outside, fire code inside! ⛄🔥', 'Gift-wrapped a bug-free build 🎁', 'Ho Ho Ho! Take a quick breather 🎄', 'Snowflakes + chill BGM = perfection ❄️']
+            vi: ['Lạnh thế này chỉ muốn trùm chăn nghe nhạc ⛄❄️', 'Ông già Noel bảo năm nay bạn ngoan lắm 🎁', 'Tuyết rơi rồi, bật bài nhạc chill chill đi 🎄', 'Slay hết mùa đông này luôn nha! ✨'],
+            en: ['Cozy blanket + chill music weather ⛄❄️', 'Santa says you made the nice list 🎁', 'Snow is falling, queue up the cozy vibes 🎄', 'Slaying this winter season! ✨']
         },
         'black-cat': {
-            vi: ['Meow~ Cho xin cá khô đi 🐟', 'Gõ nhẹ tay thôi, đang ngủ... 🐾', 'Đêm yên tĩnh code mới vào 🌙', 'Xoa đầu thêm cái nữa đi 🖤'],
-            en: ['Meow~ Got any snacks? 🐟', 'Type softer, I was napping... 🐾', 'Quiet nights make the best code 🌙', 'One more head pat please 🖤']
+            vi: ['Meow~ Hoàng thượng cho phép sen xoa thêm cái nữa 🐾', 'Pate đâu? Không có pate đừng hòng nựng 🐟', 'Tầm này chỉ có ngủ là chân ái... 🌙', 'Nhìn gì mà nhìn, dễ thương quá hả? 🖤'],
+            en: ['Meow~ His Majesty permits one more pat 🐾', 'Where are the treats? No snacks, no pets 🐟', 'Napping is the ultimate lifestyle... 🌙', 'Staring because I am too cute? 🖤']
         },
         'jade-dragon': {
-            vi: ['Linh khí hội tụ, code mượt như mây 🐉', 'Bình tâm tĩnh khí sẽ thấy bug ngay ❖', 'Chân long hộ mệnh bản build này! ✨'],
-            en: ['Qi aligned, smooth commits ahead 🐉', 'Calm mind spots every bug ❖', 'Jade Dragon blesses this build! ✨']
+            vi: ['Vũ trụ gửi tín hiệu: Hôm nay hanh thông lắm nha 🐉', 'Tâm bất biến giữa dòng đời vạn biến ❖', 'Bắt sóng năng lượng tích cực 100% luôn ✨', 'Thở sâu một cái, mọi chuyện rồi sẽ ổn áp 🍃'],
+            en: ['Universe check: smooth sailing ahead 🐉', 'Unbothered, hydrated, flourishing ❖', 'Catching 100% good vibes only ✨', 'Deep breath — everything falls into place 🍃']
+        },
+        'fire-phoenix': {
+            vi: ['Hôm nay khí chất ngút trời luôn đó nha 🔥', 'Cháy phố! Không ai làm lại bạn đâu 🪶', 'Cứ tỏa sáng theo cách của bạn đi ✨', 'Năng lượng đỉnh nóc kịch trần luôn! 💖'],
+            en: ['Unmatched aura today 🔥', 'Main-stage energy, nobody tops you 🪶', 'Keep shining in your own lane ✨', 'Peak iconic vibes only! 💖']
+        },
+        'space-astronaut': {
+            vi: ['Tín hiệu vũ trụ báo: Bạn sắp gặp chuyện vui 🚀', 'Tạm thoát khỏi Trái Đất 5 phút cho đỡ áp lực 🪐', 'Đừng overthinking nữa, bay chill đi bạn ơi 🌌', 'Đẹp chấn động cả dải ngân hà luôn ⭐'],
+            en: ['Cosmic signal: good news incoming 🚀', 'Taking a 5-min break from Earth 🪐', 'Zero overthinking, just floating chill 🌌', 'Out-of-this-world energy today ⭐']
+        },
+        'wise-owl': {
+            vi: ['Bấm quẻ hôm nay: Ăn ngon ngủ kỹ, tiền tự tới 📜', 'Cú đêm điểm danh! Ngủ sớm được không đó? 🦉', 'Thiên cơ mách bảo: Nghỉ giải lao 5 phút đi 🍵', 'Trí tuệ vô biên nhưng vẫn thèm trà sữa ✨'],
+            en: ['Daily fortune: good food & good luck 📜', 'Night owls check in! Sleep early tonight 🦉', 'Ancient wisdom says: take a 5-min breather 🍵', 'Infinite wisdom, still craving boba ✨']
+        },
+        'moon-witch': {
+            vi: ['Úm ba la! Đá bay mọi muộn phiền 🌙', 'Trải bài Tarot thấy hôm nay bạn cực đỏ nha 🔮', 'Manifest giàu sang, bình an, vui vẻ ✨', 'Phép thuật hôm nay: Uống nước là hết mệt 💜'],
+            en: ['Abracadabra! Bad vibes banished 🌙', 'Tarot pull says lucky day ahead 🔮', 'Manifesting peace, joy & abundance ✨', 'Today’s spell: hydrate & glow 💜']
+        },
+        'fox-chibi': {
+            vi: ['Kon-kon! Bị mình bỏ bùa dễ thương rồi đúng không? 🦊', 'Cho xin miếng đậu phụ rán rồi nói chuyện tiếp 🍁', 'Cười lên một cái cho đời nó tươi đi nè ✨', 'Bí kíp vui vẻ: Bớt nghĩ nhiều, ăn nhiều lên 🧡'],
+            en: ['Kon-kon! Charmed by my cuteness already? 🦊', 'Fried tofu first, questions later 🍁', 'Flash a smile, it suits you ✨', 'Secret to joy: less stress, more snacks 🧡']
+        },
+        'sakura-bunny': {
+            vi: ['Tặng bạn 1 xiên Mochi chữa lành tâm hồn 🌸🍡', 'Xoa đầu nữa đi, nạp thêm vitamin dễ thương 🐰', 'Hôm nay bạn xứng đáng được cưng chiều nha 💖', 'Nhẹ nhàng như cánh hoa anh đào rơi vậy đó ✨'],
+            en: ['Here is a healing mochi skewer for you 🌸🍡', 'More pats = +100% cuteness recharge 🐰', 'You deserve soft, cozy vibes today 💖', 'Gentle as drifting sakura petals ✨']
+        },
+        'ocean-shark': {
+            vi: ['Nhìn răng sắc vậy thôi chứ mình hiền khô à 🦈', 'Lặn sâu quá rồi, ngoi lên hít thở chút đi 🌊', 'Bơi ngược dòng luôn, ngầu hết nước chấm! 💧', 'Đi biển chữa lành không bạn ơi? 🐚'],
+            en: ['Sharp teeth, soft heart 🦈', 'Come up for air and stretch a bit 🌊', 'Swimming against the tide like a pro 💧', 'Beach therapy sounds pretty good right now 🐚']
+        },
+        'ice-penguin': {
+            vi: ['Bình tĩnh nào, cái đầu lạnh mới làm nên chuyện ❄️🐧', 'Trượt băng vèo vèo bỏ lại âu lo phía sau 🧊', 'Mát lạnh sảng khoái, hết stress ngay lập tức ✨', 'Cho xin con cá hồi làm động lực đi bạn ơi 🐟'],
+            en: ['Stay cool, calm minds win every time ❄️🐧', 'Sliding right past all the stress 🧊', 'Crisp arctic breeze, instant refresh ✨', 'Got any salmon for a tiny penguin? 🐟']
+        },
+        'ai-robot': {
+            vi: ['Bíp bíp! Quét thấy độ đáng yêu vượt ngưỡng 999% 🤖', 'Cảnh báo: Bạn cần nạp ngay 1 ly nước lọc 💧', 'Chế độ thư giãn đã kích hoạt — chill thôi ⚡', 'Hệ thống xác nhận: Hôm nay bạn rất tuyệt ✨'],
+            en: ['Beep boop! Cuteness levels exceeding 999% 🤖', 'Alert: Hydration level low, sip water 💧', 'Chill mode activated — enjoy the flow ⚡', 'System confirmed: you are doing awesome ✨']
+        },
+        'tet-lion': {
+            vi: ['Tùng dinh dinh! Năm nay phát tài phát lộc nha 🧧🦁', 'Lì xì tinh thần: Chúc bạn lúc nào cũng rủng rỉnh 🪙', 'Vía giàu sang đang tới gần lắm rồi đó ✨', 'Vui như trẩy hội, bỏ hết chuyện cũ đi nha 🏮'],
+            en: ['Drumroll! Wishing you prosperity & luck 🧧🦁', 'Sending lucky red-envelope energy 🪙', 'Good fortune is right around the corner ✨', 'Festive vibes only, leave worries behind 🏮']
+        },
+        'cloud-whale': {
+            vi: ['Thả trôi hết muộn phiền lên đám mây hồng nào 🐋☁️', 'Hoàng hôn đẹp quá, dừng lại ngắm 1 chút nhé 🌈', 'Cứ chậm lại thôi, không cần vội đâu bạn ơi ✨', 'Mơ mộng xíu cho cuộc đời thêm thơ nha 💖'],
+            en: ['Let your worries drift away on pink clouds 🐋☁️', 'Golden sunset — pause and breathe it in 🌈', 'No rush at all, take it slow ✨', 'A little daydreaming makes life poetic 💖']
+        },
+        'halloween-pumpkin': {
+            vi: ['BOO! Hết hồn chưa? Cho xin viên kẹo đi 🎃🍬', 'Không cho kẹo là mình giận thật đó nha 👻', 'Đêm nay chơi tới bến luôn, sợ gì ma! 🦇', 'Bí ngô nhưng không hề ngố đâu nha ✨'],
+            en: ['BOO! Did I get you? Hand over the candy 🎃🍬', 'No treats? Spooky sulk mode engaged 👻', 'Party till midnight, zero fear! 🦇', 'Cute & spooky all year round ✨']
+        },
+        'midautumn-carp': {
+            vi: ['Bánh nướng thập cẩm hay đậu xanh, chọn nhanh! 🥮', 'Trăng tròn quá, đi rước đèn thôi bạn ơi 🏮🌕', 'Cá chép sắp hóa rồng rồi, cố lên nha ✨', 'Chúc bạn một đêm trăng thật ấm áp 💛'],
+            en: ['Mooncake check: lotus paste or mixed nuts? 🥮', 'Full moon tonight, grab your star lantern 🏮🌕', 'Keep leaping, Dragon Gate is right ahead ✨', 'Wishing you a warm moonlit night 💛']
+        },
+        'valentine-cupid': {
+            vi: ['Piu piu! Bắn trúng tim bạn rồi nha 💘', 'Tự yêu bản thân trước, mọi điều tốt đẹp tự tới 🌹', 'Ngọt hơn cả socola luôn đó biết không? 💌', 'Hôm nay tim bạn đập nhịp vui vẻ lắm nha 💕'],
+            en: ['Pew pew! Direct hit right to your heart 💘', 'Self-love first, everything good follows 🌹', 'Sweeter than chocolate today 💌', 'Pure heart-fluttering vibes only 💕']
+        },
+        'summer-corgi': {
+            vi: ['Aloha! Xách balo lên đi biển thôi nào 🏖️🥥', 'Uống miếng dừa tươi cho hạ nhiệt đi bạn ơi ☀️', 'Sóng đánh tụt hết mệt mỏi luôn! 🌊🐶', 'Mùa hè rực rỡ, cứ bung xõa hết mình đi 🌺'],
+            en: ['Aloha! Pack your bags, beach time 🏖️🥥', 'Fresh coconut water to beat the heat ☀️', 'Let the ocean waves wash stress away 🌊🐶', 'Radiant summer energy all day 🌺']
         },
         'onsen-capybara': {
-            vi: ['Ngâm suối nước nóng thả trôi ưu phiền nào 🍊', 'Đội quả quýt lên đầu cho mát lòng nào ♨️', 'Hít sâu thở đều, chill hết nấc nha 🎋'],
-            en: ['Soak in the warm onsen and drift away 🍊', 'Balance a yuzu on your head & relax ♨️', 'Deep breath, warm onsen vibes only 🎋']
+            vi: ['Đời có biến cũng mặc, cứ ngâm suối nước nóng đã 🍊♨️', 'Bộ trưởng bộ bình tĩnh xin chào bạn nha 🤎', 'Đội trái quýt lên đầu là mọi áp lực tự tan biến 🎋', 'Capybara không vội, bạn cũng đừng vội nha ✨'],
+            en: ['Zero drama, just soaking in the warm onsen 🍊♨️', 'Minister of Chill reporting for duty 🤎', 'Balance a yuzu on your head & let stress melt 🎋', 'Capybara never rushes, neither should you ✨']
         },
         'matcha-panda': {
-            vi: ['Làm ngụm trà sữa matcha béo ngậy nào 🍵', 'Gấu trúc mời bạn xiên bánh mochi nhé! 🐼', 'Nghỉ 5 phút nhai trân châu đi bạn ơi 🧋'],
-            en: ['Sip some creamy matcha boba with me 🍵', 'Panda saved a fresh mochi for you! 🐼', 'Take a 5-min boba break! 🧋']
+            vi: ['Gì chứ thiếu trà sữa matcha là không chịu được đâu 🍵🧋', 'Mời bạn xiên bánh mochi cho đỡ tụt mood nè 🐼🍡', 'Đời có đắng thì thêm ít kem cheese cho ngọt 🌿', 'Nghỉ 5 phút nhai trân châu đi, xứng đáng mà! ✨'],
+            en: ['Matcha boba is literally a daily necessity 🍵🧋', 'Fresh mochi skewer to boost your mood 🐼🍡', 'Life gets bitter? Add extra cheese foam 🌿', 'Take a 5-min boba break, you earned it! ✨']
         },
         'saigon-coffee': {
-            vi: ['Chíu~ Làm ly cà phê phin, rít bi thuốc lào nhé ☕💨', '★ Chim Lạc Phố Cổ: Phin nhỏ giọt chậm, cứ thong thả thôi!', 'Làm bi thuốc lào phê pha giữa chiều Hà Nội! 💨☕', 'Xoa đầu Chim Lạc thêm cái nữa rồi ra vỉa hè trà đá nha ☀️'],
-            en: ['Chirp~ Sip Vietnamese phin coffee & chill puff with Lac Bird ☕💨', '★ Hanoi Old Quarter Lac Bird: Slow phin drip, pure chill!', 'Warm phin aroma & breezy Hanoi afternoon! 💨☕', 'One more head pat under the Nón Lá! ☀️']
+            vi: ['Chíu~ Làm ly nâu đá ngồi vỉa hè ngắm phố nào ☕☀️', 'Phin nhỏ giọt chậm, việc gì phải vội bạn ơi! 💨', 'Chiều nay ra trà đá hướng dương chill hết nấc nha 🌻', 'Đậm đà chuẩn gu, năng lượng tràn đầy cả ngày ✨'],
+            en: ['Chirp~ Iced milk coffee & street-side chill ☕☀️', 'Slow phin drip, no need to rush! 💨', 'Breezy afternoon vibes, pure relaxation 🌻', 'Rich aroma & good energy all day ✨']
         },
         _default: {
-            vi: ['Hehe, cảm ơn bạn đã xoa đầu! ✨', 'Bạn đang làm rất tốt, cố lên nha! 💪', 'Nhớ uống ngụm nước giữ sức nhé 💧', 'Chuột phải vào mình để mở Menu nhanh đó! 🎛️', 'Gõ đều tay vào, mình đang cổ vũ bạn! 🌟'],
-            en: ['Hehe, thanks for the pat! ✨', 'You are doing great, keep going! 💪', 'Remember to sip some water 💧', 'Right-click me for the Quick Dock! 🎛️', 'Keep typing, I am cheering for you! 🌟']
+            vi: ['Hehe, cảm ơn bạn đã xoa đầu! ✨', 'Hôm nay bạn tuyệt vời 10 điểm không có nhưng! 💪', 'Nhớ uống ngụm nước giữ sức nhé 💧', 'Chuột phải vào mình để mở Menu nhanh đó! 🎛️'],
+            en: ['Hehe, thanks for the head pat! ✨', '10/10 energy today, keep it up! 💪', 'Remember to sip some water 💧', 'Right-click me for the Quick Dock! 🎛️']
         }
     };
 
@@ -86,15 +146,15 @@ const ChatView = (function () {
         const isEn = lang === 'en';
         const name = isEn ? (theme.nameEn || theme.name) : theme.name;
         if (h >= 5 && h < 12) {
-            return isEn ? `☀️ Good morning! ${name} is ready to code with you.` : `☀️ Chào buổi sáng! ${name} sẵn sàng đồng hành cùng bạn.`;
+            return isEn ? `☀️ Good morning! ${name} is ready to vibe with you.` : `☀️ Chào buổi sáng! ${name} sẵn sàng đồng hành cùng bạn nha.`;
         }
         if (h >= 12 && h < 17) {
-            return isEn ? `🌤️ Good afternoon! Stay sharp & hydrated 💧` : `🌤️ Chào buổi chiều! Code mượt và nhớ uống nước nha 💧`;
+            return isEn ? `🌤️ Good afternoon! Stay chill & hydrated 💧` : `🌤️ Chào buổi chiều! Nhớ uống nước giữ năng lượng nha 💧`;
         }
         if (h >= 17 && h < 23) {
-            return isEn ? `🌆 Chill evening session with ${name} ✨` : `🌆 Buổi tối chill cùng ${name} nào ✨`;
+            return isEn ? `🌆 Chill evening vibes with ${name} ✨` : `🌆 Buổi tối chill cùng ${name} nào ✨`;
         }
-        return isEn ? `🌙 It’s late! Remember to git push and get some rest 💤` : `🌙 Khuya rồi đó, nhớ git push rồi đi ngủ nha 💤`;
+        return isEn ? `🌙 It’s late! Wrap up and get some cozy rest 💤` : `🌙 Khuya rồi đó, nhớ nghỉ ngơi đi ngủ sớm giữ sức nha 💤`;
     }
 
     function closeQuickDock() {
@@ -267,8 +327,8 @@ const ChatView = (function () {
                 lastLateNightNudge = now;
                 showMascotSpeech(
                     st.lang === 'en'
-                        ? '🌙 Late night alert! Remember to git push & get some sleep 💤'
-                        : '🌙 Khuya rồi đó, nhớ git push rồi đi ngủ giữ sức nha 💤',
+                        ? '🌙 Late night alert! Wrap up & get some sleep 💤'
+                        : '🌙 Khuya rồi đó, nhớ đi ngủ sớm giữ sức nha 💤',
                     5500
                 );
             }
