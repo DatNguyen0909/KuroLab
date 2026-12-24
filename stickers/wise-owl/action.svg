@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 95" width="260" height="95">
   <defs>
     <clipPath id="woActClip">
-      <rect x="0" y="0" width="260" height="95"/>
+      <rect x="0" y="0" width="260" height="71" rx="8"/>
     </clipPath>
     <radialGradient id="woActMoon" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.88"/>
@@ -57,6 +57,7 @@
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
     </radialGradient>
     <style>
+      /* 8.5s 3-Beat Comedy Skit: Proud Flight -> Mid-Air Nap Freefall -> Panic Catch -> Play It Cool */
       .wo-mist-drift { animation: woMistDrift 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .wo-cloud-fg { animation: woCloudFg 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .wo-lantern-l {
@@ -67,48 +68,131 @@
         transform-origin: 234px 4px;
         animation: woLanternSwayR 2.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
-      .wo-fly-x { animation: woFlyX 3.9s linear infinite; }
+
+      .wo-fly-x { animation: woFlyX 8.5s ease-in-out infinite; }
       .wo-wave-y {
-        transform-origin: 0px 42px;
-        animation: woWaveY 1.1s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        transform-origin: 0px 41px;
+        animation: woWaveY 8.5s ease-in-out infinite;
       }
       .wo-wing-front {
         transform-origin: -2px 37px;
-        animation: woWingFront 0.38s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation: woWingFront 8.5s ease-in-out infinite;
       }
       .wo-wing-back {
         transform-origin: 4px 36px;
-        animation: woWingBack 0.38s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation: woWingBack 8.5s ease-in-out infinite;
+      }
+      .wo-cap {
+        transform-origin: 9px 26px;
+        animation: woCapPop 8.5s ease-in-out infinite;
       }
       .wo-tassel {
-        transform-origin: -2px 24px;
-        animation: woTassel 0.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        transform-origin: 9px 25px;
+        animation: woTassel 0.55s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
+
+      /* Eye expression swaps */
+      .wo-eye-wise { animation: woEyeWise 8.5s linear infinite; }
+      .wo-eye-sleep { animation: woEyeSleep 8.5s linear infinite; opacity: 0; }
+      .wo-eye-panic { animation: woEyePanic 8.5s linear infinite; opacity: 0; }
+
+      /* Comedy SFX */
+      .wo-zzz { animation: woZzzPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .wo-whoa { animation: woWhoaPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .wo-cool-spark { animation: woCoolSpark 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
       .wo-mote-1 { animation: woMoteFloat 2.6s linear infinite; }
       .wo-mote-2 { animation: woMoteFloat 3.1s linear 1.0s infinite; }
       .wo-mote-3 { animation: woMoteFloat 2.8s linear 1.8s infinite; }
 
       @keyframes woFlyX {
-        0% { transform: translateX(-45px); opacity: 0; }
-        8% { opacity: 1; }
-        92% { opacity: 1; }
-        100% { transform: translateX(305px); opacity: 0; }
+        0%      { transform: translateX(-42px); opacity: 0; }
+        5%      { opacity: 1; }
+        26%     { transform: translateX(118px); }
+        48%     { transform: translateX(132px); }
+        58%     { transform: translateX(126px); }
+        70%     { transform: translateX(136px); }
+        94%     { opacity: 1; }
+        100%    { transform: translateX(300px); opacity: 0; }
       }
       @keyframes woWaveY {
-        0% { transform: translateY(-7px) rotate(-4deg); }
-        100% { transform: translateY(7px) rotate(4deg); }
+        0%      { transform: translateY(-6px) rotate(-3deg); }
+        13%     { transform: translateY(2px) rotate(2deg); }
+        26%     { transform: translateY(-8px) rotate(-2deg); }
+        /* Beat 2a: Falls asleep and nose-dives toward peaks */
+        34%     { transform: translateY(-4px) rotate(6deg); }
+        47%     { transform: translateY(15px) rotate(26deg); }
+        /* Beat 2b: Wakes up in panic and swoops hard upward */
+        51%     { transform: translateY(11px) rotate(-18deg); }
+        58%     { transform: translateY(-14px) rotate(-14deg); }
+        /* Beat 2c: Settles smoothly and plays it cool */
+        66%     { transform: translateY(-4px) rotate(3deg); }
+        72%     { transform: translateY(-6px) rotate(0deg); }
+        86%     { transform: translateY(2px) rotate(3deg); }
+        100%    { transform: translateY(-7px) rotate(-3deg); }
       }
       @keyframes woWingFront {
-        0% { transform: rotate(-22deg) scaleY(0.9); }
-        100% { transform: rotate(20deg) scaleY(1.06); }
+        0%, 6%, 12%, 18%, 24% { transform: rotate(-22deg) scaleY(0.92); }
+        3%, 9%, 15%, 21%      { transform: rotate(18deg) scaleY(1.06); }
+        /* Drooped lazy wings while sleeping */
+        29%, 47%              { transform: rotate(-34deg) scaleY(0.85); }
+        /* Frantic rapid panic flaps! */
+        50%, 54%, 58%, 62%    { transform: rotate(28deg) scaleY(1.1); }
+        52%, 56%, 60%         { transform: rotate(-28deg) scaleY(0.9); }
+        /* Calm proud cruise */
+        68%, 76%, 84%, 92%, 100% { transform: rotate(-20deg) scaleY(0.94); }
+        72%, 80%, 88%, 96%       { transform: rotate(18deg) scaleY(1.05); }
       }
       @keyframes woWingBack {
-        0% { transform: rotate(-14deg); }
-        100% { transform: rotate(15deg); }
+        0%, 6%, 12%, 18%, 24% { transform: rotate(-14deg); }
+        3%, 9%, 15%, 21%      { transform: rotate(14deg); }
+        29%, 47%              { transform: rotate(-22deg); }
+        50%, 54%, 58%, 62%    { transform: rotate(22deg); }
+        52%, 56%, 60%         { transform: rotate(-20deg); }
+        68%, 76%, 84%, 92%, 100% { transform: rotate(-14deg); }
+        72%, 80%, 88%, 96%       { transform: rotate(14deg); }
+      }
+      @keyframes woCapPop {
+        0%, 47%   { transform: translateY(0px) rotate(0deg); }
+        52%       { transform: translateY(-9px) rotate(-14deg); }
+        59%       { transform: translateY(-6px) rotate(8deg); }
+        65%, 100% { transform: translateY(0px) rotate(0deg); }
       }
       @keyframes woTassel {
         0% { transform: rotate(-8deg); }
         100% { transform: rotate(10deg); }
+      }
+      @keyframes woEyeWise {
+        0%, 27%   { opacity: 1; }
+        28%, 63%  { opacity: 0; }
+        64%, 100% { opacity: 1; }
+      }
+      @keyframes woEyeSleep {
+        0%, 27%   { opacity: 0; }
+        28%, 48%  { opacity: 1; }
+        49%, 100% { opacity: 0; }
+      }
+      @keyframes woEyePanic {
+        0%, 48%   { opacity: 0; }
+        49%, 63%  { opacity: 1; }
+        64%, 100% { opacity: 0; }
+      }
+      @keyframes woZzzPop {
+        0%, 28%   { opacity: 0; transform: translate(0px, 2px) scale(0.6); }
+        34%       { opacity: 1; transform: translate(3px, -4px) scale(1); }
+        46%       { opacity: 1; transform: translate(6px, -11px) scale(1.1); }
+        50%, 100% { opacity: 0; transform: translate(8px, -14px) scale(0.8); }
+      }
+      @keyframes woWhoaPop {
+        0%, 48%   { opacity: 0; transform: scale(0.4); }
+        52%       { opacity: 1; transform: scale(1.15); }
+        61%       { opacity: 1; transform: scale(1); }
+        65%, 100% { opacity: 0; transform: scale(0.8); }
+      }
+      @keyframes woCoolSpark {
+        0%, 64%   { opacity: 0; transform: scale(0.4) rotate(0deg); }
+        68%       { opacity: 1; transform: scale(1.2) rotate(25deg); }
+        74%, 100% { opacity: 0; transform: scale(0.5) rotate(60deg); }
       }
       @keyframes woMistDrift {
         0% { transform: translateX(-6px); }
@@ -142,30 +226,27 @@
 
     <!-- FAR LAYER: Misty Ink-Wash Mountain Range -->
     <g>
-      <path d="M 4 74 L 46 28 L 82 54 L 124 22 L 164 56 L 204 30 L 254 74 Z" fill="url(#woActMtnFar)"/>
+      <path d="M 4 72 L 46 28 L 82 54 L 124 22 L 164 56 L 204 30 L 254 72 Z" fill="url(#woActMtnFar)"/>
       <path d="M 124 22 L 136 33 L 128 31 L 124 36 L 119 30 Z" fill="#fef3c7" opacity="0.32"/>
     </g>
 
-    <!-- MID LAYER: Ink-Wash Scholar Peaks va Pine Silhouettes -->
+    <!-- MID LAYER: Ink-Wash Scholar Peaks and Pine Silhouettes -->
     <g>
-      <!-- Left Peaks -->
-      <polygon points="8,74 38,24 68,74" fill="url(#woActMtnNear)" stroke="#fbbf24" stroke-width="1" stroke-opacity="0.72"/>
-      <polygon points="44,74 68,36 92,74" fill="url(#woActMtnNear)" stroke="#fde68a" stroke-width="0.9" stroke-opacity="0.65"/>
-      <!-- Right Peak -->
-      <polygon points="168,74 198,32 232,74" fill="url(#woActMtnNear)" stroke="#fbbf24" stroke-width="0.95" stroke-opacity="0.68"/>
-      <!-- Tiny Ink Pine Silhouettes on Ridge -->
+      <polygon points="8,72 38,24 68,72" fill="url(#woActMtnNear)" stroke="#fbbf24" stroke-width="1" stroke-opacity="0.72"/>
+      <polygon points="44,72 68,36 92,72" fill="url(#woActMtnNear)" stroke="#fde68a" stroke-width="0.9" stroke-opacity="0.65"/>
+      <polygon points="168,72 198,32 232,72" fill="url(#woActMtnNear)" stroke="#fbbf24" stroke-width="0.95" stroke-opacity="0.68"/>
       <path d="M 65 40 L 68 33 L 71 40 Z M 66 36 L 68 30 L 70 36 Z" fill="#1c1917" opacity="0.82"/>
       <path d="M 194 37 L 198 29 L 202 37 Z" fill="#1c1917" opacity="0.78"/>
     </g>
 
     <!-- Drifting Golden Mist Ribbon between Peaks -->
     <g class="wo-mist-drift">
-      <path d="M 0 68 Q 55 56 125 65 T 260 62 L 260 76 L 0 76 Z" fill="url(#woActMist)"/>
+      <path d="M 0 67 Q 55 56 125 65 T 260 62 L 260 72 L 0 72 Z" fill="url(#woActMist)"/>
       <path d="M 12 64 C 32 57, 56 57, 74 64" fill="none" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round" opacity="0.78"/>
       <path d="M 142 62 C 166 56, 194 56, 214 63" fill="none" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
     </g>
 
-    <!-- Drifting Golden Calligraphy va Scroll Motes -->
+    <!-- Drifting Golden Calligraphy Motes -->
     <g class="wo-mote-1">
       <path d="M 86 48 L 87.2 51 L 90 52 L 87.2 53 L 86 56 L 84.8 53 L 82 52 L 84.8 51 Z" fill="#fef08a"/>
     </g>
@@ -177,7 +258,7 @@
       <path d="M 184 26 L 185 28.6 L 187.5 29.5 L 185 30.4 L 184 33 L 183 30.4 L 180.5 29.5 L 183 28.6 Z" fill="#fef08a"/>
     </g>
 
-    <!-- WISE SCHOLAR OWL: Decoupled Linear Horizontal Travel + Smooth Sine Wave -->
+    <!-- WISE SCHOLAR OWL: 3-Beat Comedy Flight -->
     <g class="wo-fly-x">
       <g class="wo-wave-y">
         <!-- Golden Ink-Sparkle Flight Trail -->
@@ -191,46 +272,76 @@
         </g>
 
         <!-- Glowing Ancient Scroll carried underneath -->
-        <ellipse cx="0" cy="56" rx="18" ry="8.5" fill="url(#woActScrollGlow)"/>
-        <!-- Fluttering Crimson Ribbon Tails -->
-        <path d="M -1 58 Q -10 61 -16 58 M 1 59 Q -8 64 -14 63" fill="none" stroke="#e11d48" stroke-width="1.7" stroke-linecap="round"/>
-        <!-- Scroll Parchment va Rollers -->
-        <rect x="-12" y="52.5" width="24" height="7" rx="3.2" fill="url(#woActScroll)" stroke="#92400e" stroke-width="1.1"/>
-        <rect x="-14" y="51.5" width="3.2" height="9" rx="1.4" fill="#991b1b" stroke="#fbbf24" stroke-width="0.8"/>
-        <rect x="10.8" y="51.5" width="3.2" height="9" rx="1.4" fill="#991b1b" stroke="#fbbf24" stroke-width="0.8"/>
-        <rect x="-2" y="51.5" width="4" height="9" rx="1" fill="#e11d48"/>
-        <circle cx="0" cy="56" r="1.6" fill="#fef08a"/>
+        <ellipse cx="0" cy="55" rx="18" ry="8" fill="url(#woActScrollGlow)"/>
+        <path d="M -1 57 Q -10 60 -16 57 M 1 58 Q -8 63 -14 62" fill="none" stroke="#e11d48" stroke-width="1.7" stroke-linecap="round"/>
+        <rect x="-12" y="51.5" width="24" height="7" rx="3.2" fill="url(#woActScroll)" stroke="#92400e" stroke-width="1.1"/>
+        <rect x="-14" y="50.5" width="3.2" height="9" rx="1.4" fill="#991b1b" stroke="#fbbf24" stroke-width="0.8"/>
+        <rect x="10.8" y="50.5" width="3.2" height="9" rx="1.4" fill="#991b1b" stroke="#fbbf24" stroke-width="0.8"/>
+        <rect x="-2" y="50.5" width="4" height="9" rx="1" fill="#e11d48"/>
+        <circle cx="0" cy="55" r="1.6" fill="#fef08a"/>
 
         <!-- Owl Body (Facing Right) -->
-        <ellipse cx="0" cy="41" rx="18.5" ry="13" fill="url(#woActOwlBody)" stroke="#451a03" stroke-width="1.3"/>
-        <ellipse cx="6" cy="43" rx="11" ry="9" fill="#fef3c7"/>
-        <!-- Scalloped Belly Plumage -->
-        <path d="M 0 43 Q 3 46 6 43 M 7 43 Q 10 46 13 43 M 3 47 Q 6 50 9 47" fill="none" stroke="#b45309" stroke-width="1.1" stroke-linecap="round"/>
+        <ellipse cx="0" cy="40" rx="18.5" ry="12.8" fill="url(#woActOwlBody)" stroke="#451a03" stroke-width="1.3"/>
+        <ellipse cx="6" cy="42" rx="11" ry="8.8" fill="#fef3c7"/>
+        <path d="M 0 42 Q 3 45 6 42 M 7 42 Q 10 45 13 42 M 3 46 Q 6 49 9 46" fill="none" stroke="#b45309" stroke-width="1.1" stroke-linecap="round"/>
 
         <!-- Golden Talons Gripping Scroll -->
-        <path d="M -4 51 L -5 54 M -2 51 L -2 54 M 5 51 L 4 54 M 7 51 L 7 54" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M -4 50 L -5 53 M -2 50 L -2 53 M 5 50 L 4 53 M 7 50 L 7 53" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
 
-        <!-- Scholar Mortarboard Cap va Tassel -->
-        <polygon points="-7,26 9,21 24,26 9,30" fill="#1e293b" stroke="#fbbf24" stroke-width="1.1"/>
-        <path d="M 0 28 L 0 31 Q 9 34 17 31 L 17 28" fill="#291507" stroke="#fbbf24" stroke-width="0.9"/>
-        <g class="wo-tassel">
-          <path d="M 9 25 Q -2 27 -8 33" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="-9" cy="34" r="2" fill="#ef4444"/>
+        <!-- Scholar Mortarboard Cap + Tassel (pops on panic!) -->
+        <g class="wo-cap">
+          <polygon points="-7,25 9,20 24,25 9,29" fill="#1e293b" stroke="#fbbf24" stroke-width="1.1"/>
+          <path d="M 0 27 L 0 30 Q 9 33 17 30 L 17 27" fill="#291507" stroke="#fbbf24" stroke-width="0.9"/>
+          <g class="wo-tassel">
+            <path d="M 9 24 Q -2 26 -8 32" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="-9" cy="33" r="2" fill="#ef4444"/>
+          </g>
         </g>
 
-        <!-- Round Golden Scholar Spectacles va Wise Eye -->
-        <circle cx="13" cy="37.5" r="5.2" fill="#ffffff" stroke="url(#woActGold)" stroke-width="1.6"/>
-        <circle cx="13.8" cy="37.5" r="3.2" fill="#f59e0b"/>
-        <circle cx="14.2" cy="37.5" r="1.8" fill="#270e02"/>
-        <circle cx="12.8" cy="36.2" r="1.1" fill="#ffffff"/>
-        <ellipse cx="10.5" cy="43" rx="2.4" ry="1.3" fill="#fb7185" opacity="0.6"/>
-        <!-- Golden Beak -->
-        <polygon points="19,38 25.5,40.5 19,42.5" fill="url(#woActGold)" stroke="#78350f" stroke-width="0.9" stroke-linejoin="round"/>
+        <!-- Round Golden Scholar Spectacles -->
+        <circle cx="13" cy="36.5" r="5.2" fill="#ffffff" stroke="url(#woActGold)" stroke-width="1.6"/>
+        <!-- Wise Eye -->
+        <g class="wo-eye-wise">
+          <circle cx="13.8" cy="36.5" r="3.2" fill="#f59e0b"/>
+          <circle cx="14.2" cy="36.5" r="1.8" fill="#270e02"/>
+          <circle cx="12.8" cy="35.2" r="1.1" fill="#ffffff"/>
+        </g>
+        <!-- Sleepy Closed Eye -->
+        <g class="wo-eye-sleep">
+          <path d="M 9.8 36.8 Q 13 39.2 16.2 36.8" fill="none" stroke="#451a03" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <!-- Panic Wide Eye -->
+        <g class="wo-eye-panic">
+          <circle cx="13.5" cy="36.5" r="1.2" fill="#1c1917"/>
+          <circle cx="12.4" cy="35.3" r="0.7" fill="#ffffff"/>
+          <path d="M 4 31 Q 2 35 4 36.5 Q 6 35 4 31 Z" fill="#38bdf8"/>
+        </g>
+
+        <ellipse cx="10.5" cy="42" rx="2.4" ry="1.3" fill="#fb7185" opacity="0.6"/>
+        <polygon points="19,37 25.5,39.5 19,41.5" fill="url(#woActGold)" stroke="#78350f" stroke-width="0.9" stroke-linejoin="round"/>
 
         <!-- Front Flapping Wing -->
         <g class="wo-wing-front">
-          <path d="M 0 38 C -12 20, -27 18, -33 27 C -24 35, -12 42, 0 42 Z" fill="url(#woActOwlBody)" stroke="#fef3c7" stroke-width="1.1"/>
-          <path d="M -6 37 C -14 27, -23 25, -28 29" fill="none" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M 0 37 C -12 19, -27 17, -33 26 C -24 34, -12 41, 0 41 Z" fill="url(#woActOwlBody)" stroke="#fef3c7" stroke-width="1.1"/>
+          <path d="M -6 36 C -14 26, -23 24, -28 28" fill="none" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+
+        <!-- Comedy SFX attached to owl coordinate frame via safe outer wrapper -->
+        <g transform="translate(22, 23)">
+          <g class="wo-zzz">
+            <text x="0" y="0" font-family="Arial, sans-serif" font-size="8" font-weight="900" fill="#fef08a" stroke="#78350f" stroke-width="0.5">Zzz</text>
+          </g>
+        </g>
+        <g transform="translate(24, 21)">
+          <g class="wo-whoa">
+            <rect x="-2" y="-9" width="29" height="11" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+            <text x="12.5" y="-1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="900" fill="#991b1b">WHOA!</text>
+          </g>
+        </g>
+        <g transform="translate(18, 28)">
+          <g class="wo-cool-spark">
+            <path d="M 0 -5 L 1.4 -1.4 L 5 0 L 1.4 1.4 L 0 5 L -1.4 1.4 L -5 0 L -1.4 -1.4 Z" fill="#fef08a" stroke="#b45309" stroke-width="0.5"/>
+          </g>
         </g>
       </g>
     </g>

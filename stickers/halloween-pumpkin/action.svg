@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 95" width="260" height="95">
   <defs>
     <clipPath id="hpa-clip">
-      <rect x="0" y="0" width="260" height="71"/>
+      <rect x="0" y="0" width="260" height="71" rx="8"/>
     </clipPath>
     <linearGradient id="hpa-night-sky" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1e1035" stop-opacity="0.34"/>
@@ -25,41 +25,112 @@
       <stop offset="100%" stop-color="#9a3412"/>
     </radialGradient>
     <style>
-      /* Silky 60fps Blood-Moon Halloween stage: decoupled linear X + sine cubic-bezier Y */
-      .hpa-flyer-x { animation: hpaFlyAcrossX 3.5s linear infinite; }
-      .hpa-flyer-y { transform-origin: 6px 14px; animation: hpaFlyAcrossY 1.05s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .hpa-ghost-x { animation: hpaGhostFollowX 3.5s linear infinite; }
-      .hpa-ghost-y { transform-origin: 0px 4px; animation: hpaGhostFollowY 1.15s cubic-bezier(0.37, 0, 0.63, 1) -0.45s infinite alternate; }
+      /* 8.5s 3-Beat Comedy Skit: Night Patrol -> Baby Ghost BOO! Prank va Hat Pop -> Angry Broom Chase! */
+      .hpa-flyer-x { animation: hpaFlyAcrossX 8.5s ease-in-out infinite; }
+      .hpa-flyer-y { transform-origin: 6px 14px; animation: hpaFlyAcrossY 8.5s ease-in-out infinite; }
+      .hpa-hat-pop { transform-origin: 4px 1px; animation: hpaHatPop 8.5s ease-out infinite; }
+
+      .hpa-ghost-x { animation: hpaGhostFollowX 8.5s ease-in-out infinite; }
+      .hpa-ghost-y { transform-origin: 0px 4px; animation: hpaGhostFollowY 8.5s ease-in-out infinite; }
+
+      /* Comedy SFX Badges */
+      .hpa-boo { transform-box: fill-box; transform-origin: center; animation: hpaBooPop 8.5s ease-out infinite; opacity: 0; }
+      .hpa-eek { transform-box: fill-box; transform-origin: center; animation: hpaEekPop 8.5s ease-out infinite; opacity: 0; }
+      .hpa-hehe { transform-box: fill-box; transform-origin: center; animation: hpaHehePop 8.5s ease-out infinite; opacity: 0; }
+
       .hpa-bat-flap1 { transform-origin: 0px 0px; animation: hpaBatFlap 0.32s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .hpa-bat-flap2 { transform-origin: 0px 0px; animation: hpaBatFlap 0.38s cubic-bezier(0.37, 0, 0.63, 1) -0.15s infinite alternate; }
       .hpa-bat-bob { animation: hpaBatBob 1.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .hpa-moon-pulse { transform-origin: 208px 24px; animation: hpaMoonGlow 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .hpa-cloud-drift { animation: hpaCloudDrift 18s linear infinite; }
-      .hpa-candy1 { animation: hpaDropCandy1 3.5s linear infinite; opacity: 0; }
-      .hpa-candy2 { animation: hpaDropCandy2 3.5s linear infinite; opacity: 0; }
+      .hpa-candy1 { animation: hpaDropCandy1 8.5s ease-out infinite; opacity: 0; }
+      .hpa-candy2 { animation: hpaDropCandy2 8.5s ease-out infinite; opacity: 0; }
       .hpa-spark1 { animation: hpaSparkle 1.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .hpa-spark2 { animation: hpaSparkle 1.9s cubic-bezier(0.37, 0, 0.63, 1) -0.8s infinite alternate; }
       .hpa-eye-flicker { animation: hpaEyeFlicker 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
 
       @keyframes hpaFlyAcrossX {
-        0%   { transform: translateX(255px); opacity: 0; }
-        7%   { opacity: 1; }
-        93%  { opacity: 1; }
-        100% { transform: translateX(-55px); opacity: 0; }
+        0%      { transform: translateX(255px); opacity: 0; }
+        6%      { opacity: 1; }
+        /* Beat 1: Flies in to center */
+        26%     { transform: translateX(118px); }
+        /* Beat 2: Startled by BOO! */
+        38%     { transform: translateX(116px); }
+        44%     { transform: translateX(106px); }
+        62%     { transform: translateX(110px); }
+        /* Beat 3: Angry turbo chase after Baby Ghost! */
+        93%     { opacity: 1; }
+        100%    { transform: translateX(-55px); opacity: 0; }
       }
       @keyframes hpaFlyAcrossY {
-        0%   { transform: translateY(11px) rotate(-4.2deg); }
-        100% { transform: translateY(25px) rotate(4.2deg); }
+        0%      { transform: translateY(18px) rotate(-3deg); }
+        14%     { transform: translateY(24px) rotate(3deg); }
+        28%     { transform: translateY(22px) rotate(0deg); }
+        /* Jump in shock on BOO! */
+        39%     { transform: translateY(22px) rotate(0deg); }
+        44%     { transform: translateY(10px) rotate(-14deg); }
+        52%     { transform: translateY(23px) rotate(5deg); }
+        /* Angry tilt forward for chase */
+        64%     { transform: translateY(20px) rotate(-12deg); }
+        84%     { transform: translateY(16px) rotate(-10deg); }
+        100%    { transform: translateY(20px) rotate(-8deg); }
+      }
+      @keyframes hpaHatPop {
+        0%, 39%   { transform: translateY(0px) rotate(0deg); }
+        45%       { transform: translateY(-13px) rotate(18deg); }
+        52%       { transform: translateY(-5px) rotate(-8deg); }
+        58%, 100% { transform: translateY(0px) rotate(0deg); }
       }
       @keyframes hpaGhostFollowX {
-        0%   { transform: translateX(292px); opacity: 0; }
-        7%   { opacity: 1; }
-        93%  { opacity: 1; }
-        100% { transform: translateX(-18px); opacity: 0; }
+        0%      { transform: translateX(292px); opacity: 0; }
+        6%      { opacity: 1; }
+        /* Sneaks up right behind Pumpkin Witch */
+        32%     { transform: translateX(158px); }
+        38%     { transform: translateX(148px); }
+        /* Lunges to shout BOO! */
+        46%     { transform: translateX(144px); }
+        /* Giggles and zooms ahead to escape! */
+        62%     { transform: translateX(76px); }
+        90%     { opacity: 1; }
+        100%    { transform: translateX(-75px); opacity: 0; }
       }
       @keyframes hpaGhostFollowY {
-        0%   { transform: translateY(14px) rotate(-5deg); }
-        100% { transform: translateY(29px) rotate(5deg); }
+        0%      { transform: translateY(22px) rotate(-4deg) scale(1); }
+        26%     { transform: translateY(26px) rotate(4deg) scale(0.95); }
+        /* Puffs up big for BOO! */
+        39%     { transform: translateY(18px) rotate(-10deg) scale(1.32); }
+        48%     { transform: translateY(22px) rotate(8deg) scale(1.15); }
+        /* Speedy escape wobble */
+        62%     { transform: translateY(18px) rotate(-12deg) scale(0.95); }
+        82%     { transform: translateY(24px) rotate(-8deg) scale(0.95); }
+        100%    { transform: translateY(18px) rotate(-10deg) scale(0.95); }
+      }
+      @keyframes hpaBooPop {
+        0%, 36%   { opacity: 0; transform: scale(0.3) rotate(8deg); }
+        40%       { opacity: 1; transform: scale(1.22) rotate(-4deg); }
+        49%       { opacity: 1; transform: scale(1) rotate(0deg); }
+        53%, 100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes hpaEekPop {
+        0%, 40%   { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+        44%       { opacity: 1; transform: scale(1.18) rotate(3deg); }
+        54%       { opacity: 1; transform: scale(1) rotate(0deg); }
+        58%, 100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes hpaHehePop {
+        0%, 54%   { opacity: 0; transform: scale(0.4); }
+        59%, 70%  { opacity: 1; transform: scale(1.05); }
+        76%, 100% { opacity: 0; transform: scale(0.8); }
+      }
+      @keyframes hpaDropCandy1 {
+        0%, 41%   { opacity: 0; transform: translate(118px, 34px) rotate(0deg); }
+        48%       { opacity: 1; transform: translate(102px, 48px) rotate(110deg); }
+        60%, 100% { opacity: 0; transform: translate(94px, 64px) rotate(220deg); }
+      }
+      @keyframes hpaDropCandy2 {
+        0%, 42%   { opacity: 0; transform: translate(124px, 32px) rotate(0deg); }
+        50%       { opacity: 1; transform: translate(134px, 50px) rotate(-120deg); }
+        62%, 100% { opacity: 0; transform: translate(140px, 64px) rotate(-220deg); }
       }
       @keyframes hpaBatFlap {
         0%   { transform: scaleY(1); }
@@ -76,16 +147,6 @@
       @keyframes hpaCloudDrift {
         0%   { transform: translateX(0); }
         100% { transform: translateX(-260px); }
-      }
-      @keyframes hpaDropCandy1 {
-        0%, 30%   { opacity: 0; transform: translate(152px, 26px) rotate(0deg); }
-        38%, 68%  { opacity: 1; transform: translate(142px, 50px) rotate(130deg); }
-        80%, 100% { opacity: 0; transform: translate(136px, 64px) rotate(230deg); }
-      }
-      @keyframes hpaDropCandy2 {
-        0%, 54%   { opacity: 0; transform: translate(86px, 24px) rotate(0deg); }
-        62%, 86%  { opacity: 1; transform: translate(78px, 49px) rotate(-120deg); }
-        95%, 100% { opacity: 0; transform: translate(74px, 63px) rotate(-210deg); }
       }
       @keyframes hpaSparkle {
         0%   { opacity: 0.25; }
@@ -115,7 +176,6 @@
     <g class="hpa-moon-pulse">
       <circle cx="208" cy="24" r="29" fill="url(#hpa-moon-aura)"/>
       <circle cx="208" cy="24" r="17.5" fill="url(#hpa-moon)"/>
-      <!-- Subtle Moon Craters -->
       <circle cx="202" cy="19" r="3" fill="#ea580c" opacity="0.28"/>
       <circle cx="215" cy="27" r="3.6" fill="#991b1b" opacity="0.24"/>
       <circle cx="206" cy="31" r="2" fill="#991b1b" opacity="0.22"/>
@@ -148,7 +208,7 @@
       <rect x="48.5" y="50" width="3" height="5" rx="1.5" fill="#fb923c" stroke="none"/>
     </g>
 
-    <!-- Gothic Crooked Wrought-Iron Fence along y=58..71 -->
+    <!-- Gothic Crooked Wrought-Iron Fence -->
     <g stroke="#3b0764" stroke-width="1.3" stroke-linecap="round">
       <line x1="58" y1="62" x2="112" y2="61"/>
       <line x1="58" y1="67" x2="112" y2="66.5"/>
@@ -175,7 +235,6 @@
       <path d="M 176 49 Q 186 44 194 35 M 186 42 L 194 42" stroke-width="2.2"/>
       <path d="M 176 42 Q 181 35 186 30" stroke-width="1.5"/>
     </g>
-    <!-- Glowing Owl Eyes in Tree -->
     <g class="hpa-eye-flicker" fill="#fef08a">
       <circle cx="175" cy="49" r="0.9"/>
       <circle cx="177.5" cy="49" r="0.9"/>
@@ -205,7 +264,7 @@
       </g>
     </g>
 
-    <!-- Floating Dropped Halloween Candies -->
+    <!-- Spilled Halloween Candies when startled -->
     <g class="hpa-candy1">
       <polygon points="-5,-3 -2,0 -5,3" fill="#ec4899"/>
       <polygon points="5,-3 2,0 5,3" fill="#ec4899"/>
@@ -217,7 +276,7 @@
       <circle cx="0" cy="0" r="2.8" fill="#fb923c"/>
     </g>
 
-    <!-- Trailing Cute Baby Ghost Buddy (exact character preserved) -->
+    <!-- Mischievous Baby Ghost Buddy -->
     <g class="hpa-ghost-x">
       <g class="hpa-ghost-y">
         <path d="M -8,6 C -8,-6 8,-6 8,6 L 8,12 L 4,9 L 0,12 L -4,9 L -8,12 Z" fill="#f8fafc" stroke="#6b21a8" stroke-width="1.4" opacity="0.94"/>
@@ -227,10 +286,9 @@
       </g>
     </g>
 
-    <!-- Flying Chibi Pumpkin Witch on Broomstick (exact character preserved) -->
+    <!-- Flying Chibi Pumpkin Witch on Broomstick -->
     <g class="hpa-flyer-x">
       <g class="hpa-flyer-y">
-        <!-- Broomstick sparkle trail -->
         <circle class="hpa-spark1" cx="41" cy="21" r="1.6" fill="#fef08a"/>
         <circle class="hpa-spark2" cx="48" cy="26" r="1.2" fill="#c084fc"/>
         <circle class="hpa-spark1" cx="45" cy="16" r="1" fill="#f9a8d4"/>
@@ -245,10 +303,32 @@
         <polygon points="-5,10 -1,5 2,10" fill="#fef08a"/>
         <polygon points="4,10 8,5 11,10" fill="#fef08a"/>
         <path d="M -5 15 Q 3 21 11 15" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
-        <!-- Purple Witch Hat -->
-        <ellipse cx="4" cy="1" rx="15" ry="4" fill="#7e22ce" stroke="#2e1065" stroke-width="1.5"/>
-        <path d="M -5 0 Q 0 -11 9 -13 Q 6 -7 12 0 Z" fill="#9333ea" stroke="#2e1065" stroke-width="1.5"/>
-        <rect x="-2" y="-2" width="12" height="2.5" fill="#f97316"/>
+        <!-- Purple Witch Hat (pops up on shock!) -->
+        <g class="hpa-hat-pop">
+          <ellipse cx="4" cy="1" rx="15" ry="4" fill="#7e22ce" stroke="#2e1065" stroke-width="1.5"/>
+          <path d="M -5 0 Q 0 -11 9 -13 Q 6 -7 12 0 Z" fill="#9333ea" stroke="#2e1065" stroke-width="1.5"/>
+          <rect x="-2" y="-2" width="12" height="2.5" fill="#f97316"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Stage-anchored Comedy SFX Badges -->
+    <g transform="translate(154, 15)">
+      <g class="hpa-boo">
+        <rect x="-17" y="-7.5" width="34" height="12" rx="4.5" fill="#f8fafc" stroke="#7e22ce" stroke-width="1.2"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="900" fill="#6b21a8">BOO!!</text>
+      </g>
+    </g>
+    <g transform="translate(96, 15)">
+      <g class="hpa-eek">
+        <rect x="-15" y="-7.5" width="30" height="11.5" rx="4" fill="#fef08a" stroke="#ea580c" stroke-width="1.2"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="900" fill="#c2410c">EEK!</text>
+      </g>
+    </g>
+    <g transform="translate(76, 14)">
+      <g class="hpa-hehe">
+        <rect x="-17" y="-7" width="34" height="11" rx="4" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.1"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" font-weight="900" fill="#7e22ce">HEHE!</text>
       </g>
     </g>
   </g>

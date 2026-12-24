@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 95" width="260" height="95">
   <defs>
     <clipPath id="ar-stage-clip">
-      <rect x="0" y="0" width="260" height="71"/>
+      <rect x="0" y="0" width="260" height="71" rx="8"/>
     </clipPath>
 
     <radialGradient id="ar-sky-glow" cx="50%" cy="100%" r="72%">
@@ -72,6 +72,7 @@
     </linearGradient>
 
     <style>
+      /* 8.5s 3-Beat Comedy Skit: Portal Surf -> Mid-Air 404 Glitch Freeze -> Self-BONK -> TURBO Warp! */
       .ar-portal-l { animation: arPortalPulse 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 34px 41px; }
       .ar-portal-r { animation: arPortalPulse 1.8s cubic-bezier(0.37, 0, 0.63, 1) -0.9s infinite alternate; transform-origin: 226px 41px; }
       .ar-ring-l { animation: arRingBreath 1.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 34px 41px; }
@@ -79,11 +80,105 @@
       .ar-mote-a { animation: arMoteFloat 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .ar-mote-b { animation: arMoteFloat 2.9s cubic-bezier(0.37, 0, 0.63, 1) -1.2s infinite alternate; }
       .ar-beacon { animation: arBeaconGlow 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .ar-botX { animation: arCyberDashX 3.5s linear infinite; }
-      .ar-botY { animation: arCyberDashY 0.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 58px 42px; }
-      .ar-thruster { animation: arThrusterPulse 0.22s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 40px 56px; }
-      .ar-halo { animation: arHaloBob 1.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 58px 13px; }
 
+      .ar-botX { animation: arCyberDashX 8.5s ease-in-out infinite; }
+      .ar-botY { animation: arCyberDashY 8.5s ease-in-out infinite; transform-origin: 58px 42px; }
+      .ar-thruster { animation: arThrusterPulse 8.5s ease-in-out infinite; transform-origin: 40px 56px; }
+      .ar-halo { animation: arHaloBob 1.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 58px 13px; }
+      .ar-arm-bonk { animation: arArmBonk 8.5s ease-in-out infinite; transform-origin: 69px 44px; }
+
+      /* Face expression swaps */
+      .ar-face-happy { animation: arFaceHappy 8.5s linear infinite; }
+      .ar-face-err { animation: arFaceErr 8.5s linear infinite; opacity: 0; }
+      .ar-face-ok { animation: arFaceOk 8.5s linear infinite; opacity: 0; }
+
+      /* Comic badges and speedlines */
+      .ar-badge-404 { animation: arBadge404 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .ar-badge-bonk { animation: arBadgeBonk 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .ar-badge-turbo { animation: arBadgeTurbo 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .ar-speedlines { animation: arSpeedlines 8.5s ease-out infinite; opacity: 0; }
+
+      @keyframes arCyberDashX {
+        0%      { transform: translateX(-24px); opacity: 0; }
+        6%      { opacity: 1; }
+        /* Beat 1: Surfs cleanly to center */
+        24%     { transform: translateX(68px); }
+        /* Beat 2a: 404 glitch freeze va jitter */
+        30%     { transform: translateX(71px); }
+        34%     { transform: translateX(67px); }
+        38%     { transform: translateX(72px); }
+        44%     { transform: translateX(69px); }
+        /* Beat 2b: Self-BONK va reboot */
+        58%     { transform: translateX(69px); }
+        66%     { transform: translateX(63px); }
+        /* Beat 3: TURBO warp blast into right portal! */
+        90%     { transform: translateX(168px); opacity: 1; }
+        100%    { transform: translateX(174px); opacity: 0; }
+      }
+      @keyframes arCyberDashY {
+        0%      { transform: translateY(-4px) rotate(-3deg); }
+        12%     { transform: translateY(3px) rotate(3deg); }
+        24%     { transform: translateY(-2px) rotate(0deg); }
+        /* Sputter drop on 404 */
+        32%     { transform: translateY(6px) rotate(-10deg); }
+        38%     { transform: translateY(3px) rotate(8deg); }
+        46%     { transform: translateY(6px) rotate(-6deg); }
+        /* BONK jolt */
+        54%     { transform: translateY(1px) rotate(6deg); }
+        /* Reboot va turbo lean forward */
+        64%     { transform: translateY(-4px) rotate(-4deg); }
+        72%     { transform: translateY(-3px) rotate(12deg); }
+        100%    { transform: translateY(-2px) rotate(10deg); }
+      }
+      @keyframes arThrusterPulse {
+        0%, 24%   { transform: scaleX(0.95) scaleY(1); opacity: 0.9; }
+        /* Sputter off during 404 */
+        28%, 54%  { transform: scaleX(0.22) scaleY(0.5); opacity: 0.25; }
+        /* Mega TURBO flame! */
+        66%, 92%  { transform: scaleX(1.75) scaleY(1.25); opacity: 1; }
+        100%      { transform: scaleX(1.1) scaleY(1); opacity: 0.8; }
+      }
+      @keyframes arArmBonk {
+        0%, 46%   { transform: rotate(0deg); }
+        51%       { transform: rotate(-118deg) translate(2px, -6px); }
+        54%       { transform: rotate(-102deg) translate(-1px, -4px); }
+        59%, 100% { transform: rotate(0deg); }
+      }
+      @keyframes arFaceHappy {
+        0%, 25%   { opacity: 1; }
+        26%, 67%  { opacity: 0; }
+        68%, 100% { opacity: 1; }
+      }
+      @keyframes arFaceErr {
+        0%, 25%   { opacity: 0; }
+        26%, 54%  { opacity: 1; }
+        55%, 100% { opacity: 0; }
+      }
+      @keyframes arFaceOk {
+        0%, 54%   { opacity: 0; }
+        55%, 67%  { opacity: 1; }
+        68%, 100% { opacity: 0; }
+      }
+      @keyframes arBadge404 {
+        0%, 26%   { opacity: 0; transform: scale(0.4); }
+        30%, 50%  { opacity: 1; transform: scale(1); }
+        54%, 100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes arBadgeBonk {
+        0%, 49%   { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+        53%       { opacity: 1; transform: scale(1.2) rotate(4deg); }
+        58%, 100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes arBadgeTurbo {
+        0%, 64%   { opacity: 0; transform: scale(0.4); }
+        68%, 80%  { opacity: 1; transform: scale(1.1); }
+        86%, 100% { opacity: 0; transform: scale(0.8); }
+      }
+      @keyframes arSpeedlines {
+        0%, 66%   { opacity: 0; }
+        70%, 88%  { opacity: 0.9; }
+        94%, 100% { opacity: 0; }
+      }
       @keyframes arPortalPulse {
         0% { opacity: 0.68; transform: scale(0.94, 0.96); }
         100% { opacity: 1; transform: scale(1.06, 1.04); }
@@ -99,20 +194,6 @@
       @keyframes arBeaconGlow {
         0% { opacity: 0.35; }
         100% { opacity: 1; }
-      }
-      @keyframes arCyberDashX {
-        0% { transform: translateX(-24px); opacity: 0; }
-        8% { opacity: 1; }
-        92% { opacity: 1; }
-        100% { transform: translateX(168px); opacity: 0; }
-      }
-      @keyframes arCyberDashY {
-        0% { transform: translateY(-5.5px) rotate(-3.5deg); }
-        100% { transform: translateY(5.5px) rotate(3.5deg); }
-      }
-      @keyframes arThrusterPulse {
-        0% { transform: scaleX(0.84) scaleY(0.92); opacity: 0.8; }
-        100% { transform: scaleX(1.18) scaleY(1.08); opacity: 1; }
       }
       @keyframes arHaloBob {
         0% { transform: translateY(0px) scaleX(0.95); }
@@ -159,7 +240,6 @@
       <rect x="148" y="40" width="17" height="31" fill="url(#ar-tower-near)" stroke="#818cf8" stroke-opacity="0.35" stroke-width="0.8"/>
       <rect x="182" y="44" width="16" height="27" fill="url(#ar-tower-near)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="0.8"/>
 
-      <!-- Glowing cyber windows -->
       <g fill="#38bdf8" opacity="0.72">
         <rect x="61" y="46" width="3" height="1.6"/>
         <rect x="67" y="46" width="4" height="1.6"/>
@@ -186,7 +266,6 @@
     <!-- Glowing perspective cyber-grid floor along y=58..71 -->
     <g>
       <rect x="8" y="58" width="244" height="13" fill="url(#ar-grid-fade)" opacity="0.28"/>
-      <!-- Perspective radiating lines -->
       <g stroke="#38bdf8" stroke-width="0.75" opacity="0.45">
         <line x1="130" y1="58" x2="130" y2="71"/>
         <line x1="112" y1="58" x2="96" y2="71"/>
@@ -196,7 +275,6 @@
         <line x1="72" y1="58" x2="28" y2="71"/>
         <line x1="188" y1="58" x2="232" y2="71"/>
       </g>
-      <!-- Horizontal receding grid lines -->
       <line x1="22" y1="61" x2="238" y2="61" stroke="url(#ar-horizon-line)" stroke-width="0.7" opacity="0.45"/>
       <line x1="14" y1="65.5" x2="246" y2="65.5" stroke="url(#ar-horizon-line)" stroke-width="0.9" opacity="0.65"/>
       <line x1="4" y1="70.2" x2="256" y2="70.2" stroke="url(#ar-horizon-line)" stroke-width="1.6"/>
@@ -242,10 +320,17 @@
       </g>
     </g>
 
-    <!-- Minimalist AI Robot surfing magnetic hoverboard between portals -->
+    <!-- Turbo Speedlines during Beat 3 -->
+    <g class="ar-speedlines" stroke="#7dd3fc" stroke-linecap="round">
+      <line x1="74" y1="22" x2="112" y2="22" stroke-width="1.5"/>
+      <line x1="62" y1="36" x2="106" y2="36" stroke-width="1.2" stroke="#c084fc"/>
+      <line x1="80" y1="50" x2="118" y2="50" stroke-width="1.4"/>
+    </g>
+
+    <!-- Minimalist AI Robot surfing magnetic hoverboard -->
     <g class="ar-botX">
       <g class="ar-botY">
-        <!-- Cyan-violet thruster trail behind hoverboard -->
+        <!-- Cyan-violet thruster trail -->
         <g class="ar-thruster">
           <path d="M 38 56 C 24 52, 12 53.5, 4 56 C 12 58.5, 24 60, 38 56 Z" fill="url(#ar-thruster-grad)"/>
           <line x1="36" y1="53.5" x2="16" y2="53.5" stroke="#bae6fd" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
@@ -272,20 +357,57 @@
 
         <!-- Robot Head -->
         <rect x="46" y="19" width="26" height="20" rx="9.5" fill="url(#ar-bot-metal)" stroke="#334155" stroke-width="1.4"/>
-        <!-- Side ear pods -->
         <rect x="43.5" y="25" width="3" height="8" rx="1.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
         <rect x="71.5" y="25" width="3" height="8" rx="1.5" fill="#1e293b" stroke="#818cf8" stroke-width="1"/>
         <!-- Visor Screen -->
         <rect x="50" y="23" width="19" height="12.5" rx="6" fill="url(#ar-bot-screen)" stroke="#38bdf8" stroke-width="1.1"/>
         <path d="M 53.5 25 Q 59.5 23.8 65.5 25" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.35"/>
 
-        <!-- Happy Cyan LED Eyes and Pink Blush -->
-        <path d="M 54.5 29.8 Q 56.5 26.8 58.5 29.8 M 61.5 29.8 Q 63.5 26.8 65.5 29.8" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-        <ellipse cx="53.2" cy="32.2" rx="1.6" ry="0.8" fill="#f472b6" opacity="0.8"/>
-        <ellipse cx="66.2" cy="32.2" rx="1.6" ry="0.8" fill="#f472b6" opacity="0.8"/>
+        <!-- Happy Cyan LED Eyes -->
+        <g class="ar-face-happy">
+          <path d="M 54.5 29.8 Q 56.5 26.8 58.5 29.8 M 61.5 29.8 Q 63.5 26.8 65.5 29.8" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="53.2" cy="32.2" rx="1.6" ry="0.8" fill="#f472b6" opacity="0.8"/>
+          <ellipse cx="66.2" cy="32.2" rx="1.6" ry="0.8" fill="#f472b6" opacity="0.8"/>
+        </g>
 
-        <!-- Forward balancing arm -->
-        <ellipse cx="72" cy="44" rx="3.4" ry="5" transform="rotate(-38 72 44)" fill="url(#ar-bot-metal)" stroke="#334155" stroke-width="1.2"/>
+        <!-- Error 404 X_X Red LED Eyes -->
+        <g class="ar-face-err" stroke="#f43f5e" stroke-width="1.6" stroke-linecap="round">
+          <line x1="54.2" y1="27.2" x2="57.8" y2="30.8"/>
+          <line x1="57.8" y1="27.2" x2="54.2" y2="30.8"/>
+          <line x1="61.2" y1="27.2" x2="64.8" y2="30.8"/>
+          <line x1="64.8" y1="27.2" x2="61.2" y2="30.8"/>
+          <line x1="57" y1="33" x2="62" y2="33" stroke="#fbbf24" stroke-width="1.2"/>
+        </g>
+
+        <!-- Reboot OK Green Check -->
+        <g class="ar-face-ok">
+          <path d="M 55.5 29.5 L 58.5 32.2 L 64.5 26.5" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Forward arm (swings up to self-BONK!) -->
+        <g class="ar-arm-bonk">
+          <ellipse cx="72" cy="44" rx="3.4" ry="5" transform="rotate(-38 72 44)" fill="url(#ar-bot-metal)" stroke="#334155" stroke-width="1.2"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Stage-anchored Comedy SFX Badges -->
+    <g transform="translate(130, 12)">
+      <g class="ar-badge-404">
+        <rect x="-15" y="-7" width="30" height="11" rx="3.5" fill="#1e1b4b" stroke="#f43f5e" stroke-width="1.1"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Consolas, monospace" font-size="7.2" font-weight="900" fill="#fb7185">404!</text>
+      </g>
+    </g>
+    <g transform="translate(152, 16)">
+      <g class="ar-badge-bonk">
+        <rect x="-17" y="-7" width="34" height="11" rx="3.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.1"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="900" fill="#b45309">BONK!</text>
+      </g>
+    </g>
+    <g transform="translate(132, 13)">
+      <g class="ar-badge-turbo">
+        <rect x="-20" y="-7" width="40" height="11" rx="3.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.1"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="900" fill="#7dd3fc">TURBO!</text>
       </g>
     </g>
   </g>

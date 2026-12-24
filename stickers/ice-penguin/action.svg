@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 95" width="260" height="95">
   <defs>
     <clipPath id="pg-clip">
-      <rect x="0" y="0" width="260" height="71"/>
+      <rect x="0" y="0" width="260" height="71" rx="8"/>
     </clipPath>
 
     <!-- Arctic sky and aurora gradients -->
@@ -22,11 +22,6 @@
       <stop offset="30%" stop-color="#a78bfa" stop-opacity="0.45"/>
       <stop offset="65%" stop-color="#34d399" stop-opacity="0.52"/>
       <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="pg-aurora-fade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1"/>
-      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
 
     <!-- Iceberg, glacier floe, and Arctic water gradients -->
@@ -61,28 +56,26 @@
     </linearGradient>
 
     <style>
-      /* Shimmering aurora ribbons */
+      /* 8.5s 3-Beat Comedy Skit: Belly Slide -> Slip va BONK Mini-Snowman -> Catch Arctic Fish -> Slide Off */
       .pg-aur1 { animation: pgAuroraDrift1 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .pg-aur2 { animation: pgAuroraDrift2 4.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .pg-star1 { animation: pgTwinkle 2.1s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .pg-star2 { animation: pgTwinkle 2.8s cubic-bezier(0.37, 0, 0.63, 1) 0.9s infinite alternate; }
 
-      /* Gently bobbing ice floes and water ripples */
       .pg-floe-1 { animation: pgBobIce1 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .pg-floe-2 { animation: pgBobIce2 2.0s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .pg-floe-3 { animation: pgBobIce1 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate-reverse; }
       .pg-ripple { animation: pgRippleShift 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
 
-      /* Falling snowflakes: linear vertical drop + decoupled sine horizontal drift */
       .pg-snow-y1 { animation: pgSnowFall 4.8s linear infinite; }
       .pg-snow-y2 { animation: pgSnowFall 6.2s linear -2.6s infinite; }
       .pg-snow-x1 { animation: pgSnowSway 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .pg-snow-x2 { animation: pgSnowSway 3.1s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate-reverse; }
 
-      /* Penguin: decoupled linear X travel (4.4s = 360px across 3 floes) + smooth sine hop (0.55s alternate = 1.1s period aligned to floe gaps) */
-      .pg-slide-x { animation: pgGlideX 4.4s linear infinite; }
+      /* Penguin 3-beat choreography */
+      .pg-slide-x { animation: pgGlideX 8.5s ease-in-out infinite; }
       .pg-hop-y {
-        animation: pgHopArc 0.55s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation: pgHopArc 8.5s ease-in-out infinite;
         transform-origin: 55px 48px;
       }
       .pg-flipper {
@@ -100,6 +93,92 @@
       .pg-spray-1 { animation: pgSprayFly 0.55s linear infinite; }
       .pg-spray-2 { animation: pgSprayFly 0.55s linear -0.27s infinite; }
 
+      /* Mini-snowman target on Floe 2 */
+      .pg-mini-snow-head {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pgSnowHeadPop 8.5s ease-out infinite;
+      }
+
+      /* Dizzy stars, BONK badge, and Arctic Fish treat */
+      .pg-eye-happy { animation: pgEyeHappy 8.5s linear infinite; }
+      .pg-eye-dizzy { animation: pgEyeDizzy 8.5s linear infinite; opacity: 0; }
+      .pg-bonk { animation: pgBonkPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .pg-dizzy-stars { animation: pgDizzyStars 8.5s linear infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .pg-fish { animation: pgFishJump 8.5s ease-in-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .pg-yum { animation: pgYumPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+      @keyframes pgGlideX {
+        0%      { transform: translateX(-105px); opacity: 0; }
+        5%      { opacity: 1; }
+        /* Beat 1: Slide Floe 1 -> hop onto Floe 2 */
+        22%     { transform: translateX(30px); }
+        /* Beat 2a: Skids too fast and BONKS mini-snowman at x=58! */
+        34%     { transform: translateX(62px); }
+        /* Beat 2b: Rebounds dizzy */
+        40%     { transform: translateX(46px); }
+        54%     { transform: translateX(48px); }
+        /* Beat 2c: Lunges forward to catch jumping Arctic fish */
+        64%     { transform: translateX(74px); }
+        70%     { transform: translateX(80px); }
+        /* Beat 3: Slides smoothly across Floe 3 and off right */
+        94%     { opacity: 1; }
+        100%    { transform: translateX(255px); opacity: 0; }
+      }
+      @keyframes pgHopArc {
+        0%      { transform: translateY(3px) rotate(2deg); }
+        14%     { transform: translateY(-10px) rotate(-8deg); }
+        24%     { transform: translateY(4px) rotate(3deg); }
+        34%     { transform: translateY(3px) rotate(8deg); }
+        /* BONK recoil wobble */
+        38%     { transform: translateY(-7px) rotate(-14deg); }
+        44%     { transform: translateY(4px) rotate(6deg); }
+        52%     { transform: translateY(3px) rotate(-4deg); }
+        /* Happy leap to catch fish */
+        62%     { transform: translateY(-12px) rotate(-10deg); }
+        71%     { transform: translateY(3px) rotate(3deg); }
+        84%     { transform: translateY(-10px) rotate(-7deg); }
+        100%    { transform: translateY(3px) rotate(2deg); }
+      }
+      @keyframes pgSnowHeadPop {
+        0%, 33%   { transform: translate(0px, 0px) rotate(0deg); }
+        38%       { transform: translate(6px, -11px) rotate(32deg); }
+        45%       { transform: translate(3px, -2px) rotate(-12deg); }
+        52%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      }
+      @keyframes pgEyeHappy {
+        0%, 34%   { opacity: 1; }
+        35%, 54%  { opacity: 0; }
+        55%, 100% { opacity: 1; }
+      }
+      @keyframes pgEyeDizzy {
+        0%, 34%   { opacity: 0; }
+        35%, 54%  { opacity: 1; }
+        55%, 100% { opacity: 0; }
+      }
+      @keyframes pgBonkPop {
+        0%, 32%   { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+        36%       { opacity: 1; transform: scale(1.2) rotate(4deg); }
+        44%       { opacity: 1; transform: scale(1) rotate(0deg); }
+        48%, 100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes pgDizzyStars {
+        0%, 35%   { opacity: 0; transform: rotate(0deg); }
+        38%, 53%  { opacity: 1; transform: rotate(180deg); }
+        56%, 100% { opacity: 0; transform: rotate(240deg); }
+      }
+      @keyframes pgFishJump {
+        0%, 54%   { opacity: 0; transform: translate(0px, 16px) rotate(-35deg) scale(0.7); }
+        60%       { opacity: 1; transform: translate(-8px, -6px) rotate(-15deg) scale(1); }
+        65%       { opacity: 1; transform: translate(-18px, 0px) rotate(12deg) scale(0.95); }
+        68%, 100% { opacity: 0; transform: translate(-22px, 4px) scale(0.3); }
+      }
+      @keyframes pgYumPop {
+        0%, 64%   { opacity: 0; transform: translateY(3px) scale(0.5); }
+        68%       { opacity: 1; transform: translateY(-4px) scale(1.1); }
+        76%       { opacity: 1; transform: translateY(-7px) scale(1); }
+        80%, 100% { opacity: 0; transform: translateY(-10px) scale(0.8); }
+      }
       @keyframes pgAuroraDrift1 {
         0% { transform: translate(-10px, 0px) scaleY(1); opacity: 0.72; }
         100% { transform: translate(12px, -3px) scaleY(1.12); opacity: 0.96; }
@@ -114,11 +193,11 @@
       }
       @keyframes pgBobIce1 {
         0% { transform: translateY(0px); }
-        100% { transform: translateY(2.4px); }
+        100% { transform: translateY(2.2px); }
       }
       @keyframes pgBobIce2 {
-        0% { transform: translateY(2px); }
-        100% { transform: translateY(-1.8px); }
+        0% { transform: translateY(1.8px); }
+        100% { transform: translateY(-1.5px); }
       }
       @keyframes pgRippleShift {
         0% { transform: translateX(-6px); }
@@ -131,14 +210,6 @@
       @keyframes pgSnowSway {
         0% { transform: translateX(-5px); }
         100% { transform: translateX(5px); }
-      }
-      @keyframes pgGlideX {
-        0% { transform: translateX(-105px); }
-        100% { transform: translateX(255px); }
-      }
-      @keyframes pgHopArc {
-        0% { transform: translateY(5px) rotate(3deg); }
-        100% { transform: translateY(-13px) rotate(-9deg); }
       }
       @keyframes pgFlapFlipper {
         0% { transform: rotate(-14deg); }
@@ -185,15 +256,12 @@
 
     <!-- LAYERED CRYSTALLINE BACKGROUND ICEBERGS -->
     <g opacity="0.88">
-      <!-- Left distant iceberg cluster -->
       <polygon points="8,66 26,34 38,46 50,24 72,66" fill="url(#pg-ice-far)" stroke="#e0f2fe" stroke-width="0.9"/>
       <polygon points="26,34 33,48 22,66 8,66" fill="#ffffff" opacity="0.55"/>
       <polygon points="50,24 56,48 44,66 36,66" fill="#ffffff" opacity="0.5"/>
-      <!-- Mid distant crystalline peak -->
       <polygon points="104,66 122,36 134,48 148,30 166,66" fill="url(#pg-ice-far)" stroke="#bae6fd" stroke-width="0.85" opacity="0.78"/>
       <polygon points="122,36 129,50 118,66 104,66" fill="#ffffff" opacity="0.45"/>
       <polygon points="148,30 153,49 142,66 134,66" fill="#e0f2fe" opacity="0.5"/>
-      <!-- Right distant iceberg cluster -->
       <polygon points="184,66 202,32 216,46 230,26 252,66" fill="url(#pg-ice-far)" stroke="#e0f2fe" stroke-width="0.9"/>
       <polygon points="202,32 210,48 198,66 184,66" fill="#ffffff" opacity="0.55"/>
       <polygon points="230,26 236,48 224,66 216,66" fill="#ffffff" opacity="0.48"/>
@@ -214,12 +282,22 @@
       <path d="M 2 70 Q 40 72.5 78 70" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
     </g>
 
-    <!-- GLACIER FLOE 2 (CENTER: x=94..166) -->
+    <!-- GLACIER FLOE 2 (CENTER: x=94..166) with Mini-Snowman Bump -->
     <g class="pg-floe-2">
       <polygon points="94,63 104,56 156,56 166,63 161,70 100,70" fill="url(#pg-ice-side)" stroke="#ffffff" stroke-width="1.1"/>
       <polygon points="94,63 104,56 156,56 166,63 154,65 104,65" fill="url(#pg-ice-top)"/>
       <polygon points="112,65 128,65 122,70 108,70" fill="#bae6fd" opacity="0.45"/>
       <path d="M 91 70 Q 130 72.5 169 70" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Cute Mini-Snowman on right edge of Floe 2 -->
+      <circle cx="154" cy="54" r="5.5" fill="#ffffff" stroke="#7dd3fc" stroke-width="1"/>
+      <g transform="translate(154, 46)">
+        <g class="pg-mini-snow-head">
+          <circle cx="0" cy="0" r="4" fill="#ffffff" stroke="#7dd3fc" stroke-width="1"/>
+          <circle cx="-1.5" cy="-0.8" r="0.8" fill="#0f172a"/>
+          <circle cx="1.2" cy="-0.8" r="0.8" fill="#0f172a"/>
+          <polygon points="-2,0.5 -5.5,1.2 -2,1.9" fill="#f97316"/>
+        </g>
+      </g>
     </g>
 
     <!-- GLACIER FLOE 3 (RIGHT: x=184..256) -->
@@ -230,7 +308,16 @@
       <path d="M 182 70 Q 220 72.5 258 70" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
     </g>
 
-    <!-- CHIBI PENGUIN BELLY-SLIDING AND HOPPING ACROSS ICE FLOES -->
+    <!-- Jumping Arctic Fish Treat between Floe 2 and Floe 3 -->
+    <g transform="translate(176, 46)">
+      <g class="pg-fish">
+        <path d="M -7 0 Q -1 -5 6 0 Q -1 5 -7 0 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1"/>
+        <polygon points="5,0 10,-3.5 10,3.5" fill="#38bdf8" stroke="#0369a1" stroke-width="0.9"/>
+        <circle cx="-3.5" cy="-0.8" r="0.9" fill="#0f172a"/>
+      </g>
+    </g>
+
+    <!-- CHIBI PENGUIN 3-BEAT SLIDE, BONK, FISH CATCH -->
     <g class="pg-slide-x">
       <g class="pg-hop-y">
         <!-- Animated snow spray particles behind feet -->
@@ -252,7 +339,6 @@
 
         <!-- Penguin body belly-sliding -->
         <path d="M 21 46 C 28 32, 54 30, 74 37 C 84 40, 90 46, 88 52 C 86 58, 72 60, 52 59 C 34 59, 20 54, 21 46 Z" fill="url(#pg-body)" stroke="#0f172a" stroke-width="1.5"/>
-        <!-- Round white belly -->
         <path d="M 27 51 C 38 47, 58 47, 74 50 C 82 51, 86 54, 84 56 C 78 60, 62 60, 46 59 C 34 59, 26 55, 27 51 Z" fill="#ffffff"/>
 
         <!-- Fluttering red scarf -->
@@ -266,19 +352,47 @@
         <path d="M 65 34 Q 75 31 85 30" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
         <circle cx="69" cy="22" r="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 
-        <!-- Sparkling eyes and rosy cheek -->
-        <ellipse cx="79" cy="42" rx="3.8" ry="4.2" fill="#0f172a"/>
-        <circle cx="80.2" cy="40.6" r="1.5" fill="#ffffff"/>
-        <circle cx="77.8" cy="43.2" r="0.8" fill="#7dd3fc"/>
-        <ellipse cx="75" cy="46.5" rx="2.8" ry="1.5" fill="#fb7185" opacity="0.65"/>
+        <!-- Happy Eyes -->
+        <g class="pg-eye-happy">
+          <ellipse cx="79" cy="42" rx="3.8" ry="4.2" fill="#0f172a"/>
+          <circle cx="80.2" cy="40.6" r="1.5" fill="#ffffff"/>
+          <circle cx="77.8" cy="43.2" r="0.8" fill="#7dd3fc"/>
+        </g>
+        <!-- Dizzy X Eye after BONK -->
+        <g class="pg-eye-dizzy" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round">
+          <line x1="76.5" y1="39.5" x2="81.5" y2="44.5"/>
+          <line x1="81.5" y1="39.5" x2="76.5" y2="44.5"/>
+        </g>
 
-        <!-- Golden beak -->
+        <ellipse cx="75" cy="46.5" rx="2.8" ry="1.5" fill="#fb7185" opacity="0.65"/>
         <path d="M 87 43 C 93 44, 94 47, 87 48 Z" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
 
         <!-- Balancing flipper -->
         <g class="pg-flipper">
           <path d="M 52 46 C 43 52, 35 56, 31 53 C 34 48, 43 43, 52 46 Z" fill="url(#pg-body)" stroke="#0f172a" stroke-width="1.3"/>
         </g>
+
+        <!-- Dizzy Orbiting Stars above head -->
+        <g transform="translate(76, 17)">
+          <g class="pg-dizzy-stars" fill="#fde047" stroke="#b45309" stroke-width="0.5">
+            <path d="M -8 0 L -7 2 L -5 3 L -7 4 L -8 6 L -9 4 L -11 3 L -9 2 Z"/>
+            <path d="M 8 -2 L 9 0 L 11 1 L 9 2 L 8 4 L 7 2 L 5 1 L 7 0 Z"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Stage-anchored BONK! and YUM! Comic Badges -->
+    <g transform="translate(152, 24)">
+      <g class="pg-bonk">
+        <rect x="-18" y="-8" width="36" height="12" rx="4" fill="#fef08a" stroke="#e11d48" stroke-width="1.2"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="900" fill="#be123c">BONK!</text>
+      </g>
+    </g>
+    <g transform="translate(168, 22)">
+      <g class="pg-yum">
+        <rect x="-15" y="-8" width="30" height="11" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.1"/>
+        <text x="0" y="0.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="900" fill="#0369a1">YUM!</text>
       </g>
     </g>
 
