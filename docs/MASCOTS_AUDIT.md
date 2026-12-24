@@ -15,16 +15,16 @@ Theo dõi trạng thái nâng cấp mỹ thuật **Chibi Vector v2** (6 file SVG
 | 9 | `fox-chibi` | Hồ ly chibi | 🟡 Trung bình | ✅ `action.svg` v2 (Multi-Pose) | Kịch bản 8.5s: phóng qua cổng Torii → kết ấn BÙMM! biến thành Ninja Naruto cầm Rasengan xoay → biến lại Hồ Ly chạy đi |
 | 10 | `sakura-bunny` | Thỏ ngọc anh đào | 🟡 Trung bình | ✅ `action.svg` v2 (Multi-Pose) | Kịch bản 8.5s Multi-Pose: nhảy vào đồng hoa → ngồi góc 3/4 ăn Dango 3 màu + móc ly trà nóng ra nhâm nhi `YUM! ♥` rồi nhảy đi |
 | 11 | `ocean-shark` | Cá mập đại dương | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s meme cắn cáp quang: phóng lên lặn xuống cắn cáp quang → bị giật điện `ZAP!!` cháy đen thui bốc khói + mặt buồn bơi đi |
-| 12 | `gangster-pawn` | Chốt gangster | 🟡 Trung bình | ⬜ Chờ | Tinh gọn chất liệu bóng kính & nhịp kịch bản sân khấu ngang |
+| 12 | `gangster-pawn` | Chốt gangster | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s Mafia: Xe đen kính râm ném Chốt trắng `YEET!` rớt bịch tiền `$` → nhặt tiền quay đi → khói cuộn + đôi mắt đỏ rực → Quân Hậu khổng lồ bước ra bắn `BANG!` Xe bay văng, bịch tiền rơi đúng tay Hậu lóe tia sáng kính đen |
 | 13 | `ice-penguin` | Cánh cụt băng tuyết | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: trượt bụng qua tảng băng → trượt lố `BONK!` tông bay đầu người tuyết mini, mắt `X` xoay sao chóng mặt → đớp gọn cá Bắc Cực `YUM!` rồi trượt tiếp |
 | 14 | `ai-robot` | Robot AI tối giản | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: lướt từ cổng Cyan → lỗi giữa không trung `404!` mắt đỏ `X_X` → tự gõ đầu `BONK!` khởi động lại `OK ✓` → bùng siêu phản lực `TURBO!` vào cổng Tím |
 | 15 | `black-cat` | Mèo than | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (phóng qua mái nhà → dừng vờn cuộn len đỏ + sao lóe → nhảy mượt ra ngoài) |
 | 16 | `noel-snowman` | Người tuyết Giáng Sinh | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: tuần lộc làm biếng ngủ gật `Zzz` giữa đường → người tuyết móc cần câu treo củ cà rốt → xe vọt đi Turbo `ZOOM!!` |
 | 17 | `tet-lion` | Kỳ Lân Múa Tết | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: đang nhảy cọc Mai Hoa Thung → pháo hoa lớn nổ `ĐÙNG!` bất ngờ → giật mình `!!` đổ mồ hôi vọt lên chụp Lì Xì |
 | 18 | `code-cat` | Mèo Code dạo | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (lao vào terminal → lượn vợt 3 bug hiện `✓ fixed` → tăng tốc rời khung mượt) |
-| 19 | `pixel-knight` | Pixel Hiệp Sĩ 8-bit | 🟢 Giữ chất 8-bit | ⬜ Chờ | Giữ phong cách pixel sắc nét, làm mượt nhịp nhảy ống nước |
+| 19 | `pixel-knight` | Pixel Hiệp Sĩ 8-bit | 🟢 Giữ chất 8-bit | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s 8-bit: nhảy ống nước → mở rương báu hóa quái Mimic `CHOMP!` → vung kiếm pixel `SLASH!` nổ đồng xu `+100` & `LEVEL UP!` |
 | 20 | `cloud-whale` | Cá Voi Mây | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: lướt êm giữa trời hoàng hôn → hít sâu phồng má → hắt xì `ACHOO!` phun hẳn cầu vồng khổng lồ + sao lấp lánh → ngại ngùng đổ mồ hôi lướt đi |
 | 21 | `halloween-pumpkin` | Bí Ngô Ma Trơi | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: ma con lẻn sau lưng hù `BOO!!` → bí ngô giật mình `EEK!` bay cả mũ phù thủy tung kẹo → ma con cười `HEHE!` chạy trước, bí ngô rượt theo sau |
-| 22 | `midautumn-carp` | Cá Chép Trung Thu | 🟡 Trung bình | ⬜ Chờ | Nâng cấp vảy cá ánh kim & cú vượt Vũ Môn |
-| 23 | `valentine-cupid` | Tiểu Thần Cupid | 🟡 Trung bình | ⬜ Chờ | Nâng cấp cánh lông vũ & mây kẹo bông |
-| 24 | `summer-corgi` | Corgi Mùa Hè | 🟡 Trung bình | ⬜ Chờ | Nâng cấp sóng biển nhiều lớp & tư thế lướt ván |
+| 22 | `midautumn-carp` | Cá Chép Trung Thu | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: phóng vượt Vũ Môn hụt `BONK!` mắt `X` → dây đèn ông sao thả từ mặt trăng kéo vọt qua cổng → mọc râu & sừng rồng ánh kim `LEVEL UP!` |
+| 23 | `valentine-cupid` | Tiểu Thần Cupid | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: bắn tên dội ngược vào mông `OUCH!` → mắt trái tim yêu luôn Chim Bồ Câu đi ngang → Bồ Câu hoảng sợ `HELP!` bay vụt đi, Cupid thả tim rượt theo |
+| 24 | `summer-corgi` | Corgi Mùa Hè | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: lướt ván ngầu → sóng khổng lồ úp `SPLASH!` chỉ còn mông tròn + đuôi ngoe nguẩy lòi lên → trồi lên lắc nước, cua đỏ kẹp tai lướt tiếp |

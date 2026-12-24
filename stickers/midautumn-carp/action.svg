@@ -45,17 +45,14 @@
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="mcaClip">
-      <rect x="0" y="0" width="260" height="71"/>
+      <rect x="0" y="0" width="260" height="71" rx="8"/>
     </clipPath>
     <style>
+      /* 8.5s 3-Beat Skit: Leap fails BONK! on Vu Mon Gate -> Moon drops Star-Lantern Rope rescue -> Pulls over Gate + Golden Dragon Whiskers LEVEL UP! */
       .mca-moon-halo { transform-origin: 216px 22px; animation: mcaHaloPulse 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .mca-cloud1 { animation: mcaCloudDrift1 5.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .mca-cloud2 { animation: mcaCloudDrift2 6.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .mca-star1 { transform-origin: 28px 16px; animation: mcaStarTwinkle 2.0s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .mca-star2 { transform-origin: 86px 12px; animation: mcaStarTwinkle 2.4s cubic-bezier(0.37, 0, 0.63, 1) 0.7s infinite alternate; }
-      .mca-star3 { transform-origin: 172px 15px; animation: mcaStarTwinkle 1.9s cubic-bezier(0.37, 0, 0.63, 1) 1.1s infinite alternate; }
-      .mca-skylantern1 { animation: mcaSkyLanternFloat 3.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .mca-skylantern2 { animation: mcaSkyLanternFloat 4.0s cubic-bezier(0.37, 0, 0.63, 1) 0.9s infinite alternate; }
       .mca-gate-lanternL { transform-origin: 96px 28px; animation: mcaLanternSwing 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .mca-gate-lanternR { transform-origin: 160px 28px; animation: mcaLanternSwing 2.2s cubic-bezier(0.37, 0, 0.63, 1) 0.6s infinite alternate; }
       .mca-wave-back { animation: mcaWaveShift 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
@@ -63,14 +60,88 @@
       .mca-lotus1 { animation: mcaLotusDrift 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .mca-lotus2 { animation: mcaLotusDriftRev 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
 
-      /* Silky 60fps decoupled parabolic Dragon Gate leap */
-      .mca-leapX { animation: mcaLeapX 3.2s linear infinite; }
-      .mca-leapY { animation: mcaLeapY 3.2s infinite; }
-      .mca-leapRot { animation: mcaLeapRot 3.2s linear infinite; }
+      .mca-leapX { animation: mcaLeapX 8.5s ease-in-out infinite; }
+      .mca-leapY { animation: mcaLeapY 8.5s ease-in-out infinite; }
+      .mca-leapRot { animation: mcaLeapRot 8.5s ease-in-out infinite; }
       .mca-tail { transform-origin: 17px 0px; animation: mcaTailWag 0.28s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .mca-splash-in { transform-origin: 214px 64px; animation: mcaSplashTakeoff 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
-      .mca-splash-out { transform-origin: 42px 64px; animation: mcaSplashLand 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; opacity: 0; }
 
+      /* Rescue Rope, BONK, Dizzy, Dragon Glow */
+      .mca-rope { animation: mcaRopeRescue 8.5s ease-in-out infinite; opacity: 0; }
+      .mca-bonk { animation: mcaBonkPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .mca-eye-ok { animation: mcaEyeOk 8.5s linear infinite; }
+      .mca-eye-dizzy { animation: mcaEyeDizzy 8.5s linear infinite; opacity: 0; }
+      .mca-dragon-glow { animation: mcaDragonGlow 8.5s ease-out infinite; opacity: 0; }
+      .mca-lvlup { animation: mcaLvlUp 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+      @keyframes mcaLeapX {
+        0%      { transform: translateX(232px); opacity: 0; }
+        5%      { opacity: 1; }
+        /* Beat 1: Leaps toward Vu Mon Gate -> BONKS right pillar/beam at x=166! */
+        24%     { transform: translateX(164px); }
+        /* Beat 2a: Bounces back dizzy and drops */
+        33%     { transform: translateX(176px); }
+        42%     { transform: translateX(176px); }
+        /* Beat 2b: Star-Lantern Rope pulls Carp up and over the Gate! */
+        58%     { transform: translateX(128px); }
+        /* Beat 3: Dragon-ascended glide to left river */
+        92%     { opacity: 1; }
+        100%    { transform: translateX(26px); opacity: 0; }
+      }
+      @keyframes mcaLeapY {
+        0%      { transform: translateY(68px); }
+        18%     { transform: translateY(34px); }
+        24%     { transform: translateY(36px); }
+        /* Falls after BONK */
+        36%     { transform: translateY(55px); }
+        44%     { transform: translateY(54px); }
+        /* Pulled high over Vu Mon roof! */
+        58%     { transform: translateY(15px); }
+        70%     { transform: translateY(18px); }
+        100%    { transform: translateY(68px); }
+      }
+      @keyframes mcaLeapRot {
+        0%      { transform: rotate(-32deg); }
+        22%     { transform: rotate(-10deg); }
+        /* BONK recoil tilt */
+        27%     { transform: rotate(24deg); }
+        42%     { transform: rotate(12deg); }
+        /* Pulled up smoothly */
+        54%     { transform: rotate(-18deg); }
+        68%     { transform: rotate(0deg); }
+        100%    { transform: rotate(32deg); }
+      }
+      @keyframes mcaRopeRescue {
+        0%, 38%   { opacity: 0; transform: translateY(-32px); }
+        44%       { opacity: 1; transform: translateY(0px); }
+        56%       { opacity: 1; transform: translateY(-30px); }
+        62%, 100% { opacity: 0; transform: translateY(-42px); }
+      }
+      @keyframes mcaBonkPop {
+        0%, 22%   { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+        26%       { opacity: 1; transform: scale(1.2) rotate(4deg); }
+        34%       { opacity: 1; transform: scale(1) rotate(0deg); }
+        38%, 100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes mcaEyeOk {
+        0%, 23%   { opacity: 1; }
+        24%, 43%  { opacity: 0; }
+        44%, 100% { opacity: 1; }
+      }
+      @keyframes mcaEyeDizzy {
+        0%, 23%   { opacity: 0; }
+        24%, 43%  { opacity: 1; }
+        44%, 100% { opacity: 0; }
+      }
+      @keyframes mcaDragonGlow {
+        0%, 56%   { opacity: 0; }
+        62%, 95%  { opacity: 1; }
+        100%      { opacity: 0; }
+      }
+      @keyframes mcaLvlUp {
+        0%, 58%   { opacity: 0; transform: scale(0.4); }
+        64%, 78%  { opacity: 1; transform: scale(1.08); }
+        84%, 100% { opacity: 0; transform: scale(0.8); }
+      }
       @keyframes mcaHaloPulse {
         0% { transform: scale(0.94); opacity: 0.78; }
         100% { transform: scale(1.07); opacity: 1; }
@@ -79,17 +150,9 @@
         0% { transform: translateX(-6px); }
         100% { transform: translateX(10px); }
       }
-      @keyframes mcaCloudDrift2 {
-        0% { transform: translateX(8px); }
-        100% { transform: translateX(-8px); }
-      }
       @keyframes mcaStarTwinkle {
         0% { transform: scale(0.65); opacity: 0.35; }
         100% { transform: scale(1.15); opacity: 1; }
-      }
-      @keyframes mcaSkyLanternFloat {
-        0% { transform: translateY(3px); }
-        100% { transform: translateY(-4px); }
       }
       @keyframes mcaLanternSwing {
         0% { transform: rotate(-7deg); }
@@ -111,56 +174,20 @@
         0% { transform: translate(0px, 0px); }
         100% { transform: translate(9px, -1.5px); }
       }
-      @keyframes mcaLeapX {
-        0%   { transform: translateX(228px); opacity: 0; }
-        7%   { opacity: 1; }
-        92%  { opacity: 1; }
-        100% { transform: translateX(28px); opacity: 0; }
-      }
-      @keyframes mcaLeapY {
-        0% {
-          transform: translateY(68px);
-          animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-        }
-        50% {
-          transform: translateY(15px);
-          animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
-        }
-        100% {
-          transform: translateY(68px);
-        }
-      }
-      @keyframes mcaLeapRot {
-        0%   { transform: rotate(-34deg); }
-        50%  { transform: rotate(0deg); }
-        100% { transform: rotate(34deg); }
-      }
       @keyframes mcaTailWag {
         0%   { transform: rotate(-10deg) scaleX(0.95); }
         100% { transform: rotate(10deg) scaleX(1.04); }
-      }
-      @keyframes mcaSplashTakeoff {
-        0%, 2%   { opacity: 0; transform: scale(0.35) translateY(3px); }
-        10%      { opacity: 0.95; transform: scale(1.08) translateY(-2px); }
-        22%, 100%{ opacity: 0; transform: scale(1.28) translateY(-6px); }
-      }
-      @keyframes mcaSplashLand {
-        0%, 82%  { opacity: 0; transform: scale(0.35) translateY(3px); }
-        90%      { opacity: 0.95; transform: scale(1.08) translateY(-2px); }
-        100%     { opacity: 0; transform: scale(1.28) translateY(-6px); }
       }
     </style>
   </defs>
 
   <g clip-path="url(#mcaClip)">
-    <!-- Moonlit Festival Sky Glow -->
     <rect x="0" y="0" width="260" height="71" fill="url(#mcaSkyGlow)"/>
 
     <!-- Twinkling Festival Stars -->
     <g fill="#fef08a">
       <path class="mca-star1" d="M28 12 L29.2 14.8 L32 16 L29.2 17.2 L28 20 L26.8 17.2 L24 16 L26.8 14.8 Z"/>
       <path class="mca-star2" d="M86 8.5 L87 11 L89.5 12 L87 13 L86 15.5 L85 13 L82.5 12 L85 11 Z"/>
-      <path class="mca-star3" d="M172 11.5 L173 14 L175.5 15 L173 16 L172 18.5 L171 16 L168.5 15 L171 14 Z"/>
     </g>
 
     <!-- Huge Glowing Harvest Moon -->
@@ -169,133 +196,116 @@
       <circle cx="216" cy="22" r="16.5" fill="url(#mcaMoon)"/>
       <circle cx="211" cy="18" r="2.8" fill="#f59e0b" opacity="0.22"/>
       <circle cx="222" cy="25" r="3.4" fill="#f59e0b" opacity="0.18"/>
-      <circle cx="219" cy="15" r="1.7" fill="#ffffff" opacity="0.45"/>
     </g>
 
-    <!-- Drifting Moonlit Clouds -->
     <g class="mca-cloud1" fill="#e0e7ff" opacity="0.24">
       <path d="M14 28 q5 -7 14 -5 q7 -6 16 -1 q9 -3 13 6 Z"/>
       <path d="M192 34 q6 -6 15 -4 q8 -5 16 0 q8 -2 12 4 Z"/>
     </g>
-    <g class="mca-cloud2" fill="#fef3c7" opacity="0.22">
-      <path d="M150 22 q4 -5 11 -3 q6 -5 14 -1 q7 -2 10 4 Z"/>
-    </g>
 
-    <!-- Floating Sky Lanterns -->
-    <g class="mca-skylantern1">
-      <circle cx="48" cy="22" r="9" fill="url(#mcaLanternGlow)" opacity="0.45"/>
-      <path d="M44 17 Q48 14 52 17 L51 25 Q48 27 45 25 Z" fill="#fb923c" stroke="#fef08a" stroke-width="0.9"/>
-      <ellipse cx="48" cy="25" rx="2.2" ry="1" fill="#fef9c3"/>
-    </g>
-    <g class="mca-skylantern2">
-      <circle cx="182" cy="18" r="7.5" fill="url(#mcaLanternGlow)" opacity="0.4"/>
-      <path d="M179 14 Q182 11.5 185 14 L184.2 21 Q182 22.5 179.8 21 Z" fill="#f97316" stroke="#fef08a" stroke-width="0.8"/>
-      <ellipse cx="182" cy="21" rx="1.8" ry="0.8" fill="#fef9c3"/>
-    </g>
-
-    <!-- Ornate Vermilion-Gold Dragon Gate (Vu Mon) sitting on river -->
+    <!-- Ornate Vermilion-Gold Dragon Gate (Vu Mon) -->
     <g>
-      <!-- Pillars va stone bases -->
       <rect x="103" y="25" width="6.5" height="41" rx="1.5" fill="url(#mcaPillar)" stroke="#7f1d1d" stroke-width="0.9"/>
       <rect x="146.5" y="25" width="6.5" height="41" rx="1.5" fill="url(#mcaPillar)" stroke="#7f1d1d" stroke-width="0.9"/>
       <rect x="101.5" y="59" width="9.5" height="5" rx="1.2" fill="#facc15" stroke="#92400e" stroke-width="0.8"/>
       <rect x="145" y="59" width="9.5" height="5" rx="1.2" fill="#facc15" stroke="#92400e" stroke-width="0.8"/>
-
-      <!-- Crossbeam -->
       <rect x="103" y="31" width="50" height="4.5" rx="1" fill="#dc2626" stroke="#fde047" stroke-width="0.9"/>
-
-      <!-- Upper va Lower Upturned Pagoda Roofs -->
       <path d="M90 28 Q128 15 166 28 L161 32.5 Q128 22 95 32.5 Z" fill="url(#mcaRoof)" stroke="#92400e" stroke-width="1.2"/>
       <path d="M100 22 Q128 11 156 22 L152 25.5 Q128 17 104 25.5 Z" fill="url(#mcaRoof)" stroke="#92400e" stroke-width="1.1"/>
       <circle cx="128" cy="14" r="2.6" fill="#fef08a" stroke="#b45309" stroke-width="0.9"/>
-
-      <!-- Center Plaque -->
       <rect x="116" y="23.5" width="24" height="9.5" rx="2" fill="#991b1b" stroke="#fef08a" stroke-width="1.1"/>
       <path d="M122 28.2 L126 26.2 L128 28.2 L130 26.2 L134 28.2" fill="none" stroke="#fde047" stroke-width="1.2" stroke-linecap="round"/>
 
-      <!-- Hanging Glowing Star Lanterns -->
       <g class="mca-gate-lanternL">
         <line x1="96" y1="28" x2="96" y2="35" stroke="#fde047" stroke-width="1"/>
         <circle cx="96" cy="39" r="7.5" fill="url(#mcaLanternGlow)" opacity="0.55"/>
         <polygon points="96,33.5 97.6,37.2 101.5,37.5 98.5,40 99.4,43.8 96,41.7 92.6,43.8 93.5,40 90.5,37.5 94.4,37.2" fill="#ef4444" stroke="#fef08a" stroke-width="0.9"/>
-        <line x1="96" y1="43" x2="96" y2="46.5" stroke="#facc15" stroke-width="1"/>
       </g>
       <g class="mca-gate-lanternR">
         <line x1="160" y1="28" x2="160" y2="35" stroke="#fde047" stroke-width="1"/>
         <circle cx="160" cy="39" r="7.5" fill="url(#mcaLanternGlow)" opacity="0.55"/>
         <polygon points="160,33.5 161.6,37.2 165.5,37.5 162.5,40 163.4,43.8 160,41.7 156.6,43.8 157.5,40 154.5,37.5 158.4,37.2" fill="#ef4444" stroke="#fef08a" stroke-width="0.9"/>
-        <line x1="160" y1="43" x2="160" y2="46.5" stroke="#facc15" stroke-width="1"/>
       </g>
+    </g>
+
+    <!-- Moon Rescue Star-Lantern Rope dropping down to pull Carp! -->
+    <g class="mca-rope">
+      <line x1="176" y1="-10" x2="176" y2="44" stroke="#fde047" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <polygon points="176,38 178.2,42.5 183,43 179.3,46.2 180.5,51 176,48.5 171.5,51 172.7,46.2 169,43 173.8,42.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1"/>
     </g>
 
     <!-- Back Shimmering River Layer -->
     <g class="mca-wave-back">
       <path d="M-10 62 Q28 56 66 62 T142 62 T218 62 T270 62 L270 72 L-10 72 Z" fill="url(#mcaRiverBack)"/>
-      <path d="M188 64 L236 64 M196 67.5 L230 67.5" stroke="#fde047" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
     </g>
 
-    <!-- Golden Water-Splash Arcs va Droplets -->
-    <g class="mca-splash-in" fill="none" stroke-linecap="round">
-      <path d="M208 63 Q202 51 196 55" stroke="#fde047" stroke-width="1.8"/>
-      <path d="M220 63 Q226 50 232 54" stroke="#bae6fd" stroke-width="1.8"/>
-      <circle cx="204" cy="48" r="1.6" fill="#fef08a"/>
-      <circle cx="226" cy="47" r="1.5" fill="#e0f2fe"/>
-      <circle cx="215" cy="45" r="1.3" fill="#fde047"/>
-    </g>
-    <g class="mca-splash-out" fill="none" stroke-linecap="round">
-      <path d="M36 63 Q30 51 24 55" stroke="#bae6fd" stroke-width="1.8"/>
-      <path d="M48 63 Q54 50 60 54" stroke="#fde047" stroke-width="1.8"/>
-      <circle cx="33" cy="48" r="1.5" fill="#e0f2fe"/>
-      <circle cx="53" cy="47" r="1.6" fill="#fef08a"/>
-      <circle cx="43" cy="45" r="1.3" fill="#fde047"/>
-    </g>
-
-    <!-- Leaping Golden Lantern Carp (Decoupled Linear X + Parabolic Y + Tangent Rotation) -->
+    <!-- Leaping Golden Lantern Carp -->
     <g class="mca-leapX">
       <g class="mca-leapY">
         <g class="mca-leapRot">
-          <!-- Swishing Tail Fin -->
+          <!-- Golden Dragon Ascension Aura + Whiskers (activates after crossing Vu Mon!) -->
+          <g class="mca-dragon-glow">
+            <ellipse cx="4" cy="0" rx="22" ry="14" fill="url(#mcaLanternGlow)" opacity="0.5"/>
+            <path d="M -10 -3 Q -20 -11 -26 -4" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M -10 3 Q -19 10 -26 6" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Tiny Golden Dragon Horns -->
+            <path d="M -4 -9 L -7 -15 M 0 -9.5 L -1 -15.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
           <path class="mca-tail" d="M17 0 L32 -9.5 L28 0 L32 9.5 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" stroke-linejoin="round"/>
-          <!-- Dorsal Fin -->
           <path d="M-1 -9.5 Q6 -18 13 -8.5 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.1"/>
-          <!-- Carp Body -->
           <ellipse cx="4" cy="0" rx="16" ry="10.5" fill="url(#mcaCarp)" stroke="#7c2d12" stroke-width="1.5"/>
-          <!-- Golden Scale Shimmer -->
           <path d="M3 -4 Q6 -1 3 2 M9 -4 Q12 -1 9 2 M6 1 Q9 4 6 6.5" fill="none" stroke="#fef08a" stroke-width="1.1" stroke-linecap="round" opacity="0.72"/>
-          <!-- Pectoral Fin -->
           <path d="M2 5 Q8 13 13 8" fill="#fb923c" stroke="#991b1b" stroke-width="1.1" stroke-linecap="round"/>
-          <!-- Eye va Blush -->
-          <circle cx="-5" cy="-2" r="2.3" fill="#1e1b4b"/>
-          <circle cx="-5.7" cy="-2.7" r="0.85" fill="#ffffff"/>
+
+          <!-- Normal Eye -->
+          <g class="mca-eye-ok">
+            <circle cx="-5" cy="-2" r="2.3" fill="#1e1b4b"/>
+            <circle cx="-5.7" cy="-2.7" r="0.85" fill="#ffffff"/>
+          </g>
+          <!-- Dizzy X Eye after BONK -->
+          <g class="mca-eye-dizzy" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round">
+            <line x1="-7" y1="-4" x2="-3" y2="0"/>
+            <line x1="-3" y1="-4" x2="-7" y2="0"/>
+          </g>
+
           <ellipse cx="-2.5" cy="2.5" rx="2.2" ry="1.1" fill="#fb7185" opacity="0.55"/>
-          <!-- Whisker va Glowing Lantern -->
           <path d="M-9 2 Q-16 0 -18.5 -5" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
           <circle cx="-18.5" cy="1.2" r="8.5" fill="url(#mcaLanternGlow)" opacity="0.65"/>
           <circle cx="-18.5" cy="1.2" r="4.5" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.2"/>
-          <circle cx="-19.5" cy="0" r="1.2" fill="#ffffff" opacity="0.9"/>
         </g>
       </g>
     </g>
 
-    <!-- Front River Wave va Floating Lotus Lanterns flush on y=71 -->
+    <!-- Stage-anchored BONK! va LEVEL UP! Badges -->
+    <g transform="translate(154, 21)">
+      <g class="mca-bonk">
+        <rect x="-17" y="-7.5" width="34" height="11.5" rx="4" fill="#fef08a" stroke="#dc2626" stroke-width="1.1"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="900" fill="#b91c1c">BONK!</text>
+      </g>
+    </g>
+    <g transform="translate(82, 14)">
+      <g class="mca-lvlup">
+        <rect x="-24" y="-7" width="48" height="11" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.1"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" font-weight="900" fill="#92400e">LEVEL UP!</text>
+      </g>
+    </g>
+
+    <!-- Front River Wave va Floating Lotus Lanterns -->
     <g class="mca-wave-front">
       <path d="M-10 66 Q24 61 58 66 T126 66 T194 66 T270 66 L270 72 L-10 72 Z" fill="url(#mcaRiverFront)"/>
       <path d="M-10 66 Q24 61 58 66 T126 66 T194 66 T270 66" fill="none" stroke="#fde047" stroke-width="1.4" opacity="0.65"/>
     </g>
-
-    <!-- Floating Lotus Lanterns (Hoa Dang) -->
     <g class="mca-lotus1">
       <circle cx="74" cy="61" r="7" fill="url(#mcaLanternGlow)" opacity="0.45"/>
       <ellipse cx="74" cy="65.5" rx="9" ry="2.6" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.7"/>
       <polygon points="67.5,64.5 74,57.5 80.5,64.5" fill="#f472b6"/>
-      <polygon points="70,65 74,59 78,65" fill="#fbcfe8"/>
       <circle cx="74" cy="62" r="2" fill="#fef08a"/>
     </g>
     <g class="mca-lotus2">
       <circle cx="196" cy="62" r="7" fill="url(#mcaLanternGlow)" opacity="0.45"/>
       <ellipse cx="196" cy="66.2" rx="8.5" ry="2.4" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.7"/>
       <polygon points="190,65.2 196,58.5 202,65.2" fill="#f472b6"/>
-      <polygon points="192.5,65.5 196,60 199.5,65.5" fill="#fbcfe8"/>
       <circle cx="196" cy="63" r="1.9" fill="#fef08a"/>
     </g>
   </g>

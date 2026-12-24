@@ -24,26 +24,110 @@
       <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="vcaClip">
-      <rect x="0" y="0" width="260" height="71"/>
+      <rect x="0" y="0" width="260" height="71" rx="8"/>
     </clipPath>
     <style>
+      /* 8.5s 3-Beat Skit: Cupid shoots arrow -> Boomerangs back OUCH! -> Heart-eyes for passing Dove -> Panicked Dove zips away fast while Cupid chases dropping hearts! */
       .vca-cloud-bg { animation: vcaCloudBackDrift 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .vca-cloud-fg { animation: vcaCloudFrontDrift 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .vca-star1 { transform-origin: 24px 18px; animation: vcaStarTwinkle 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .vca-star2 { transform-origin: 128px 10px; animation: vcaStarTwinkle 2.2s cubic-bezier(0.37, 0, 0.63, 1) 0.5s infinite alternate; }
       .vca-star3 { transform-origin: 214px 16px; animation: vcaStarTwinkle 2.0s cubic-bezier(0.37, 0, 0.63, 1) 1.0s infinite alternate; }
-      .vca-star4 { transform-origin: 242px 30px; animation: vcaStarTwinkle 2.4s cubic-bezier(0.37, 0, 0.63, 1) 0.3s infinite alternate; }
       .vca-letter1 { transform-origin: 112px 48px; animation: vcaLetterBob 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .vca-letter2 { transform-origin: 216px 46px; animation: vcaLetterBobRev 3.0s cubic-bezier(0.37, 0, 0.63, 1) 0.6s infinite alternate; }
       .vca-heart1 { transform-origin: 155px 24px; animation: vcaHeartPulse 2.0s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .vca-heart2 { transform-origin: 84px 18px; animation: vcaHeartPulse 2.3s cubic-bezier(0.37, 0, 0.63, 1) 0.8s infinite alternate; }
 
-      /* Silky 60fps decoupled glide: linear X + sine Y */
-      .vca-flyerX { animation: vcaFlyAcrossX 3.4s linear infinite; }
-      .vca-flyerY { transform-origin: 0px 6px; animation: vcaFlyAcrossY 1.0s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .vca-wing { transform-origin: 8px 6px; animation: vcaWingFlap 0.28s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+      .vca-flyerX { animation: vcaFlyAcrossX 8.5s ease-in-out infinite; }
+      .vca-flyerY { transform-origin: 0px 6px; animation: vcaFlyAcrossY 8.5s ease-in-out infinite; }
+      .vca-wing { transform-origin: 8px 6px; animation: vcaWingFlap 0.24s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .vca-trail { transform-origin: 18px 12px; animation: vcaTrailFlutter 0.45s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
 
+      /* Boomerang Arrow, Cupid Heart Eyes, Panicked Dove */
+      .vca-arrow { animation: vcaArrowBoomerang 8.5s ease-in-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .vca-eye-normal { animation: vcaEyeNormal 8.5s linear infinite; }
+      .vca-eye-love { animation: vcaEyeLove 8.5s linear infinite; opacity: 0; }
+      .vca-ouch { animation: vcaOuchPop 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .vca-dove-x { animation: vcaDoveX 8.5s ease-in-out infinite; opacity: 0; }
+      .vca-dove-wing { transform-origin: 0px 0px; animation: vcaDoveFlap 0.14s ease-in-out infinite alternate; }
+      .vca-dove-calm { animation: vcaDoveCalm 8.5s linear infinite; }
+      .vca-dove-panic { animation: vcaDovePanic 8.5s linear infinite; opacity: 0; }
+      .vca-dove-help { animation: vcaDoveHelp 8.5s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .vca-love-hearts { animation: vcaLoveHearts 8.5s ease-out infinite; opacity: 0; }
+
+      @keyframes vcaFlyAcrossX {
+        0%      { transform: translateX(255px); opacity: 0; }
+        6%      { opacity: 1; }
+        /* Beat 1: Flies to center-right and aims */
+        26%     { transform: translateX(156px); }
+        /* Beat 2: Shoots -> arrow boomerangs OUCH! -> falls in love with Dove */
+        46%     { transform: translateX(156px); }
+        58%     { transform: translateX(148px); }
+        /* Beat 3: Chases panicked Dove off left! */
+        93%     { opacity: 1; }
+        100%    { transform: translateX(-56px); opacity: 0; }
+      }
+      @keyframes vcaFlyAcrossY {
+        0%      { transform: translateY(20px) rotate(-3deg); }
+        26%     { transform: translateY(24px) rotate(0deg); }
+        /* Jump on OUCH! */
+        43%     { transform: translateY(12px) rotate(-14deg); }
+        52%     { transform: translateY(23px) rotate(4deg); }
+        /* Eager chase tilt */
+        64%     { transform: translateY(21px) rotate(-10deg); }
+        84%     { transform: translateY(18px) rotate(-8deg); }
+        100%    { transform: translateY(22px) rotate(-6deg); }
+      }
+      @keyframes vcaArrowBoomerang {
+        0%, 27% { opacity: 0; transform: translate(132px, 32px) rotate(0deg); }
+        31%     { opacity: 1; transform: translate(86px, 24px) rotate(-15deg); }
+        37%     { opacity: 1; transform: translate(106px, 14px) rotate(165deg); }
+        42%     { opacity: 1; transform: translate(164px, 36px) rotate(185deg); }
+        46%, 100%{ opacity: 0; transform: translate(168px, 38px) rotate(185deg); }
+      }
+      @keyframes vcaEyeNormal {
+        0%, 45%   { opacity: 1; }
+        46%, 100% { opacity: 0; }
+      }
+      @keyframes vcaEyeLove {
+        0%, 45%   { opacity: 0; }
+        46%, 100% { opacity: 1; }
+      }
+      @keyframes vcaOuchPop {
+        0%, 40%   { opacity: 0; transform: scale(0.3); }
+        44%       { opacity: 1; transform: scale(1.2); }
+        51%, 100% { opacity: 0; transform: scale(0.7); }
+      }
+      @keyframes vcaDoveX {
+        0%, 38%   { opacity: 0; transform: translate(26px, 30px); }
+        44%       { opacity: 1; transform: translate(88px, 28px); }
+        /* Notices Cupid's heart eyes -> PANICS va zooms away super fast to the left! */
+        56%       { opacity: 1; transform: translate(96px, 26px); }
+        62%       { opacity: 1; transform: translate(82px, 22px); }
+        84%       { opacity: 1; transform: translate(-48px, 18px); }
+        100%      { opacity: 0; transform: translate(-60px, 18px); }
+      }
+      @keyframes vcaDoveFlap {
+        0% { transform: scaleY(1) rotate(-15deg); }
+        100% { transform: scaleY(0.4) rotate(22deg); }
+      }
+      @keyframes vcaDoveCalm {
+        0%, 54%   { opacity: 1; }
+        55%, 100% { opacity: 0; }
+      }
+      @keyframes vcaDovePanic {
+        0%, 54%   { opacity: 0; }
+        55%, 100% { opacity: 1; }
+      }
+      @keyframes vcaDoveHelp {
+        0%, 55%   { opacity: 0; transform: scale(0.4); }
+        59%, 74%  { opacity: 1; transform: scale(1.1); }
+        80%, 100% { opacity: 0; transform: scale(0.8); }
+      }
+      @keyframes vcaLoveHearts {
+        0%, 52%   { opacity: 0; transform: translateY(4px); }
+        60%, 88%  { opacity: 1; transform: translateY(-6px); }
+        95%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
       @keyframes vcaCloudBackDrift {
         0% { transform: translateX(-7px); }
         100% { transform: translateX(7px); }
@@ -68,16 +152,6 @@
         0% { transform: scale(0.86) translateY(2px); opacity: 0.72; }
         100% { transform: scale(1.12) translateY(-2px); opacity: 1; }
       }
-      @keyframes vcaFlyAcrossX {
-        0%   { transform: translateX(250px); opacity: 0; }
-        7%   { opacity: 1; }
-        93%  { opacity: 1; }
-        100% { transform: translateX(-56px); opacity: 0; }
-      }
-      @keyframes vcaFlyAcrossY {
-        0%   { transform: translateY(15px) rotate(-4.5deg); }
-        100% { transform: translateY(30px) rotate(4.5deg); }
-      }
       @keyframes vcaWingFlap {
         0%   { transform: rotate(-12deg) scaleY(1); }
         100% { transform: rotate(16deg) scaleY(0.76); }
@@ -90,7 +164,6 @@
   </defs>
 
   <g clip-path="url(#vcaClip)">
-    <!-- Soft Rose-Gold Twilight Glow -->
     <rect x="0" y="0" width="260" height="71" fill="url(#vcaSkyGlow)"/>
 
     <!-- Glowing Pastel Rainbow Arc -->
@@ -106,10 +179,8 @@
       <path class="vca-star1" d="M24 14 L25.2 16.8 L28 18 L25.2 19.2 L24 22 L22.8 19.2 L20 18 L22.8 16.8 Z"/>
       <path class="vca-star2" d="M128 6.5 L129.1 9 L131.5 10 L129.1 11 L128 13.5 L126.9 11 L124.5 10 L126.9 9 Z"/>
       <path class="vca-star3" d="M214 12 L215.2 14.8 L218 16 L215.2 17.2 L214 20 L212.8 17.2 L210 16 L212.8 14.8 Z"/>
-      <path class="vca-star4" d="M242 27 L243 29.1 L245 30 L243 30.9 L242 33 L241 30.9 L239 30 L241 29.1 Z"/>
     </g>
 
-    <!-- Background Parallax Cotton-Candy Clouds -->
     <g class="vca-cloud-bg" fill="url(#vcaCloudBack)" opacity="0.72">
       <path d="M76 70 q0 -12 16 -12 q9 -11 24 -5 q14 -8 24 4 q13 -1 14 13 Z"/>
       <path d="M140 69 q0 -10 14 -10 q8 -9 22 -4 q12 -6 20 4 q11 0 11 10 Z"/>
@@ -118,13 +189,12 @@
     <!-- Marble va Rose Love Arch -->
     <g>
       <path d="M34 57 L34 34 A14 14 0 0 1 62 34 L62 57" fill="none" stroke="#fff1f2" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M34 57 L34 34 A14 14 0 0 1 62 34 L62 57" fill="none" stroke="#fbcfe8" stroke-width="1.2" stroke-dasharray="3 3"/>
       <circle cx="34" cy="36" r="3.6" fill="#f43f5e" stroke="#fff1f2" stroke-width="0.9"/>
       <circle cx="48" cy="20" r="4.2" fill="#f43f5e" stroke="#fef08a" stroke-width="1"/>
       <circle cx="62" cy="36" r="3.6" fill="#f43f5e" stroke="#fff1f2" stroke-width="0.9"/>
     </g>
 
-    <!-- Floating Love Letters -->
+    <!-- Floating Love Letters va Heart -->
     <g class="vca-letter1">
       <rect x="105" y="43" width="14" height="10" rx="1.8" fill="#fffbeb" stroke="#f472b6" stroke-width="1.1"/>
       <path d="M105.5 43.8 L112 49 L118.5 43.8" fill="none" stroke="#f472b6" stroke-width="1"/>
@@ -135,50 +205,95 @@
       <path d="M209.5 41.8 L215.5 46.6 L221.5 41.8" fill="none" stroke="#f472b6" stroke-width="1"/>
       <circle cx="215.5" cy="46.2" r="1.7" fill="#ec4899"/>
     </g>
-
-    <!-- Glowing Floating Hearts -->
     <g class="vca-heart1">
       <circle cx="155" cy="23" r="12" fill="url(#vcaHeartGlow)"/>
       <path d="M155 32 C145 24, 144 14, 151 14 C153 14, 154 16, 155 18 C156 16, 157 14, 159 14 C166 14, 165 24, 155 32 Z" fill="#f43f5e" stroke="#fff1f2" stroke-width="1.4"/>
     </g>
-    <g class="vca-heart2">
-      <circle cx="84" cy="17" r="11" fill="url(#vcaHeartGlow)"/>
-      <path d="M84 26 C74 18, 73 8, 80 8 C82 8, 83 10, 84 12 C85 10, 86 8, 88 8 C95 8, 94 18, 84 26 Z" fill="#ec4899" stroke="#fff1f2" stroke-width="1.4"/>
+
+    <!-- Boomerang Heart Arrow -->
+    <g class="vca-arrow">
+      <line x1="-10" y1="0" x2="8" y2="0" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M -13 0 L -8 -3 L -9 0 L -8 3 Z" fill="#f43f5e"/>
+      <path d="M 6 -2 L 10 -3 M 6 2 L 10 3" stroke="#fff1f2" stroke-width="1.2" stroke-linecap="round"/>
     </g>
 
-    <!-- Flying Chibi Cupid with Fluttering Heart-Ribbon Trail -->
-    <g class="vca-flyerX">
-      <g class="vca-flyerY">
-        <!-- Fluttering Heart-Ribbon Trail -->
-        <g class="vca-trail">
-          <path d="M16 14 Q28 8 38 14 T58 11" fill="none" stroke="url(#vcaRibbon)" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M18 17 Q30 13 42 18" fill="none" stroke="#fde047" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-          <path d="M36 9 C33 6.5, 33 4, 35 4 C35.6 4, 35.9 4.5, 36 5 C36.1 4.5, 36.4 4, 37 4 C39 4, 39 6.5, 36 9 Z" fill="#fb7185"/>
-          <circle cx="48" cy="14" r="1.4" fill="#fef08a"/>
+    <!-- Innocent White Dove -> PANICS va ZOOMS AWAY FAST! -->
+    <g class="vca-dove-x">
+      <!-- Wing -->
+      <path class="vca-dove-wing" d="M 2 -2 C 8 -14, 16 -10, 12 0 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+      <!-- Dove Body (facing left to flee!) -->
+      <ellipse cx="0" cy="2" rx="10" ry="6.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+      <polygon points="8,1 15,-2 13,4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="-7" cy="-1" r="5.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- Beak -->
+      <polygon points="-12,-1 -16,0.5 -12,2" fill="#f59e0b"/>
+      <!-- Calm Dove Eye -->
+      <g class="vca-dove-calm">
+        <circle cx="-9" cy="-2" r="1.3" fill="#0f172a"/>
+      </g>
+      <!-- ULTRA PANIC DOVE FACE (wide white eye + pinpoint pupil + sweat + speedlines!) -->
+      <g class="vca-dove-panic">
+        <circle cx="-9" cy="-2" r="2.8" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+        <circle cx="-9.3" cy="-2" r="0.8" fill="#0f172a"/>
+        <path d="M -4 -7 Q -6 -4 -4 -2.5 Q -2 -4 -4 -7 Z" fill="#38bdf8"/>
+        <line x1="16" y1="-2" x2="26" y2="-2" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+        <line x1="17" y1="3" x2="29" y2="3" stroke="#bae6fd" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <!-- HELP! Badge -->
+      <g transform="translate(-8, -14)">
+        <g class="vca-dove-help">
+          <rect x="-15" y="-6.5" width="30" height="10" rx="3.5" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+          <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" font-weight="900" fill="#dc2626">HELP!</text>
         </g>
-
-        <!-- Back Wing -->
-        <path class="vca-wing" d="M8 6 C18 -8, 28 -2, 20 8 C26 10, 22 17, 10 12 Z" fill="#ffffff" stroke="#fb7185" stroke-width="1.4"/>
-        <!-- Toga Body -->
-        <ellipse cx="8" cy="14" rx="11" ry="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.4"/>
-        <!-- Golden Halo -->
-        <ellipse cx="-2" cy="-11" rx="8" ry="2.2" fill="none" stroke="#facc15" stroke-width="1.7"/>
-        <!-- Head va Golden Hair -->
-        <circle cx="-2" cy="4" r="11.5" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
-        <path d="M-13 1 C-13 -9, -3 -11, 2 -8 C8 -10, 12 -3, 9 3 C5 -2, -5 -3, -13 1 Z" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
-        <!-- Eye va Rosy Blush -->
-        <circle cx="-6" cy="5" r="2.2" fill="#881337"/>
-        <circle cx="-6.7" cy="4.2" r="0.75" fill="#ffffff"/>
-        <ellipse cx="-3" cy="8" rx="2.5" ry="1.3" fill="#fb7185" opacity="0.72"/>
-        <!-- Golden Bow va Heart Arrow -->
-        <path d="M-14 -4 C-22 2, -22 14, -14 20" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
-        <line x1="-14" y1="-3" x2="-14" y2="19" stroke="#fef08a" stroke-width="0.9" opacity="0.85"/>
-        <line x1="-10" y1="8" x2="-26" y2="8" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M-29 8 L-24.5 5.2 L-25.5 8 L-24.5 10.8 Z" fill="#f43f5e"/>
       </g>
     </g>
 
-    <!-- Foreground Parallax Fluffy Cotton-Candy Clouds flush on y=71 -->
+    <!-- Flying Chibi Cupid -->
+    <g class="vca-flyerX">
+      <g class="vca-flyerY">
+        <g class="vca-trail">
+          <path d="M16 14 Q28 8 38 14 T58 11" fill="none" stroke="url(#vcaRibbon)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18 17 Q30 13 42 18" fill="none" stroke="#fde047" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+        </g>
+        <path class="vca-wing" d="M8 6 C18 -8, 28 -2, 20 8 C26 10, 22 17, 10 12 Z" fill="#ffffff" stroke="#fb7185" stroke-width="1.4"/>
+        <ellipse cx="8" cy="14" rx="11" ry="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.4"/>
+        <ellipse cx="-2" cy="-11" rx="8" ry="2.2" fill="none" stroke="#facc15" stroke-width="1.7"/>
+        <circle cx="-2" cy="4" r="11.5" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+        <path d="M-13 1 C-13 -9, -3 -11, 2 -8 C8 -10, 12 -3, 9 3 C5 -2, -5 -3, -13 1 Z" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
+
+        <!-- Normal Eye -->
+        <g class="vca-eye-normal">
+          <circle cx="-6" cy="5" r="2.2" fill="#881337"/>
+          <circle cx="-6.7" cy="4.2" r="0.75" fill="#ffffff"/>
+        </g>
+        <!-- Heart-Eyes Lovestruck! -->
+        <g class="vca-eye-love">
+          <path d="M -6 8 C -9.5 5.2, -9.5 2.5, -7.2 2.5 C -6.5 2.5, -6.2 3, -6 3.5 C -5.8 3, -5.5 2.5, -4.8 2.5 C -2.5 2.5, -2.5 5.2, -6 8 Z" fill="#f43f5e"/>
+        </g>
+
+        <ellipse cx="-3" cy="8" rx="2.8" ry="1.5" fill="#fb7185" opacity="0.82"/>
+        <!-- Golden Bow -->
+        <path d="M-14 -4 C-22 2, -22 14, -14 20" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="-14" y1="-3" x2="-14" y2="19" stroke="#fef08a" stroke-width="0.9" opacity="0.85"/>
+
+        <!-- Floating Love Hearts while chasing Dove -->
+        <g class="vca-love-hearts" fill="#f43f5e">
+          <text x="-18" y="-6" font-size="8">♥</text>
+          <text x="-28" y="0" font-size="6.5" fill="#ec4899">♥</text>
+          <text x="-8" y="-15" font-size="7" fill="#fb7185">♥</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Stage-anchored OUCH! Badge -->
+    <g transform="translate(178, 17)">
+      <g class="vca-ouch">
+        <rect x="-17" y="-7" width="34" height="11" rx="4" fill="#fef08a" stroke="#f43f5e" stroke-width="1.1"/>
+        <text x="0" y="1" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="900" fill="#be123c">OUCH!</text>
+      </g>
+    </g>
+
+    <!-- Foreground Parallax Fluffy Cotton-Candy Clouds -->
     <g class="vca-cloud-fg" fill="url(#vcaCloudFront)" stroke="#f9a8d4" stroke-width="1.3">
       <path d="M-4 71 q0 -16 19 -16 q9 -14 28 -7 q16 -10 27 5 q16 0 17 18 Z"/>
       <path d="M164 71 q0 -15 19 -15 q9 -14 29 -7 q16 -8 25 6 q15 0 16 16 Z"/>
