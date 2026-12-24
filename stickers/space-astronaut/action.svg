@@ -78,9 +78,17 @@
       .sa-saturn { animation: saPlanetBobA 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 46px 42px; }
       .sa-crescent { animation: saPlanetBobB 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 222px 39px; }
       .sa-moonlet { animation: saMoonDrift 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-      .sa-astroX { animation: saFlightX 3.8s linear infinite; }
-      .sa-astroY { animation: saFlightY 1.0s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 56px 40px; }
-      .sa-flame { animation: saJetPulse 0.18s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; transform-origin: 40px 42px; }
+      /* 3-beat 8.5s Comedy Skit:
+         Beat 1 (0-24%): Flies smoothly past Saturn to center
+         Beat 2 (24-64%): Jetpack sputters va dies ("LOW FUEL" + smoke puff) -> Astronaut BONKS it -> Mega BOOST!!
+         Beat 3 (64-100%): Rockets off to right at hyper speed! */
+      .sa-astroX { animation: saFlightX 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .sa-astroY { animation: saFlightY 8.5s ease-in-out infinite; transform-origin: 56px 40px; }
+      .sa-flame  { animation: saJetCycle 8.5s ease-in-out infinite; transform-origin: 40px 42px; }
+      .sa-sputter { transform-box: fill-box; transform-origin: center; animation: saSputter 8.5s ease-out infinite; opacity: 0; }
+      .sa-lowfuel { animation: saLowFuel 8.5s step-end infinite; opacity: 0; }
+      .sa-bonk    { transform-box: fill-box; transform-origin: center; animation: saBonkPop 8.5s ease-out infinite; opacity: 0; }
+      .sa-boost   { animation: saBoostTxt 8.5s ease-out infinite; opacity: 0; }
 
       @keyframes saTwinkle {
         0% { opacity: 0.32; }
@@ -111,18 +119,43 @@
         100% { transform: translate(5px, 3px); }
       }
       @keyframes saFlightX {
-        0% { transform: translateX(-46px); opacity: 0; }
-        8% { opacity: 1; }
-        92% { opacity: 1; }
-        100% { transform: translateX(196px); opacity: 0; }
+        0%   { transform: translate(-52px, 0px); opacity: 0; }
+        8%   { opacity: 1; }
+        25%  { transform: translate(68px, -2px); opacity: 1; }
+        46%  { transform: translate(74px, 6px); opacity: 1; }
+        58%  { transform: translate(66px, 2px); opacity: 1; }
+        86%  { transform: translate(205px, -10px); opacity: 1; }
+        96%, 100% { transform: translate(236px, -12px); opacity: 0; }
       }
       @keyframes saFlightY {
-        0% { transform: translateY(-8px) rotate(-4.5deg); }
-        100% { transform: translateY(8px) rotate(4.5deg); }
+        0%, 24% { transform: translateY(-2px) rotate(-2deg); }
+        36% { transform: translateY(6px) rotate(18deg); }
+        48% { transform: translateY(4px) rotate(-12deg); }
+        56% { transform: translateY(-3px) rotate(8deg); }
+        68%, 100% { transform: translateY(-5px) rotate(-8deg); }
       }
-      @keyframes saJetPulse {
-        0% { transform: scaleX(0.84) scaleY(0.9); opacity: 0.85; }
-        100% { transform: scaleX(1.2) scaleY(1.1); opacity: 1; }
+      @keyframes saJetCycle {
+        0%, 22% { transform: scaleX(1) scaleY(1); opacity: 0.95; }
+        26%, 53% { transform: scaleX(0.15) scaleY(0.3); opacity: 0; }
+        59%, 92% { transform: scaleX(1.75) scaleY(1.35); opacity: 1; }
+        100% { transform: scaleX(0.8); opacity: 0; }
+      }
+      @keyframes saSputter {
+        0%, 26%, 54%, 100% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+        34%, 46% { opacity: 0.85; transform: translate(-14px, -6px) scale(1.25); }
+      }
+      @keyframes saLowFuel {
+        0%, 27%, 50%, 100% { opacity: 0; }
+        29%, 35%, 41%, 47% { opacity: 1; }
+        32%, 38%, 44% { opacity: 0.2; }
+      }
+      @keyframes saBonkPop {
+        0%, 49%, 60%, 100% { opacity: 0; transform: scale(0.4); }
+        52%, 57% { opacity: 1; transform: scale(1.22); }
+      }
+      @keyframes saBoostTxt {
+        0%, 58%, 82%, 100% { opacity: 0; transform: translateX(0px); }
+        62%, 76% { opacity: 1; transform: translateX(-8px); }
       }
     </style>
   </defs>
@@ -195,6 +228,21 @@
           <circle cx="7" cy="45.5" r="1.2" fill="#fef08a"/>
           <path d="M -2 41 L -0.8 43.2 L 1.4 44.4 L -0.8 45.6 L -2 47.8 L -3.2 45.6 L -5.4 44.4 L -3.2 43.2 Z" fill="#bae6fd" opacity="0.85"/>
         </g>
+
+        <!-- Sputtering Gray Smoke Puff when Jetpack dies -->
+        <g transform="translate(32, 42)">
+          <g class="sa-sputter" fill="#94a3b8">
+            <circle cx="-4" cy="0" r="4.5" opacity="0.75"/>
+            <circle cx="-11" cy="-3" r="3.5" opacity="0.6"/>
+          </g>
+        </g>
+
+        <!-- LOW FUEL Warning, BONK!, and BOOST!! Comic Popups -->
+        <text class="sa-lowfuel" x="64" y="13" font-family="monospace" font-size="6.8" font-weight="900" fill="#ef4444" text-anchor="middle">LOW FUEL!</text>
+        <g transform="translate(48, 22)">
+          <text class="sa-bonk" x="0" y="0" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="900" fill="#fde047" stroke="#b45309" stroke-width="0.5" text-anchor="middle">BONK!</text>
+        </g>
+        <text class="sa-boost" x="26" y="30" font-family="Segoe UI, sans-serif" font-size="8" font-weight="900" fill="#38bdf8" text-anchor="middle">BOOST!!</text>
 
         <!-- Jetpack -->
         <rect x="40" y="29" width="15.5" height="19.5" rx="5" transform="rotate(14 48 39)" fill="#64748b" stroke="#1e293b" stroke-width="1.3"/>

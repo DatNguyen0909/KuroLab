@@ -9,12 +9,12 @@ Theo dõi trạng thái nâng cấp mỹ thuật **Chibi Vector v2** (6 file SVG
 | 3 | `onsen-capybara` | Capybara suối nước nóng | 🔴 Cao | ✅ Đã hoàn tất | Nâng cấp trọn bộ 6 SVG theo **Style Mẫu 1** (nét `#4e2d18`, bồn gỗ Hinoki + quýt yuzu, sân khấu ngang ống tre xả nước 3 nhịp mượt) |
 | 4 | `jade-dragon` | Rồng ngọc | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (lượn ra từ mây ngọc → dừng tụ sáng Minh Châu → bay khuất mượt) + `clipPath y=71` |
 | 5 | `fire-phoenix` | Phượng hoàng lửa | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (bay ra → lơ lửng giữa trời bung vòng lửa Niết Bàn → bay khuất mượt) + `clipPath y=71` |
-| 6 | `space-astronaut` | Phi hành gia thiên hà | 🟡 Trung bình | ⬜ Chờ | Nâng cấp kính mũ phản chiếu & bỏ xoay 360° cứng ở `agTyAstro` |
+| 6 | `space-astronaut` | Phi hành gia thiên hà | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: bay qua Sao Thổ → hết nhiên liệu `LOW FUEL!` bốc khói → đập jetpack `BONK!` → bùng siêu tên lửa `BOOST!!` |
 | 7 | `wise-owl` | Cú thông thái cổ thư | 🟡 Trung bình | ⬜ Chờ | Nâng cấp lông vũ mềm & cảnh núi sương có chiều sâu |
-| 8 | `moon-witch` | Phù thủy ánh trăng | 🟡 Trung bình | ⬜ Chờ | Nâng cấp ánh sáng phép thuật & quỹ đạo cưỡi chổi |
+| 8 | `moon-witch` | Phù thủy ánh trăng | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: chổi bay mất lái → văng mũ phù thủy `WHOA!` → lượn lên chụp lại cực ngầu `NICE! ✨` |
 | 9 | `fox-chibi` | Hồ ly chibi | 🟡 Trung bình | ✅ `action.svg` v2 (Multi-Pose) | Kịch bản 8.5s: phóng qua cổng Torii → kết ấn BÙMM! biến thành Ninja Naruto cầm Rasengan xoay → biến lại Hồ Ly chạy đi |
-| 10 | `sakura-bunny` | Thỏ ngọc anh đào | 🟡 Trung bình | ⬜ Chờ | Nâng cấp độ nảy lò cò mượt & cánh hoa chiều sâu |
-| 11 | `ocean-shark` | Cá mập đại dương | 🟡 Trung bình | ⬜ Chờ | Sửa `agTyShark` bị lật `scaleX(-1)` đột ngột & nâng cấp bọt sóng |
+| 10 | `sakura-bunny` | Thỏ ngọc anh đào | 🟡 Trung bình | ✅ `action.svg` v2 (Multi-Pose) | Kịch bản 8.5s Multi-Pose: nhảy vào đồng hoa → ngồi góc 3/4 ăn xiên bánh Dango 3 màu → mắt trái tim `YUM! ♥` rồi nhảy đi |
+| 11 | `ocean-shark` | Cá mập đại dương | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: vây cá rình mồi cực ngầu → phóng lên bị Vịt Vàng rơi đậu ngay mũi `QUACK!?` → lặn xuống sóng |
 | 12 | `gangster-pawn` | Chốt gangster | 🟡 Trung bình | ⬜ Chờ | Tinh gọn chất liệu bóng kính & nhịp kịch bản sân khấu ngang |
 | 13 | `ice-penguin` | Cánh cụt băng tuyết | 🟡 Trung bình | ⬜ Chờ | Nâng cấp hiệu ứng băng pha lê & đường trượt bụng mềm |
 | 14 | `ai-robot` | Robot AI tối giản | 🟡 Trung bình | ⬜ Chờ | Nâng cấp vật liệu kim loại mờ + hologram mượt |

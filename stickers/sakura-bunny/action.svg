@@ -41,19 +41,29 @@
       <rect x="0" y="0" width="260" height="71"/>
     </clipPath>
     <style>
+      /* Multi-Pose 3-Beat 8.5s Dango Bliss Skit:
+         Beat 1 (0-24%): Cheerful side-profile hop into center sakura meadow (.sb-pose-hop)
+         Beat 2 (24-72%): Swaps to 3/4 sitting bunny (.sb-pose-eat) chomping a 3-color Hanami Dango skewer -> Heart eyes va "YUM!"
+         Beat 3 (72-100%): Swaps back to side-profile hop va bounces happily off! */
       .sbFlyX {
-        animation: sbTravelX 3.6s linear infinite;
+        animation: sbTravelX 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
       }
       .sbHopY {
-        animation: sbBounceHop 0.62s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+        animation: sbBounceHop 8.5s ease-in-out infinite;
       }
+      .sb-pose-hop { animation: sbPoseHop 8.5s step-end infinite; }
+      .sb-pose-eat { animation: sbPoseEat 8.5s step-end infinite; opacity: 0; }
+      .sb-dango    { transform-origin: 18px 46px; animation: sbDangoMunch 8.5s ease-in-out infinite; }
+      .sb-eye-norm { animation: sbEyeNorm 8.5s infinite; }
+      .sb-eye-love { animation: sbEyeLove 8.5s infinite; opacity: 0; }
+      .sb-yum      { transform-box: fill-box; transform-origin: center; animation: sbYumPop 8.5s ease-out infinite; opacity: 0; }
       .sbEarFlop {
         transform-origin: 12px 28px;
-        animation: sbEarSwing 0.31s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation: sbEarSwing 0.34s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
       .sbTailBob {
         transform-origin: -14px 48px;
-        animation: sbTailPop 0.31s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation: sbTailPop 0.34s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
       .sbPetal1 {
         animation: sbPetalDrift1 3.4s linear infinite;
@@ -71,15 +81,32 @@
         animation: sbGentleSway 3.1s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
 
+      @keyframes sbPoseHop { 0%, 73% { opacity: 1; } 24% { opacity: 0; } }
+      @keyframes sbPoseEat { 0%, 73% { opacity: 0; } 24% { opacity: 1; } }
+      @keyframes sbEyeNorm { 0%, 44%, 70%, 100% { opacity: 1; } 45%, 69% { opacity: 0; } }
+      @keyframes sbEyeLove { 0%, 44%, 70%, 100% { opacity: 0; } 45%, 69% { opacity: 1; } }
       @keyframes sbTravelX {
-        0% { transform: translateX(-45px); opacity: 0; }
-        8% { opacity: 1; }
-        92% { opacity: 1; }
-        100% { transform: translateX(305px); opacity: 0; }
+        0%   { transform: translate(-48px, 0px); opacity: 0; }
+        7%   { opacity: 1; }
+        24%  { transform: translate(118px, 0px); opacity: 1; }
+        73%  { transform: translate(118px, 0px); opacity: 1; }
+        92%  { transform: translate(262px, -2px); opacity: 1; }
+        98%, 100% { transform: translate(298px, 0px); opacity: 0; }
       }
       @keyframes sbBounceHop {
-        0%, 100% { transform: translateY(4px) scale(1.05, 0.95); }
-        50% { transform: translateY(-13px) rotate(-5deg) scale(0.96, 1.05); }
+        0%, 24%, 73%, 100% { transform: translateY(3px); }
+        12% { transform: translateY(-11px) rotate(-4deg); }
+        52% { transform: translateY(-2px); }
+        84% { transform: translateY(-12px) rotate(-5deg); }
+      }
+      @keyframes sbDangoMunch {
+        0%, 26%, 70%, 100% { transform: rotate(0deg) translate(0, 0); }
+        34%, 46% { transform: rotate(-18deg) translate(-4px, -4px); }
+        40%, 54% { transform: rotate(-6deg) translate(-1px, -1px); }
+      }
+      @keyframes sbYumPop {
+        0%, 45%, 71%, 100% { opacity: 0; transform: translateY(4px) scale(0.5); }
+        52%, 65% { opacity: 1; transform: translateY(-6px) scale(1.15); }
       }
       @keyframes sbEarSwing {
         0% { transform: rotate(-12deg); }
@@ -205,10 +232,12 @@
       <path d="M 212 18 C 215.5 15.5, 219 18, 216.5 21.5 C 214 23, 210.5 20.5, 212 18 Z" fill="#fce7f3" stroke="#f472b6" stroke-width="0.5"/>
     </g>
 
-    <!-- FOREGROUND MASCOT: Chibi Sakura Bunny hopping cheerfully -->
+    <!-- FOREGROUND MASCOT: Multi-Pose Sakura Bunny (Side-profile hop -> 3/4 sitting eating Hanami Dango -> Hop off!) -->
     <g class="sbFlyX">
       <g class="sbHopY">
-        <!-- Trailing Pink Hearts va Sakura Petals -->
+        <!-- POSE A: Side-Profile Hopping Bunny (Beat 1 va Beat 3) -->
+        <g class="sb-pose-hop">
+        <!-- Trailing Pink Hearts and Sakura Petals -->
         <path d="M -48 51 Q -32 54 -18 49" fill="none" stroke="url(#sbTrail)" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M -34 42 C -36 39.2, -39.2 40.2, -37.2 43.4 L -34 46.5 L -30.8 43.4 C -28.8 40.2, -32 39.2, -34 42 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="0.55"/>
         <ellipse cx="-24" cy="49" rx="3" ry="1.7" transform="rotate(-24 -24 49)" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.45"/>
@@ -256,10 +285,52 @@
         <circle cx="21.7" cy="36.5" r="0.95" fill="#ffffff"/>
         <circle cx="20.3" cy="39.1" r="0.45" fill="#ffffff"/>
 
-        <!-- Rosy Cheek Blush, Pink Nose va Happy Smile -->
+        <!-- Rosy Cheek Blush, Pink Nose and Happy Smile -->
         <ellipse cx="16.8" cy="41.2" rx="2.3" ry="1.2" fill="#fb7185" opacity="0.72"/>
         <polygon points="24.5,39.5 26.3,39.5 25.4,40.8" fill="#fb7185"/>
         <path d="M 22.8 41.8 Q 24.4 43.2 25.6 41.6" fill="none" stroke="#881337" stroke-width="0.95" stroke-linecap="round"/>
+        </g>
+
+        <!-- POSE B: Cute 3/4 Sitting Bunny Eating 3-Color Hanami Dango Skewer (Beat 2!) -->
+        <g class="sb-pose-eat">
+          <circle cx="-8" cy="54" r="5" fill="url(#sbFur)" stroke="#881337" stroke-width="1.2"/>
+          <!-- Sitting Plump Bunny Body -->
+          <path d="M -6 58 C -7 46, 0 41, 8 41 C 16 41, 21 48, 19 58 Q 6 61 -6 58 Z" fill="url(#sbFur)" stroke="#881337" stroke-width="1.25"/>
+          <path d="M 0 43 Q 8 47 16 43" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Tall Cute Bunny Ears -->
+          <path d="M 1 25 C -4 10, 2 6, 6 16 C 7 20, 6 24, 5 26 Z" fill="url(#sbFur)" stroke="#881337" stroke-width="1.2"/>
+          <path d="M 2 24 C -1 14, 2 11, 4.5 18 Z" fill="url(#sbEarIn)"/>
+          <path d="M 11 25 C 12 10, 19 7, 17 17 C 16 21, 15 24, 14 26 Z" fill="url(#sbFur)" stroke="#881337" stroke-width="1.2"/>
+          <path d="M 12.5 24 C 13.5 14, 16.5 12, 15.5 18 Z" fill="url(#sbEarIn)"/>
+          <!-- Round 3/4 Chibi Head -->
+          <ellipse cx="8" cy="34.5" rx="12" ry="10.5" fill="url(#sbFur)" stroke="#881337" stroke-width="1.25"/>
+          <!-- Normal Sparkling Eyes -->
+          <g class="sb-eye-norm">
+            <ellipse cx="3.5" cy="34" rx="2.3" ry="2.8" fill="#4c0519"/>
+            <circle cx="2.9" cy="33" r="0.9" fill="#ffffff"/>
+            <ellipse cx="13" cy="34" rx="2.3" ry="2.8" fill="#4c0519"/>
+            <circle cx="12.4" cy="33" r="0.9" fill="#ffffff"/>
+          </g>
+          <!-- Sparkling Pink Heart Eyes when eating Dango! -->
+          <g class="sb-eye-love" fill="#f43f5e">
+            <path d="M 3.5 32.8 C 2.2 31.2, 0.2 32.2, 1.5 34.4 L 3.5 36.4 L 5.5 34.4 C 6.8 32.2, 4.8 31.2, 3.5 32.8 Z"/>
+            <path d="M 13 32.8 C 11.7 31.2, 9.7 32.2, 11 34.4 L 13 36.4 L 15 34.4 C 16.3 32.2, 14.3 31.2, 13 32.8 Z"/>
+          </g>
+          <ellipse cx="-0.5" cy="37.8" rx="2.2" ry="1.2" fill="#fb7185" opacity="0.78"/>
+          <ellipse cx="16.8" cy="37.8" rx="2.2" ry="1.2" fill="#fb7185" opacity="0.78"/>
+          <path d="M 6.5 38 Q 8.2 39.8 10 38" fill="none" stroke="#881337" stroke-width="1.1" stroke-linecap="round"/>
+          <!-- 3-Color Hanami Dango Skewer (Pink - White - Matcha Green) -->
+          <g class="sb-dango">
+            <line x1="18" y1="52" x2="26" y2="28" stroke="#a16207" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="24.5" cy="32" r="3.8" fill="#f9a8d4" stroke="#be185d" stroke-width="0.9"/>
+            <circle cx="22.3" cy="38.5" r="3.8" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+            <circle cx="20.1" cy="45" r="3.8" fill="#86efac" stroke="#15803d" stroke-width="0.9"/>
+          </g>
+          <!-- YUM! Floating Callout -->
+          <g transform="translate(26, 20)">
+            <text class="sb-yum" x="0" y="0" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="900" fill="#e11d48" text-anchor="middle">YUM! ♥</text>
+          </g>
+        </g>
       </g>
     </g>
   </g>
