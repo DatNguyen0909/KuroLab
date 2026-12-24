@@ -110,6 +110,21 @@ Mỗi khi Antigravity cập nhật phiên bản mới, bộ cài của hãng s�
 
 ---
 
+## ⚡ Cấu hình máy khuyên dùng & Tối ưu Trải nghiệm mượt
+
+KuroLab hỗ trợ 2 chế độ hiệu năng linh hoạt (bật/tắt nhanh bằng phím tắt **`Ctrl + Shift + Z`** hoặc chuột phải vào linh vật → **Zen Mode**):
+
+| Phân khúc máy | CPU / RAM / GPU tối thiểu | Chế độ **Zen Mode TẮT** *(Đầy đủ hiệu ứng)* | Chế độ **Zen Mode BẬT** *(Siêu nhẹ ~0% GPU)* |
+|:---|:---|:---|:---|
+| **Laptop văn phòng nhẹ** | Core i3 / i5 U-series (4 nhân) hoặc Ryzen 3/5 cũ · **8 GB RAM** · GPU tích hợp UHD/Vega | Mật độ hạt: **Thấp (`Low`)** · Tắt Parallax | **Mượt tuyệt đối 60 FPS** (tắt blur, hạt bay, hoạt ảnh thừa, chỉ giữ màu nền & linh vật tĩnh gọn) |
+| **Máy lập trình phổ thông *(Khuyên dùng)*** | Core i5 / i7 (Gen 10+, 6–12 nhân) hoặc Ryzen 5 / Apple M1+ · **16 GB RAM** · Iris Xe / GPU rời | Mật độ hạt: **Vừa (`Medium`)** · Bật Parallax + Ambient Glow (**mượt 60 FPS**) | Cực kỳ tiết kiệm pin & mát máy khi đọc code/diff dài |
+| **Workstation / Gaming** | Core i7/i9 H-series, Ryzen 7/9, Apple M2/M3/M4 · **16–32 GB+ RAM** · GPU rời RTX/RX | Bật tối đa **Cao (`High`)** + Full Parallax + BGM + Đầy đủ hiệu ứng | Tập trung tối đa không phân tâm |
+
+> [!TIP]
+> **Mẹo giữ mượt 60 FPS trên hội thoại dài (50+ tin nhắn):** Khi chuyển tab hoặc thu nhỏ cửa sổ, KuroLab tự động tạm ngủ (`0%` CPU). Nếu đang mở nhiều cửa sổ IDE song song, hãy đặt **Mật độ hạt = Thấp (`Low`)** hoặc bấm **`Ctrl + Shift + Z`** để bật **Zen Mode**.
+
+---
+
 ## 🏗️ Cấu trúc dự án (Kiến trúc MVVM)
 
 ```text
@@ -319,6 +334,18 @@ KuroLab/
 1. Create `stickers/<theme-id>/` containing `idle.svg`, `typing.svg`, `thinking.svg`, `done.svg` (`120×120`), and `action.svg` (`260×95`).
 2. Add `<theme-id>` entries to `src/models/themes.js`, `src/models/backgrounds.js`, `src/models/decor.js`, and its CSS rules in `src/views/styles/mascots.css`.
 3. Run `install.bat` — the bundler automatically embeds the new folder and deploys it into Antigravity!
+
+---
+
+## ⚡ Recommended Specs & Performance Guide
+
+KuroLab supports two performance profiles — toggle anytime with **`Ctrl + Shift + Z`** (or right-click the mascot → **Zen Mode**):
+
+| Machine Tier | Recommended CPU / RAM / GPU | **Zen Mode OFF** *(Full Effects)* | **Zen Mode ON** *(Ultra-Light ~0% GPU)* |
+|:---|:---|:---|:---|
+| **Thin & Light / Office** | Core i3/i5 U-series (4 cores) or older Ryzen 3/5 · **8 GB RAM** · Integrated UHD/Vega | Particle Density: **Low** · Parallax: **OFF** | **Locked 60 FPS** (disables `backdrop-filter`, particles, bubble ornaments & idle CSS loops) |
+| **Mainstream Dev *(Recommended)*** | Core i5/i7 (10th Gen+, 6–12 cores), Ryzen 5, or Apple M1+ · **16 GB RAM** · Iris Xe / dGPU | Particle Density: **Medium** · Parallax + Ambient Glow: **ON** (**smooth 60 FPS**) | Ultra-cool & battery-friendly for long diff/code reviews |
+| **Workstation / Gaming** | Core i7/i9 H-series, Ryzen 7/9, Apple M2/M3/M4 · **16–32 GB+ RAM** · Dedicated RTX/RX | Max **High** particles + Full Parallax + Studio BGM | Zero-distraction focus mode |
 
 ---
 
