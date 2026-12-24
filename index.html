@@ -754,75 +754,99 @@
       100% { opacity: 0; transform: translate(var(--dx, 30px), var(--dy, -260px)) scale(1.15) rotate(var(--rot, 180deg)); }
     }
 
-    /* KuroLab Minimalist Studio Flash Intro — Clean white canvas, bare mascot, masked typography, replays every load */
+    /* KuroLab PRO Studio Flash Intro — Clean white canvas, Horizontal Lockup Slide, Gold Sheen & Curved Curtain Up */
     .kl-splash {
       position: fixed; inset: 0; z-index: 9999; pointer-events: all; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      overflow: hidden; background: #fafafa; color: #09090b;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden; background: radial-gradient(circle at 50% 46%, #ffffff 0%, #f5f5f7 100%);
+      color: #09090b;
+      will-change: transform, border-radius;
+      transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), border-radius 0.72s cubic-bezier(0.76, 0, 0.24, 1);
     }
     .kl-splash.is-leaving {
-      opacity: 0; transform: translateY(-16px); pointer-events: none;
+      transform: translateY(-108%);
+      border-bottom-left-radius: 50% 84px;
+      border-bottom-right-radius: 50% 84px;
+      pointer-events: none;
     }
     .kl-splash.is-done { display: none; }
-    .kl-splash-content {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      padding: 0 24px;
+    .kl-splash-lockup {
+      display: flex; align-items: center; gap: 18px; padding: 0 24px;
+      transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Bare black cat mascot — ultra-crisp contrast on clean white */
+    .kl-splash.is-leaving .kl-splash-lockup {
+      opacity: 0; transform: translateY(-22px) scale(0.96);
+    }
+    /* Bare black cat mascot starts centered then glides left to reveal the big wordmark */
     .kl-splash-mascot {
-      width: 112px; height: 112px; overflow: visible;
-      animation: klCatIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+      width: clamp(78px, 11vw, 110px); height: clamp(78px, 11vw, 110px);
+      flex-shrink: 0; overflow: visible;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.08));
+      animation: klCatSlide 0.92s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    @keyframes klCatIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.88); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes klCatSlide {
+      0%   { opacity: 0; transform: translateX(96px) scale(0.74); }
+      38%  { opacity: 1; transform: translateX(96px) scale(1.04); }
+      52%  { opacity: 1; transform: translateX(96px) scale(1); }
+      100% { opacity: 1; transform: translateX(0px) scale(1); }
     }
-    .kl-m-pupils { animation: klGlance 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
-    .kl-m-tail { transform-origin: 312px 394px; animation: klTailWag 1.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+    .kl-m-pupils { animation: klGlance 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .kl-m-tail { transform-origin: 312px 394px; animation: klTailWag 1.1s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
     @keyframes klGlance {
-      0%, 50%, 100% { transform: translate(0px, 0px); }
-      62%, 82% { transform: translate(-18px, -2px); }
+      0%, 48%, 100% { transform: translate(0px, 0px); }
+      60%, 82% { transform: translate(-18px, -2px); }
     }
     @keyframes klTailWag {
-      from { transform: rotate(-8deg); }
-      to   { transform: rotate(10deg); }
+      from { transform: rotate(-9deg); }
+      to   { transform: rotate(11deg); }
     }
-    /* Clipped baseline mask for crisp studio typography slide-in */
-    .kl-word-mask {
-      overflow: hidden; margin-top: 10px; padding-bottom: 4px;
+    /* Horizontal Unmask Wordmark + Warm Gold Metallic Sheen */
+    .kl-splash-copy {
+      display: flex; flex-direction: column; text-align: left;
+      animation: klWordSlide 0.96s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes klWordSlide {
+      0%, 42% { opacity: 0; transform: translateX(-34px); clip-path: inset(0 100% 0 0); }
+      100%    { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); }
     }
     .kl-splash-title {
-      font-size: clamp(32px, 5vw, 44px); font-weight: 800; line-height: 1.05;
-      letter-spacing: -0.035em; color: #09090b;
-      transform: translateY(112%);
-      animation: klTextSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+      font-size: clamp(44px, 7.2vw, 72px); font-weight: 900; line-height: 0.96;
+      letter-spacing: -0.042em;
+      background: linear-gradient(110deg, #09090b 36%, #f59e0b 50%, #09090b 64%);
+      background-size: 240% 100%; background-position: -120% 0;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: klWordSheen 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
     }
-    .kl-sub-mask { overflow: hidden; margin-top: 4px; }
+    @keyframes klWordSheen {
+      0%   { background-position: -120% 0; }
+      100% { background-position: 220% 0; }
+    }
     .kl-splash-sub {
-      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #71717a;
-      transform: translateY(115%);
-      animation: klTextSlideUp 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
-    }
-    @keyframes klTextSlideUp {
-      from { transform: translateY(115%); }
-      to   { transform: translateY(0%); }
+      margin-top: 8px; font-size: clamp(10.5px, 1.3vw, 12.5px); font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #71717a;
     }
     .kl-splash-line {
-      margin-top: 22px; width: 120px; height: 2px; border-radius: 99px;
+      margin-top: 12px; width: 100%; max-width: 240px; height: 2px; border-radius: 99px;
       background: #e4e4e7; overflow: hidden;
-      opacity: 0; animation: klFadeIn 0.35s ease 0.32s forwards;
     }
-    @keyframes klFadeIn { to { opacity: 1; } }
     .kl-splash-line-fill {
-      width: 0%; height: 100%; border-radius: 99px; background: #09090b;
-      animation: klFillBar 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+      width: 0%; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #09090b, #f59e0b);
+      animation: klFillBar 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
     }
     @keyframes klFillBar {
       0%   { width: 0%; }
-      55%  { width: 68%; }
+      60%  { width: 74%; }
       100% { width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .kl-splash-lockup { gap: 12px; }
+      @keyframes klCatSlide {
+        0%   { opacity: 0; transform: translateX(62px) scale(0.76); }
+        38%  { opacity: 1; transform: translateX(62px) scale(1.03); }
+        52%  { opacity: 1; transform: translateX(62px) scale(1); }
+        100% { opacity: 1; transform: translateX(0px) scale(1); }
+      }
     }
 
     @media (max-width: 860px) {
@@ -944,9 +968,9 @@
   </style>
 </head>
 <body class="ag-theme-active" data-ag-theme="saigon-coffee">
-  <!-- Minimalist Studio Flash Intro (clean white canvas, bare mascot, replays every load/F5) -->
+  <!-- PRO Studio Flash Intro: Horizontal Lockup Slide + Sheen + Curved Curtain Up (replays every load/F5) -->
   <div class="kl-splash" id="kl-splash" aria-hidden="true">
-    <div class="kl-splash-content">
+    <div class="kl-splash-lockup">
       <svg class="kl-splash-mascot" viewBox="60 90 392 350" xmlns="http://www.w3.org/2000/svg" aria-label="KuroLab">
         <path class="kl-m-tail" d="M312,412 C376,416 408,374 394,324 C388,304 366,308 370,328 C376,356 356,386 312,386 Z" fill="#18181b"/>
         <path d="M188,340 C172,388 182,428 248,428 C314,428 326,388 308,340 Z" fill="#18181b"/>
@@ -967,9 +991,11 @@
         </g>
         <circle cx="256" cy="370" r="12" fill="#f59e0b" stroke="#09090b" stroke-width="4"/>
       </svg>
-      <div class="kl-word-mask"><div class="kl-splash-title">KuroLab</div></div>
-      <div class="kl-sub-mask"><div class="kl-splash-sub">24 Companions &middot; 144 SVG &middot; Studio Audio</div></div>
-      <div class="kl-splash-line"><div class="kl-splash-line-fill"></div></div>
+      <div class="kl-splash-copy">
+        <div class="kl-splash-title">KuroLab</div>
+        <div class="kl-splash-sub">24 Companions &middot; 144 SVG &middot; Studio Audio</div>
+        <div class="kl-splash-line"><div class="kl-splash-line-fill"></div></div>
+      </div>
     </div>
   </div>
   <script>
@@ -982,9 +1008,9 @@
         finished = true;
         clearTimeout(t);
         sp.classList.add('is-leaving');
-        setTimeout(function () { sp.classList.add('is-done'); }, 480);
+        setTimeout(function () { sp.classList.add('is-done'); }, 740);
       }
-      var t = setTimeout(closeSplash, 1550);
+      var t = setTimeout(closeSplash, 1780);
       sp.addEventListener('click', closeSplash);
     })();
   </script>
