@@ -47,12 +47,13 @@
     </linearGradient>
 
     <style>
+      /* 3-beat 8s Mai Hoa Thung choreography: Leap across 5 poles -> Pause va pluck Li Xi with victory dance -> Fade out */
       .lion-dancer {
-        animation: maiHoaThungJump 3.0s cubic-bezier(0.32, 0.04, 0.35, 1) infinite;
+        animation: maiHoaThungJump 8s cubic-bezier(0.32, 0.04, 0.35, 1) infinite;
       }
       .lion-cape-wave {
         transform-origin: 24px 18px;
-        animation: capeFlutter 0.38s ease-in-out infinite alternate;
+        animation: capeFlutter 0.42s ease-in-out infinite alternate;
       }
       .lion-leg-front {
         transform-origin: 16px 25px;
@@ -63,12 +64,12 @@
         animation: legTuckR 0.55s ease-in-out infinite alternate;
       }
       .hanging-lixi {
-        transform-origin: 38px 10px;
-        animation: lixiPluck 3.0s ease-in-out infinite;
+        transform-box: fill-box; transform-origin: center top;
+        animation: lixiPluck 8s ease-in-out infinite;
       }
       .confetti-burst {
-        transform-origin: 38px 28px;
-        animation: tetBurst 3.0s ease-out infinite;
+        transform-box: fill-box; transform-origin: center;
+        animation: tetBurst 8s ease-out infinite;
       }
       .lantern-sway {
         transform-origin: 230px 8px;
@@ -76,8 +77,8 @@
       }
 
       /* Lunar New Year Backdrop Animations */
-      .tlBg-fw1 { transform-origin: 94px 18px; animation: tlBgFirework 3.4s cubic-bezier(0.16, 0.84, 0.44, 1) infinite; }
-      .tlBg-fw2 { transform-origin: 176px 16px; animation: tlBgFirework 3.4s cubic-bezier(0.16, 0.84, 0.44, 1) -1.7s infinite; }
+      .tlBg-fw1 { transform-box: fill-box; transform-origin: center; animation: tlBgFirework 3.4s cubic-bezier(0.16, 0.84, 0.44, 1) infinite; }
+      .tlBg-fw2 { transform-box: fill-box; transform-origin: center; animation: tlBgFirework 3.4s cubic-bezier(0.16, 0.84, 0.44, 1) -1.7s infinite; }
       .tlBg-lantern-l1 { transform-origin: 16px 8px; animation: tlBgSwaySmall 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .tlBg-lantern-l2 { transform-origin: 62px 9px; animation: tlBgSwaySmall 2.5s cubic-bezier(0.37, 0, 0.63, 1) -0.8s infinite alternate; }
       .tlBg-lantern-r1 { transform-origin: 194px 8px; animation: tlBgSwaySmall 2.3s cubic-bezier(0.37, 0, 0.63, 1) -0.5s infinite alternate; }
@@ -109,20 +110,23 @@
         100% { transform: translate(14px, 72px) rotate(-200deg); opacity: 0; }
       }
 
-      /* Lion jumps smoothly across the 5 Mai Hoa Thung poles from Right (192px) to Left (28px) to pluck the Lucky Lì Xì, then fades out cleanly (no backward zip-snap!) */
+      /* 8s 3-beat: Leap poles (0-42%) -> Pluck Li Xi va celebratory head-bob dance on final pole (42-84%) -> Fade out */
       @keyframes maiHoaThungJump {
-        0% { transform: translate(196px, 22px) rotate(-5deg); opacity: 0; }
-        5% { transform: translate(192px, 22px) rotate(-5deg); opacity: 1; }
-        15% { transform: translate(166px, 6px) rotate(12deg); opacity: 1; }
-        26% { transform: translate(146px, 18px) rotate(-6deg); opacity: 1; }
-        37% { transform: translate(122px, 3px) rotate(14deg); opacity: 1; }
-        48% { transform: translate(102px, 14px) rotate(-8deg); opacity: 1; }
-        59% { transform: translate(78px, 1px) rotate(15deg); opacity: 1; }
-        70% { transform: translate(56px, 10px) rotate(-12deg); opacity: 1; }
-        80% { transform: translate(32px, 2px) rotate(8deg) scale(1.08); opacity: 1; }
-        88% { transform: translate(26px, 11px) rotate(0deg) scale(1); opacity: 1; }
-        94% { transform: translate(20px, 14px) rotate(-4deg) scale(0.95); opacity: 0; }
-        96%, 100% { transform: translate(196px, 22px) rotate(-5deg); opacity: 0; }
+        0%   { transform: translate(198px, 22px) rotate(-5deg); opacity: 0; }
+        5%   { transform: translate(192px, 22px) rotate(-5deg); opacity: 1; }
+        12%  { transform: translate(166px, 5px) rotate(12deg); opacity: 1; }
+        19%  { transform: translate(146px, 18px) rotate(-6deg); opacity: 1; }
+        26%  { transform: translate(122px, 3px) rotate(14deg); opacity: 1; }
+        32%  { transform: translate(102px, 14px) rotate(-8deg); opacity: 1; }
+        38%  { transform: translate(78px, 1px) rotate(14deg); opacity: 1; }
+        44%  { transform: translate(56px, 10px) rotate(-10deg); opacity: 1; }
+        52%  { transform: translate(31px, 1px) rotate(8deg) scale(1.08); opacity: 1; }
+        59%  { transform: translate(26px, 11px) rotate(-4deg) scale(1); opacity: 1; }
+        67%  { transform: translate(26px, 7px) rotate(8deg) scale(1.04); opacity: 1; }
+        75%  { transform: translate(26px, 11px) rotate(-6deg) scale(1); opacity: 1; }
+        83%  { transform: translate(26px, 9px) rotate(4deg) scale(1); opacity: 1; }
+        93%  { transform: translate(14px, 12px) rotate(-5deg) scale(0.94); opacity: 0; }
+        96%, 100% { transform: translate(198px, 22px) rotate(-5deg); opacity: 0; }
       }
       @keyframes capeFlutter {
         0% { transform: rotate(-7deg) scaleY(0.95); }
@@ -137,15 +141,16 @@
         100% { transform: rotate(-12deg) translateY(-2px); }
       }
       @keyframes lixiPluck {
-        0%, 76% { opacity: 1; transform: rotate(-6deg) scale(1); }
-        82% { opacity: 1; transform: rotate(18deg) scale(1.25); }
-        88%, 96% { opacity: 0; transform: translateY(12px) scale(0.2); }
+        0%, 48% { opacity: 1; transform: rotate(-6deg) scale(1); }
+        53% { opacity: 1; transform: rotate(18deg) scale(1.24); }
+        59%, 94% { opacity: 0; transform: translateY(12px) scale(0.2); }
         100% { opacity: 1; transform: rotate(-6deg) scale(1); }
       }
       @keyframes tetBurst {
-        0%, 78% { opacity: 0; transform: scale(0.3); }
-        85% { opacity: 1; transform: scale(1.25); }
-        95%, 100% { opacity: 0; transform: scale(1.6) translateY(8px); }
+        0%, 50% { opacity: 0; transform: scale(0.3); }
+        57% { opacity: 1; transform: scale(1.22); }
+        76% { opacity: 0.85; transform: scale(1.45) translateY(4px); }
+        88%, 100% { opacity: 0; transform: scale(1.65) translateY(10px); }
       }
       @keyframes swayLantern {
         0% { transform: rotate(-7deg); }
