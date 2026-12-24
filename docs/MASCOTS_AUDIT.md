@@ -11,10 +11,10 @@ Theo dõi trạng thái nâng cấp mỹ thuật **Chibi Vector v2** (6 file SVG
 | 5 | `fire-phoenix` | Phượng hoàng lửa | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Đã nâng cấp sân khấu ngang 8s 3 nhịp (bay ra → lơ lửng giữa trời bung vòng lửa Niết Bàn → bay khuất mượt) + `clipPath y=71` |
 | 6 | `space-astronaut` | Phi hành gia thiên hà | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: bay qua Sao Thổ → hết nhiên liệu `LOW FUEL!` bốc khói → đập jetpack `BONK!` → bùng siêu tên lửa `BOOST!!` |
 | 7 | `wise-owl` | Cú thông thái cổ thư | 🟡 Trung bình | ⬜ Chờ | Nâng cấp lông vũ mềm & cảnh núi sương có chiều sâu |
-| 8 | `moon-witch` | Phù thủy ánh trăng | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: chổi bay mất lái → văng mũ phù thủy `WHOA!` → lượn lên chụp lại cực ngầu `NICE! ✨` |
+| 8 | `moon-witch` | Phù thủy ánh trăng | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Sửa dáng mũ phù thủy nhọn gọn đẹp; kịch bản 8.5s: dơi cản đường → rút đũa phép bắn tia `POOF!` biến dơi thành ếch xanh rơi xuống |
 | 9 | `fox-chibi` | Hồ ly chibi | 🟡 Trung bình | ✅ `action.svg` v2 (Multi-Pose) | Kịch bản 8.5s: phóng qua cổng Torii → kết ấn BÙMM! biến thành Ninja Naruto cầm Rasengan xoay → biến lại Hồ Ly chạy đi |
-| 10 | `sakura-bunny` | Thỏ ngọc anh đào | 🟡 Trung bình | ✅ `action.svg` v2 (Multi-Pose) | Kịch bản 8.5s Multi-Pose: nhảy vào đồng hoa → ngồi góc 3/4 ăn xiên bánh Dango 3 màu → mắt trái tim `YUM! ♥` rồi nhảy đi |
-| 11 | `ocean-shark` | Cá mập đại dương | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s: vây cá rình mồi cực ngầu → phóng lên bị Vịt Vàng rơi đậu ngay mũi `QUACK!?` → lặn xuống sóng |
+| 10 | `sakura-bunny` | Thỏ ngọc anh đào | 🟡 Trung bình | ✅ `action.svg` v2 (Multi-Pose) | Kịch bản 8.5s Multi-Pose: nhảy vào đồng hoa → ngồi góc 3/4 ăn Dango 3 màu + móc ly trà nóng ra nhâm nhi `YUM! ♥` rồi nhảy đi |
+| 11 | `ocean-shark` | Cá mập đại dương | 🟡 Trung bình | ✅ `action.svg` v2 (3 nhịp) | Kịch bản 8.5s meme cắn cáp quang: phóng lên lặn xuống cắn cáp quang → bị giật điện `ZAP!!` cháy đen thui bốc khói + mặt buồn bơi đi |
 | 12 | `gangster-pawn` | Chốt gangster | 🟡 Trung bình | ⬜ Chờ | Tinh gọn chất liệu bóng kính & nhịp kịch bản sân khấu ngang |
 | 13 | `ice-penguin` | Cánh cụt băng tuyết | 🟡 Trung bình | ⬜ Chờ | Nâng cấp hiệu ứng băng pha lê & đường trượt bụng mềm |
 | 14 | `ai-robot` | Robot AI tối giản | 🟡 Trung bình | ⬜ Chờ | Nâng cấp vật liệu kim loại mờ + hologram mượt |

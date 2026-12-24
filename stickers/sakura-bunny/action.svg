@@ -54,6 +54,7 @@
       .sb-pose-hop { animation: sbPoseHop 8.5s step-end infinite; }
       .sb-pose-eat { animation: sbPoseEat 8.5s step-end infinite; opacity: 0; }
       .sb-dango    { transform-origin: 18px 46px; animation: sbDangoMunch 8.5s ease-in-out infinite; }
+      .sb-teacup   { transform-origin: -4px 48px; animation: sbTeaSip 8.5s ease-in-out infinite; opacity: 0; }
       .sb-eye-norm { animation: sbEyeNorm 8.5s infinite; }
       .sb-eye-love { animation: sbEyeLove 8.5s infinite; opacity: 0; }
       .sb-yum      { transform-box: fill-box; transform-origin: center; animation: sbYumPop 8.5s ease-out infinite; opacity: 0; }
@@ -100,9 +101,15 @@
         84% { transform: translateY(-12px) rotate(-5deg); }
       }
       @keyframes sbDangoMunch {
-        0%, 26%, 70%, 100% { transform: rotate(0deg) translate(0, 0); }
-        34%, 46% { transform: rotate(-18deg) translate(-4px, -4px); }
-        40%, 54% { transform: rotate(-6deg) translate(-1px, -1px); }
+        0%, 26%, 54%, 100% { transform: rotate(0deg) translate(0, 0); }
+        34%, 44% { transform: rotate(-18deg) translate(-4px, -4px); }
+        39% { transform: rotate(-6deg) translate(-1px, -1px); }
+      }
+      @keyframes sbTeaSip {
+        0%, 44%, 72%, 100% { opacity: 0; transform: translate(0, 4px) rotate(0deg); }
+        49% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+        55%, 64% { opacity: 1; transform: translate(5px, -8px) rotate(18deg); }
+        69% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
       }
       @keyframes sbYumPop {
         0%, 45%, 71%, 100% { opacity: 0; transform: translateY(4px) scale(0.5); }
@@ -319,6 +326,12 @@
           <ellipse cx="-0.5" cy="37.8" rx="2.2" ry="1.2" fill="#fb7185" opacity="0.78"/>
           <ellipse cx="16.8" cy="37.8" rx="2.2" ry="1.2" fill="#fb7185" opacity="0.78"/>
           <path d="M 6.5 38 Q 8.2 39.8 10 38" fill="none" stroke="#881337" stroke-width="1.1" stroke-linecap="round"/>
+          <!-- Steaming Japanese Green Tea Cup (Yunomi) lifted for a cozy sip after Dango! -->
+          <g class="sb-teacup">
+            <path d="M -11 45 L -2 45 L -3 55 Q -6.5 56.5 -10 55 Z" fill="#fef3c7" stroke="#881337" stroke-width="1"/>
+            <path d="M -10.5 47 Q -6.5 48 -2.5 47" fill="none" stroke="#4ade80" stroke-width="1.6"/>
+            <path d="M -8 43 Q -9 40 -7 38 M -5 43 Q -4 40 -6 38" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+          </g>
           <!-- 3-Color Hanami Dango Skewer (Pink - White - Matcha Green) -->
           <g class="sb-dango">
             <line x1="18" y1="52" x2="26" y2="28" stroke="#a16207" stroke-width="1.6" stroke-linecap="round"/>
