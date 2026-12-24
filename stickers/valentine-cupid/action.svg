@@ -27,7 +27,7 @@
       <rect x="0" y="0" width="260" height="71" rx="8"/>
     </clipPath>
     <style>
-      /* 8.5s 3-Beat Skit: Cupid shoots arrow -> Boomerangs back OUCH! -> Heart-eyes for passing Dove -> Panicked Dove zips away fast while Cupid chases dropping hearts! */
+      /* 8.5s 3-Beat Skit: Cupid aims at Dove -> Arrow misses and loops in a big boomerang arc straight into Cupid's own butt (OUCH!) -> Heart-eyes for Dove -> Panicked Dove zips away fast while Cupid chases dropping hearts! */
       .vca-cloud-bg { animation: vcaCloudBackDrift 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .vca-cloud-fg { animation: vcaCloudFrontDrift 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
       .vca-star1 { transform-origin: 24px 18px; animation: vcaStarTwinkle 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
@@ -78,11 +78,19 @@
         100%    { transform: translateY(22px) rotate(-6deg); }
       }
       @keyframes vcaArrowBoomerang {
-        0%, 27% { opacity: 0; transform: translate(132px, 32px) rotate(0deg); }
-        31%     { opacity: 1; transform: translate(86px, 24px) rotate(-15deg); }
-        37%     { opacity: 1; transform: translate(106px, 14px) rotate(165deg); }
-        42%     { opacity: 1; transform: translate(164px, 36px) rotate(185deg); }
-        46%, 100%{ opacity: 0; transform: translate(168px, 38px) rotate(185deg); }
+        /* Arrow loaded on bow as Cupid aims at Dove, then shoots! */
+        0%, 25% { opacity: 0; transform: translate(136px, 32px) rotate(0deg); }
+        27%     { opacity: 1; transform: translate(136px, 32px) rotate(0deg); }
+        /* Flies straight toward Dove at x=82 */
+        31%     { opacity: 1; transform: translate(96px, 28px) rotate(-14deg); }
+        /* Misses Dove and loops high in a big boomerang U-turn overhead! */
+        35%     { opacity: 1; transform: translate(118px, 8px) rotate(135deg); }
+        39%     { opacity: 1; transform: translate(184px, 14px) rotate(225deg); }
+        /* Curves straight back and sticks right into Cupid's butt! */
+        43%     { opacity: 1; transform: translate(172px, 38px) rotate(185deg); }
+        /* Stays stuck in Cupid's butt as Cupid jumps up OUCH! */
+        48%     { opacity: 1; transform: translate(172px, 28px) rotate(178deg); }
+        52%, 100%{ opacity: 0; transform: translate(172px, 28px) rotate(178deg); }
       }
       @keyframes vcaEyeNormal {
         0%, 45%   { opacity: 1; }
@@ -98,12 +106,16 @@
         51%, 100% { opacity: 0; transform: scale(0.7); }
       }
       @keyframes vcaDoveX {
-        0%, 38%   { opacity: 0; transform: translate(26px, 30px); }
-        44%       { opacity: 1; transform: translate(88px, 28px); }
-        /* Notices Cupid's heart eyes -> PANICS va zooms away super fast to the left! */
-        56%       { opacity: 1; transform: translate(96px, 26px); }
-        62%       { opacity: 1; transform: translate(82px, 22px); }
-        84%       { opacity: 1; transform: translate(-48px, 18px); }
+        /* Dove enters early in Beat 1 so Cupid clearly aims at it! */
+        0%        { opacity: 0; transform: translate(34px, 30px); }
+        8%        { opacity: 1; transform: translate(66px, 29px); }
+        26%       { opacity: 1; transform: translate(82px, 28px); }
+        /* Casually bobs as arrow zooms over its head */
+        38%       { opacity: 1; transform: translate(86px, 31px); }
+        52%       { opacity: 1; transform: translate(90px, 27px); }
+        /* Notices Cupid's heart eyes -> PANICS and zooms away super fast to the left! */
+        58%       { opacity: 1; transform: translate(82px, 23px); }
+        82%       { opacity: 1; transform: translate(-48px, 18px); }
         100%      { opacity: 0; transform: translate(-60px, 18px); }
       }
       @keyframes vcaDoveFlap {
