@@ -17,16 +17,25 @@
   inset: 0 !important;
   z-index: 0 !important;
   pointer-events: none !important;
+  contain: strict !important;
   transition: background 0.35s ease, transform 0.25s ease-out !important;
 }
 
 body.ag-parallax-on #ag-custom-bg {
-  transform: translate3d(calc(var(--ag-px, 0px) * 0.45), calc(var(--ag-py, 0px) * 0.45), 0) scale(1.02) !important;
+  transform: scale(1.04);
+  transition: background 0.35s ease, transform 0.24s ease-out !important;
+  will-change: transform !important;
 }
 
-body.ag-parallax-on #ag-custom-decor {
-  transform: translate3d(var(--ag-px, 0px), var(--ag-py, 0px), 0) !important;
+body.ag-parallax-on #ag-ambient-glow {
+  transform: scale(1.05);
+  transition: transform 0.28s ease-out !important;
+  will-change: transform !important;
+}
+
+body.ag-parallax-on #ag-custom-decor .ag-art-layer {
   transition: transform 0.22s ease-out !important;
+  will-change: transform !important;
 }
 
 #ag-ambient-glow {
@@ -34,13 +43,15 @@ body.ag-parallax-on #ag-custom-decor {
   inset: 0 !important;
   z-index: 0 !important;
   pointer-events: none !important;
+  contain: strict !important;
   background:
-    radial-gradient(ellipse 52% 46% at 54% 46%, var(--ag-theme-accent, #10b981) 0%, transparent 72%),
-    radial-gradient(ellipse 40% 36% at 28% 72%, var(--ag-theme-bubble-border, rgba(16, 185, 129, 0.4)) 0%, transparent 76%) !important;
-  opacity: 0.14 !important;
+    radial-gradient(ellipse 56% 48% at 72% 24%, var(--ag-theme-accent, #10b981) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 42% at 24% 66%, var(--ag-theme-bubble-border, rgba(16, 185, 129, 0.45)) 0%, transparent 74%),
+    radial-gradient(ellipse 32% 28% at 52% 42%, rgba(255, 255, 255, 0.08) 0%, transparent 70%) !important;
+  opacity: 0.22 !important;
 }
 body.ag-light-mode #ag-ambient-glow {
-  opacity: 0.08 !important;
+  opacity: 0.11 !important;
 }
 
 #ag-time-tint {
@@ -48,6 +59,7 @@ body.ag-light-mode #ag-ambient-glow {
   inset: 0 !important;
   z-index: 0 !important;
   pointer-events: none !important;
+  contain: strict !important;
   transition: background 1.2s ease, opacity 1.2s ease !important;
 }
 #ag-time-tint.ag-tod-morning {
@@ -89,7 +101,7 @@ body.ag-theme-active #root {
   background-color: transparent !important;
 }
 
-/* Force transparency on container layers in chat & navigation */
+/* Force transparency on container layers in chat, navigation & titlebar/window controls */
 body.ag-theme-active,
 body.ag-theme-active [class*="workbench"],
 body.ag-theme-active [class*="layout"],
@@ -97,20 +109,98 @@ body.ag-theme-active [class*="conversation"],
 body.ag-theme-active [class*="chat"],
 body.ag-theme-active [class*="message-list"],
 body.ag-theme-active main,
-body.ag-theme-active section {
+body.ag-theme-active section,
+body.ag-theme-active header,
+body.ag-theme-active [role="banner"],
+body.ag-theme-active [class*="titlebar"],
+body.ag-theme-active [class*="title-bar"],
+body.ag-theme-active [class*="topbar"],
+body.ag-theme-active [class*="top-bar"],
+body.ag-theme-active [class*="window-controls"],
+body.ag-theme-active [class*="windowControls"],
+body.ag-theme-active [class*="caption-buttons"] {
   background-color: transparent !important;
   --background: transparent !important;
 }
 
-/* Left Sidebar: seamless frosted glassmorphism matching custom background */
+/* Eliminate solid black box behind top-right window controls & panel toggle button */
+body.ag-theme-active header > div,
+body.ag-theme-active header button,
+body.ag-theme-active [role="banner"] > div,
+body.ag-theme-active [role="banner"] button,
+body.ag-theme-active [class*="titlebar"] > div,
+body.ag-theme-active [class*="titlebar"] button,
+body.ag-theme-active [class*="title-bar"] > div,
+body.ag-theme-active [class*="title-bar"] button,
+body.ag-theme-active [class*="window-controls"] > div,
+body.ag-theme-active [class*="window-controls"] button,
+body.ag-theme-active [class*="windowControls"] > div,
+body.ag-theme-active [class*="windowControls"] button,
+body.ag-theme-active *:has(> button[aria-label*="Minimize"]),
+body.ag-theme-active *:has(> button[aria-label*="Minimize"]) > button,
+body.ag-theme-active *:has(> button[aria-label*="Maximize"]),
+body.ag-theme-active *:has(> button[aria-label*="Maximize"]) > button,
+body.ag-theme-active *:has(> [class*="window-controls"]),
+body.ag-theme-active *:has(> [class*="windowControls"]),
+body.ag-theme-active button[aria-label*="Minimize"],
+body.ag-theme-active button[aria-label*="Maximize"],
+body.ag-theme-active button[aria-label*="Restore"],
+body.ag-theme-active header button[aria-label*="Close"],
+body.ag-theme-active [class*="titlebar"] button[aria-label*="Close"],
+body.ag-theme-active [class*="window-controls"] button[aria-label*="Close"],
+body.ag-theme-active [class*="windowControls"] button[aria-label*="Close"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body.ag-theme-active header button:hover,
+body.ag-theme-active [role="banner"] button:hover,
+body.ag-theme-active [class*="titlebar"] button:hover,
+body.ag-theme-active [class*="title-bar"] button:hover,
+body.ag-theme-active [class*="window-controls"] button:hover,
+body.ag-theme-active [class*="windowControls"] button:hover,
+body.ag-theme-active *:has(> button[aria-label*="Minimize"]) > button:hover {
+  background-color: rgba(255, 255, 255, 0.11) !important;
+}
+body.ag-theme-active.ag-light-mode header button:hover,
+body.ag-theme-active.ag-light-mode [role="banner"] button:hover,
+body.ag-theme-active.ag-light-mode [class*="titlebar"] button:hover,
+body.ag-theme-active.ag-light-mode [class*="title-bar"] button:hover,
+body.ag-theme-active.ag-light-mode [class*="window-controls"] button:hover,
+body.ag-theme-active.ag-light-mode [class*="windowControls"] button:hover {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+body.ag-theme-active [class*="window-controls"] button[aria-label*="Close"]:hover,
+body.ag-theme-active [class*="windowControls"] button[aria-label*="Close"]:hover,
+body.ag-theme-active *:has(> button[aria-label*="Minimize"]) > button[aria-label*="Close"]:hover {
+  background-color: rgba(232, 17, 35, 0.85) !important;
+  color: #ffffff !important;
+}
+
+body.ag-theme-active .ag-titlebar-clear {
+  background-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.ag-theme-active button.ag-titlebar-clear:hover,
+body.ag-theme-active [role="button"].ag-titlebar-clear:hover {
+  background-color: rgba(255, 255, 255, 0.11) !important;
+}
+body.ag-theme-active.ag-light-mode button.ag-titlebar-clear:hover,
+body.ag-theme-active.ag-light-mode [role="button"].ag-titlebar-clear:hover {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Left Sidebar: lightweight frosted glassmorphism matching custom background */
 body.ag-theme-active nav,
 body.ag-theme-active aside,
 body.ag-theme-active [class*="sidebar"] {
   background-color: var(--ag-theme-panel, rgba(18, 14, 16, 0.42)) !important;
-  backdrop-filter: blur(20px) saturate(1.18) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.18) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03), 4px 0 28px rgba(0, 0, 0, 0.18) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03), 4px 0 20px rgba(0, 0, 0, 0.16) !important;
   transition: background-color 0.3s ease !important;
 }
 body.ag-theme-active nav button,
@@ -158,12 +248,30 @@ body.ag-theme-active.ag-light-mode [class*="sidebar"] [role="button"]:hover {
   background-color: rgba(15, 23, 42, 0.06) !important;
 }
 
-/* Zen / Focus Mode: calm visuals for deep reading & diff review */
+/* Zen / Focus Mode: ultra-lightweight (~0% GPU/CPU overhead) for deep reading & low-spec machines */
+body.ag-theme-active.ag-zen-mode #ag-custom-bg {
+  transform: none !important;
+  will-change: auto !important;
+}
+body.ag-theme-active.ag-zen-mode nav,
+body.ag-theme-active.ag-zen-mode aside,
+body.ag-theme-active.ag-zen-mode [class*="sidebar"],
+body.ag-theme-active.ag-zen-mode .ag-custom-input-wrapper {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 body.ag-theme-active.ag-zen-mode .ag-custom-user-bubble {
   animation: none !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+body.ag-theme-active.ag-zen-mode .ag-bubble-sticker,
+body.ag-theme-active.ag-zen-mode .ag-input-sticker {
+  animation: none !important;
+  filter: none !important;
 }
 body.ag-theme-active.ag-zen-mode .ag-custom-user-bubble::before,
+body.ag-theme-active.ag-zen-mode .ag-bubble-frame,
+body.ag-theme-active.ag-zen-mode .ag-bubble-fx,
 body.ag-theme-active.ag-zen-mode .ag-sparkle {
   display: none !important;
 }
@@ -194,23 +302,23 @@ body.ag-theme-active a {
   color: var(--ag-theme-accent, #e06030) !important;
 }
 
-/* 2. User Chat Bubble Styling - Single Bubble Only, Crisp Border & Text (GPU-friendly: no continuous box-shadow/backdrop repaint) */
+/* 2. User Chat Bubble Styling - Single Bubble Only, Refined Hairline Border & Crisp Text */
 body.ag-theme-active .ag-custom-user-bubble {
   position: relative !important;
   overflow: visible !important;
   background: var(--ag-theme-bubble-bg, rgba(48, 22, 20, 0.95)) !important;
-  border: 1.5px solid var(--ag-theme-bubble-border, rgba(225, 105, 65, 0.65)) !important;
+  border: 1px solid var(--ag-theme-bubble-border, rgba(225, 105, 65, 0.45)) !important;
   color: var(--ag-theme-bubble-text, #fff5eb) !important;
-  border-radius: 18px 18px 4px 18px !important;
+  border-radius: 16px 16px 4px 16px !important;
   padding: 12px 18px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 12px var(--ag-theme-bubble-border, rgba(220, 100, 60, 0.28));
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   margin-top: 34px !important;
   margin-bottom: 6px !important;
   transition: transform 0.2s ease, border-color 0.2s ease !important;
 }
 
 /* Prevent any child element inside the user bubble from creating a second inner bubble */
-body.ag-theme-active .ag-custom-user-bubble *:not(.ag-bubble-sticker):not(.ag-bubble-sticker-action):not(.ag-sparkle):not(.ag-burst-p) {
+body.ag-theme-active .ag-custom-user-bubble *:not(.ag-bubble-sticker):not(.ag-bubble-sticker-action):not(.ag-burst-p):not(.ag-bubble-frame):not(.ag-frame-orn):not(.ag-frame-mote) {
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
@@ -219,6 +327,69 @@ body.ag-theme-active .ag-custom-user-bubble *:not(.ag-bubble-sticker):not(.ag-bu
   -webkit-text-fill-color: var(--ag-theme-bubble-text, #fff5eb) !important;
   visibility: visible !important;
   opacity: 1 !important;
+}
+
+/* ========================================================
+   BESPOKE HANDCRAFTED BUBBLE FRAME ORNAMENTS (24 UNIQUE THEMES)
+   ======================================================== */
+body.ag-theme-active .ag-custom-user-bubble > .ag-bubble-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+  overflow: visible !important;
+}
+
+body.ag-theme-active .ag-custom-user-bubble .ag-frame-orn {
+  position: absolute !important;
+  pointer-events: none !important;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transform: rotate(var(--r, 0deg));
+}
+
+body.ag-theme-active .ag-custom-user-bubble .ag-frame-mote {
+  position: absolute !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+}
+
+body.ag-theme-active.ag-zen-mode .ag-bubble-frame {
+  display: none !important;
+}
+
+@keyframes agOrnBreathe {
+  0%, 100% { opacity: 0.78; transform: rotate(var(--r, 0deg)) translate3d(0, 0, 0); }
+  50% { opacity: 1; transform: rotate(var(--r, 0deg)) translate3d(0, -2px, 0); }
+}
+@keyframes agOrnSway {
+  0%, 100% { transform: rotate(calc(var(--r, 0deg) - 2.5deg)); opacity: 0.85; }
+  50% { transform: rotate(calc(var(--r, 0deg) + 2.5deg)); opacity: 1; }
+}
+@keyframes agOrnSteam {
+  0% { opacity: 0; transform: rotate(var(--r, 0deg)) translate3d(0, 4px, 0) scaleY(0.88); }
+  45% { opacity: 0.85; }
+  100% { opacity: 0; transform: rotate(var(--r, 0deg)) translate3d(2px, -9px, 0) scaleY(1.08); }
+}
+@keyframes agOrnBlink {
+  0%, 49% { opacity: 0.9; }
+  50%, 100% { opacity: 0.2; }
+}
+@keyframes agMoteRise {
+  0% { opacity: 0; transform: translate3d(0, 2px, 0) scale(0.7); }
+  40% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(3px, -16px, 0) scale(1.1); }
+}
+@keyframes agMoteDrift {
+  0% { opacity: 0; transform: translate3d(-4px, -6px, 0) scale(0.8); }
+  45% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate3d(6px, 10px, 0) scale(1); }
+}
+@keyframes agMoteTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.65); }
+  50% { opacity: 0.95; transform: scale(1.25); }
 }
 
 body.ag-theme-active .ag-custom-user-bubble:hover {
@@ -297,16 +468,31 @@ body.ag-theme-active .ag-custom-user-bubble:hover > .ag-bubble-sticker-action,
   z-index: 0 !important;
   pointer-events: none !important;
   overflow: hidden !important;
+  contain: strict !important;
+}
+
+/* Pause animations on off-screen scrolled chat bubbles & when window is hidden (zero visual change, huge GPU savings!) */
+body.ag-theme-active .ag-custom-user-bubble.ag-offscreen,
+body.ag-theme-active .ag-custom-user-bubble.ag-offscreen *,
+body.ag-bg-paused #ag-custom-decor *,
+body.ag-bg-paused .ag-custom-user-bubble *,
+body.ag-bg-paused .ag-input-sticker {
+  animation-play-state: paused !important;
+}
+#ag-custom-decor .ag-art-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
 }
 #ag-custom-decor .ag-art {
   position: absolute !important;
   background-repeat: no-repeat !important;
   background-size: contain !important;
   background-position: center !important;
+  filter: none !important;
 }
 #ag-custom-decor .ag-p {
   position: absolute !important;
-  will-change: transform, opacity !important;
   line-height: 1 !important;
   user-select: none !important;
 }
@@ -318,7 +504,6 @@ body.ag-theme-active .ag-custom-user-bubble:hover > .ag-bubble-sticker-action,
 }
 #ag-custom-decor .ag-p.flame {
   border-radius: 50% 0 50% 50% !important;
-  filter: blur(1px) !important;
 }
 #ag-custom-decor .ag-p.bokeh { border-radius: 50% !important; opacity: 0.12 !important; }
 #ag-custom-decor .ag-p.shoot {
@@ -409,9 +594,9 @@ body.ag-theme-active.ag-light-mode .ag-custom-user-bubble {
 body.ag-theme-active .ag-custom-input-wrapper {
   position: relative !important;
   overflow: visible !important;
-  background-color: rgba(26, 20, 22, 0.85) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  background-color: rgba(26, 20, 22, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   border: 1.5px solid var(--ag-theme-input-border, rgba(225, 105, 65, 0.5)) !important;
   border-radius: 16px !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;

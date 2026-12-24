@@ -21,22 +21,41 @@ const BackgroundView = (function () {
     let parallaxRaf = null;
     let targetPx = 0;
     let targetPy = 0;
+    let lastMouseX = -9999;
+    let lastMouseY = -9999;
 
     function wireParallax() {
         if (parallaxWired) return;
         parallaxWired = true;
         document.addEventListener('mousemove', (e) => {
-            if (!document.body.classList.contains('ag-parallax-on') || document.body.classList.contains('ag-zen-mode')) return;
+            if (document.hidden || !document.body.classList.contains('ag-parallax-on') || document.body.classList.contains('ag-zen-mode')) return;
+            if (Math.abs(e.clientX - lastMouseX) < 3 && Math.abs(e.clientY - lastMouseY) < 3) return;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
             const nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
             const ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
-            targetPx = -(nx * 10);
-            targetPy = -(ny * 8);
+            targetPx = -(nx * 30);
+            targetPy = -(ny * 20);
             if (!parallaxRaf) {
                 parallaxRaf = requestAnimationFrame(() => {
                     parallaxRaf = null;
-                    const root = document.documentElement;
-                    root.style.setProperty('--ag-px', targetPx.toFixed(2) + 'px');
-                    root.style.setProperty('--ag-py', targetPy.toFixed(2) + 'px');
+                    const bgEl = document.getElementById('ag-custom-bg');
+                    if (bgEl) {
+                        bgEl.style.transform = 'translate3d(' + (targetPx * 0.35).toFixed(1) + 'px,' + (targetPy * 0.35).toFixed(1) + 'px,0) scale(1.04)';
+                    }
+                    const glowEl = document.getElementById('ag-ambient-glow');
+                    if (glowEl && glowEl.style.display !== 'none') {
+                        glowEl.style.transform = 'translate3d(' + (targetPx * 0.6).toFixed(1) + 'px,' + (targetPy * 0.6).toFixed(1) + 'px,0) scale(1.05)';
+                    }
+                    const decor = document.getElementById('ag-custom-decor');
+                    if (decor) {
+                        const layers = decor.getElementsByClassName('ag-art-layer');
+                        for (let i = 0; i < layers.length; i++) {
+                            const d = layers[i].dataset.depth;
+                            const mult = d === 'near' ? 1.55 : (d === 'far' ? 0.5 : 1.05);
+                            layers[i].style.transform = 'translate3d(' + (targetPx * mult).toFixed(1) + 'px,' + (targetPy * mult).toFixed(1) + 'px,0)';
+                        }
+                    }
                 });
             }
         }, { passive: true });
@@ -63,21 +82,26 @@ const BackgroundView = (function () {
         if (!cfg) return frag;
 
         if (includeArt) {
-            (cfg.art || []).forEach(a => {
+            (cfg.art || []).forEach((a, idx) => {
+                const layer = document.createElement('div');
+                layer.className = 'ag-art-layer';
+                layer.dataset.depth = a.depth || (idx === 0 ? 'mid' : (idx === 1 ? 'far' : 'near'));
                 const el = document.createElement('div');
                 el.className = 'ag-art';
                 el.style.cssText = a.css;
                 el.style.backgroundImage = svgUri(a.svg);
-                frag.appendChild(el);
+                layer.appendChild(el);
+                frag.appendChild(layer);
             });
         }
 
-        const multMap = { off: 0, low: 0.45, medium: 1, high: 1.6 };
-        const mult = multMap[density] != null ? multMap[density] : 1;
+        const multMap = { off: 0, low: 0.35, medium: 0.62, high: 1.05 };
+        const mult = multMap[density] != null ? multMap[density] : 0.62;
         if (mult <= 0) return frag;
 
+        const maxPerGroup = density === 'high' ? 30 : (density === 'low' ? 10 : 18);
         (cfg.particles || []).forEach(p => {
-            const count = Math.max(1, Math.round(p.count * mult));
+            const count = Math.min(maxPerGroup, Math.max(1, Math.round(p.count * mult)));
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
                 el.className = 'ag-p ' + p.type;
@@ -98,12 +122,13 @@ const BackgroundView = (function () {
                             ? 'radial-gradient(circle at 60% 40%, #fff3c0, ' + p.color + ' 55%, transparent 75%)'
                             : p.color;
                     }
-                    if (p.glow) s.boxShadow = '0 0 ' + (size * 2).toFixed(0) + 'px ' + p.glow;
+                    if (p.glow && size > 4.2 && p.type !== 'bokeh') {
+                        s.boxShadow = '0 0 ' + Math.min(8, Math.round(size * 1.4)) + 'px ' + p.glow;
+                    }
                 } else if (p.type === 'char') {
                     el.textContent = p.chars[Math.floor(Math.random() * p.chars.length)];
                     s.fontSize = size + 'px';
                     if (p.color) s.color = p.color;
-                    if (p.glow) s.textShadow = '0 0 8px ' + p.glow;
                     if (p.font) s.fontFamily = p.font;
                 } else if (p.type === 'shoot') {
                     s.width = size + 'px';
@@ -265,6 +290,9 @@ const BackgroundView = (function () {
             }
         }
         bgEl.dataset.bgKey = bgKey;
+        if (config.zenMode || config.parallaxEnabled === false) {
+            bgEl.style.transform = 'none';
+        }
         updateAtmosphereLayers(config, isLight, bgEl);
         updateDecor(theme, mode, config, bgEl);
 

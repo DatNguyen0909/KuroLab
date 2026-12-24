@@ -56,6 +56,7 @@ ThemeViewModel.subscribe((reason) => {
 ChatView.wireTypingEvents(ThemeViewModel);
 
 function tick() {
+    if (document.hidden) return;
     BackgroundView.injectStyles();
     if (ThemeViewModel.getState().enabled) {
         const aiRes = ThemeViewModel.syncAiStatus(EnvironmentService.detectAiWorking());
@@ -79,9 +80,10 @@ let _tickTimer = null;
 let _lastTickAt = 0;
 
 function scheduleTick() {
+    if (document.hidden) return;
     const now = Date.now();
     const elapsed = now - _lastTickAt;
-    if (elapsed >= 260) {
+    if (elapsed >= 450) {
         _lastTickAt = now;
         if (_tickTimer) { clearTimeout(_tickTimer); _tickTimer = null; }
         requestAnimationFrame(tick);
@@ -90,7 +92,7 @@ function scheduleTick() {
             _tickTimer = null;
             _lastTickAt = Date.now();
             requestAnimationFrame(tick);
-        }, 260 - elapsed);
+        }, 450 - elapsed);
     }
 }
 
@@ -102,7 +104,7 @@ function start() {
     const observer = new MutationObserver((mutations) => {
         for (let i = 0; i < mutations.length; i++) {
             const t = mutations[i].target;
-            if (t && (t.id === 'ag-custom-decor' || (t.closest && t.closest('#ag-custom-decor')))) continue;
+            if (t && (t.id === 'ag-custom-decor' || (t.closest && t.closest('#ag-custom-decor, .ag-bubble-frame')))) continue;
             scheduleTick();
             return;
         }
@@ -112,7 +114,15 @@ function start() {
         subtree: true
     });
 
-    setInterval(scheduleTick, 1500);
+    window.addEventListener('resize', () => {
+        if (ThemeViewModel.getState().enabled) ChatView.makeContainersTransparent(ThemeViewModel, true);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+        document.body.classList.toggle('ag-bg-paused', !!document.hidden);
+    });
+
+    setInterval(scheduleTick, 3500);
 }
 
 if (document.readyState === 'loading') {

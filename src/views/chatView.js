@@ -8,6 +8,19 @@ const ChatView = (function () {
     let greetedSession = false;
     let lastLateNightNudge = 0;
     let eyeRestTimer = null;
+    let bubbleVisObserver = null;
+
+    function getBubbleVisObserver() {
+        if (!bubbleVisObserver && typeof IntersectionObserver === 'function') {
+            bubbleVisObserver = new IntersectionObserver((entries) => {
+                for (let i = 0; i < entries.length; i++) {
+                    const e = entries[i];
+                    e.target.classList.toggle('ag-offscreen', !e.isIntersecting);
+                }
+            }, { rootMargin: '120px 0px' });
+        }
+        return bubbleVisObserver;
+    }
 
     const PET_QUOTES = {
         'code-cat': {
@@ -479,7 +492,9 @@ const ChatView = (function () {
         }, true);
     }
 
-    function makeContainersTransparent(vm) {
+    let _lastTitlebarScan = 0;
+
+    function makeContainersTransparent(vm, forceTitlebar) {
         if (!vm.getState().enabled) return;
         const textarea = document.querySelector('textarea, [contenteditable="true"]');
         if (textarea) {
@@ -492,9 +507,44 @@ const ChatView = (function () {
                 if (curr.tagName === 'ASIDE' || curr.tagName === 'NAV' || curr.getAttribute('role') === 'dialog' || curr.classList.contains('monaco-editor')) {
                     break;
                 }
-                curr.style.setProperty('background-color', 'transparent', 'important');
-                curr.style.setProperty('--background', 'transparent', 'important');
+                if (curr.dataset.agTrans !== '1') {
+                    curr.dataset.agTrans = '1';
+                    curr.style.setProperty('background-color', 'transparent', 'important');
+                    curr.style.setProperty('--background', 'transparent', 'important');
+                }
                 curr = curr.parentElement;
+            }
+        }
+
+        // Throttle top-right titlebar probe (only on init/resize/every 8s, zero per-tick layout cost!)
+        const now = Date.now();
+        if (!forceTitlebar && now - _lastTitlebarScan < 8000) return;
+        _lastTitlebarScan = now;
+
+        const vw = window.innerWidth || 1200;
+        if (typeof document.elementsFromPoint === 'function') {
+            const seen = new Set();
+            const probeXs = [vw - 20, vw - 65, vw - 112, vw - 154, vw - 188, vw - 225];
+            for (let p = 0; p < probeXs.length; p++) {
+                const x = probeXs[p];
+                if (x <= 0) continue;
+                const stack = document.elementsFromPoint(x, 18);
+                for (let j = 0; j < stack.length; j++) {
+                    const el = stack[j];
+                    if (!el || seen.has(el) || el === document.body || el === document.documentElement) continue;
+                    seen.add(el);
+                    if (el.id && el.id.startsWith('ag-')) continue;
+                    if (el.classList.contains('ag-titlebar-clear')) continue;
+                    if (el.closest('[role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-radix-popper-content-wrapper], #ag-custom-theme-panel, #ag-quick-dock')) continue;
+                    const r = el.getBoundingClientRect();
+                    if (r.top > 18 || r.bottom > 54 || r.height > 52) continue;
+                    const bg = window.getComputedStyle(el).backgroundColor;
+                    if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
+                        el.classList.add('ag-titlebar-clear');
+                        el.style.setProperty('background-color', 'transparent', 'important');
+                        el.style.setProperty('background', 'transparent', 'important');
+                    }
+                }
             }
         }
     }
@@ -502,11 +552,16 @@ const ChatView = (function () {
     function cleanupAll() {
         closeQuickDock();
         if (eyeRestTimer) { clearInterval(eyeRestTimer); eyeRestTimer = null; }
+        document.querySelectorAll('.ag-titlebar-clear').forEach(el => {
+            el.classList.remove('ag-titlebar-clear');
+            el.style.removeProperty('background-color');
+            el.style.removeProperty('background');
+        });
         document.querySelectorAll('.ag-custom-user-bubble').forEach(el => el.classList.remove('ag-custom-user-bubble'));
         document.querySelectorAll('.ag-custom-input-wrapper').forEach(el => {
             el.classList.remove('ag-custom-input-wrapper', 'ag-typing', 'ag-typing-fast', 'ag-typing-pause', 'ag-ai-thinking', 'ag-ai-done', 'ag-has-ai-svg');
         });
-        document.querySelectorAll('.ag-bubble-sticker, .ag-bubble-sticker-action, .ag-input-sticker, .ag-input-sticker-action, .ag-sparkle, .ag-type-p, .ag-think-bubble, .ag-ai-badge, .ag-mascot-speech, .ag-zzz-float, .ag-pomodoro-pill').forEach(el => el.remove());
+        document.querySelectorAll('.ag-bubble-sticker, .ag-bubble-sticker-action, .ag-bubble-fx, .ag-bubble-frame, .ag-input-sticker, .ag-input-sticker-action, .ag-sparkle, .ag-type-p, .ag-think-bubble, .ag-ai-badge, .ag-mascot-speech, .ag-zzz-float, .ag-pomodoro-pill').forEach(el => el.remove());
     }
 
     function updateElements(vm) {
@@ -567,20 +622,27 @@ const ChatView = (function () {
         const inputRect = inputContainer.getBoundingClientRect();
         if (inputRect.width < 100) return;
 
-        // 2. Identify Native User Message Bubbles above the input box
-        const allDivs = document.querySelectorAll('div');
+        // 2. Identify Native User Message Bubbles above the input box (scoped to chat pane, NOT whole document!)
+        const chatScope = inputContainer.closest('main, [class*="conversation"], [class*="chat"]') || document.getElementById('root') || document.body;
+        const allDivs = chatScope.getElementsByTagName('div');
         const candidateBubbles = [];
 
         for (let i = 0; i < allDivs.length; i++) {
             const el = allDivs[i];
 
             if (el === inputContainer ||
+                (el.id && el.id.startsWith('ag-')) ||
+                el.classList.contains('ag-bubble-frame') ||
+                el.classList.contains('ag-mascot-speech') ||
                 inputContainer.contains(el) ||
-                el.contains(inputContainer) ||
-                el.id === 'ag-custom-bg' ||
-                el.id === 'ag-custom-overlay' ||
-                el.id === 'ag-custom-theme-panel' ||
-                el.closest('#ag-custom-theme-panel, [role="dialog"], [role="tooltip"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper], pre, code, table, button, [role="button"], aside, nav, header') ||
+                el.contains(inputContainer)) {
+                continue;
+            }
+
+            const rawText = el.textContent;
+            if (!rawText || rawText.length > 4200) continue;
+
+            if (el.closest('#ag-custom-theme-panel, [role="dialog"], [role="tooltip"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper], pre, code, table, button, [role="button"], aside, nav, header') ||
                 EnvironmentService.isFloatingOrOverlay(el)) {
                 continue;
             }
@@ -628,6 +690,11 @@ const ChatView = (function () {
             if (!bubble.classList.contains('ag-custom-user-bubble')) {
                 bubble.classList.add('ag-custom-user-bubble');
             }
+            if (!bubble.dataset.agVisObs) {
+                bubble.dataset.agVisObs = '1';
+                const io = getBubbleVisObserver();
+                if (io) io.observe(bubble);
+            }
             if (bubble.parentElement) {
                 bubble.parentElement.style.setProperty('overflow', 'visible', 'important');
             }
@@ -662,20 +729,33 @@ const ChatView = (function () {
                 });
             }
 
-            const glyph = theme.sparkle || '✦';
-            const existingSparkles = bubble.querySelectorAll(':scope > .ag-sparkle');
-            if (existingSparkles.length !== 3) {
-                existingSparkles.forEach(s => s.remove());
-                ['s1', 's2', 's3'].forEach(cls => {
-                    const sp = document.createElement('span');
-                    sp.className = 'ag-sparkle ' + cls;
-                    sp.textContent = glyph;
-                    bubble.appendChild(sp);
+            // Clean up any legacy generic bubble FX / emoji sparkles
+            bubble.querySelectorAll(':scope > .ag-bubble-fx, :scope > .ag-sparkle').forEach(n => n.remove());
+
+            // Bespoke handcrafted per-theme bubble frame ornament + subtle ambient motes (skipped in Zen Mode for 0 DOM cost)
+            const frameCfg = (!config.zenMode && typeof BUBBLE_FRAME !== 'undefined' && BUBBLE_FRAME[theme.id]) ? BUBBLE_FRAME[theme.id] : null;
+            let frameEl = bubble.querySelector(':scope > .ag-bubble-frame');
+            if (!frameCfg) {
+                if (frameEl) frameEl.remove();
+            } else if (!frameEl || frameEl.dataset.theme !== theme.id) {
+                if (frameEl) frameEl.remove();
+                frameEl = document.createElement('div');
+                frameEl.className = 'ag-bubble-frame';
+                frameEl.dataset.theme = theme.id;
+                (frameCfg.ornaments || []).forEach(o => {
+                    const orn = document.createElement('span');
+                    orn.className = 'ag-frame-orn';
+                    orn.style.cssText = o.css;
+                    orn.style.backgroundImage = svgUri(o.svg);
+                    frameEl.appendChild(orn);
                 });
-            } else {
-                existingSparkles.forEach(sp => {
-                    if (sp.textContent !== glyph) sp.textContent = glyph;
+                (frameCfg.motes || []).forEach(m => {
+                    const mt = document.createElement('span');
+                    mt.className = 'ag-frame-mote';
+                    mt.style.cssText = m.css;
+                    frameEl.appendChild(mt);
                 });
+                bubble.appendChild(frameEl);
             }
 
             if (!bubble.dataset.agHoverWired) {
@@ -683,7 +763,6 @@ const ChatView = (function () {
                 bubble.addEventListener('mouseenter', () => {
                     const st = vm.getState();
                     if (!st.enabled) return;
-                    spawnHoverBurst(bubble, st.activeTheme);
                     EnvironmentService.restartActionSticker(bubble.querySelector(':scope > .ag-bubble-sticker-action'));
                 });
             }
