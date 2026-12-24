@@ -354,6 +354,32 @@
     body.ag-zen-mode .ag-bubble-sticker,
     body.ag-zen-mode .ag-input-sticker { animation: none !important; }
 
+    /* Native Default Mode (Before applying any KuroLab theme) */
+    body.ag-default-mode #ag-custom-decor,
+    body.ag-default-mode #ag-ambient-glow,
+    body.ag-default-mode .ag-bubble-frame,
+    body.ag-default-mode .ag-bubble-sticker,
+    body.ag-default-mode .ag-bubble-sticker-action,
+    body.ag-default-mode .ag-input-sticker,
+    body.ag-default-mode .ag-ai-badge { display: none !important; }
+    body.ag-default-mode .ag-custom-user-bubble {
+      margin-top: 8px; margin-bottom: 6px;
+      background: rgba(39, 39, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f4f4f5; box-shadow: none;
+    }
+    body.ag-default-mode.ag-light-mode .ag-custom-user-bubble {
+      background: #e4e4e7; border-color: rgba(15, 23, 42, 0.12); color: #18181b;
+    }
+    body.ag-default-mode .ag-custom-user-bubble:hover { transform: none; }
+    body.ag-default-mode .ag-custom-input-wrapper {
+      margin-top: 14px; background: rgba(24, 24, 27, 0.95);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    body.ag-default-mode.ag-light-mode .ag-custom-input-wrapper {
+      background: #ffffff; border-color: rgba(15, 23, 42, 0.14);
+    }
+
     /* Left Sidebar Theme Picker */
     .sidebar {
       background: var(--ag-theme-panel, rgba(18, 14, 16, 0.8));
@@ -1227,6 +1253,11 @@
           zenOff: '🧘 Zen',
           zenOn: '🧘 Zen: ON',
           petTip: 'Click to head-pat mascot!',
+          defaultBadge: 'Default (No Theme)',
+          defaultCardName: '⚪ Default (No Theme)',
+          defaultCardDesc: 'Original Antigravity UI before installing KuroLab',
+          defaultGreeting: 'This is the default chat UI without a theme — click any mascot on the left to preview KuroLab! ✨',
+          defaultHint: '👀 <b>Viewing Default UI (No Theme):</b> Pick any of the <b>24 mascots on the left</b> to see KuroLab transform your workspace!',
           hint: '💡 <b>Try interacting:</b> Type &amp; Send below, click the mascot to <b>head-pat</b>, or try <b>🧠 AI Thinking / 🎉 AI Done</b>!',
           bubble1: 'Hover over this chat bubble to trigger the full panoramic hover stage! ✨',
           aiMsg: 'Welcome! Explore all <b>24 Chibi themes (144 animated SVGs)</b> on the left — click <b>🧠 AI Thinking</b> / <b>🎉 AI Done</b> or <b>send a message below</b> to watch your mascot react to AI states with bespoke SVGs, bubble skins &amp; Chime!',
@@ -1273,6 +1304,11 @@
           zenOff: '🧘 Zen',
           zenOn: '🧘 Zen: BẬT',
           petTip: 'Bấm để xoa đầu linh vật!',
+          defaultBadge: 'Mặc định (Chưa bật Theme)',
+          defaultCardName: '⚪ Mặc định (Chưa bật Theme)',
+          defaultCardDesc: 'Giao diện Antigravity gốc trước khi dùng KuroLab',
+          defaultGreeting: 'Đây là khung chat mặc định khi chưa cài Theme — hãy chọn bất kỳ linh vật nào ở cột trái để thấy sự khác biệt! ✨',
+          defaultHint: '👀 <b>Đang xem giao diện gốc (Chưa bật Theme):</b> Bấm chọn 1 trong <b>24 linh vật bên trái</b> để trải nghiệm KuroLab!',
           hint: '💡 <b>Thử tương tác:</b> Gõ &amp; Gửi tin nhắn, bấm vào linh vật để <b>xoa đầu</b>, hoặc thử <b>🧠 AI Suy nghĩ / 🎉 AI Xong</b>!',
           bubble1: 'Rê chuột vào bong bóng chat này để xem hoạt cảnh bay lượn / hành động ngang nhé! ✨',
           aiMsg: 'Chào bạn! Khám phá trọn bộ <b>24 chủ đề Chibi (144 file SVG động)</b> ở cột trái — bấm <b>🧠 AI Suy nghĩ</b> / <b>🎉 AI Xong</b> hoặc <b>gửi thử tin nhắn bên dưới</b> để xem linh vật đổi sang SVG suy nghĩ &amp; ăn mừng kèm khung chat 3D và chuông báo nhé!',
@@ -1308,7 +1344,7 @@
         return /^vi\b/i.test(navigator.language || '') ? 'vi' : 'en';
       }
 
-      let activeId = 'saigon-coffee';
+      let activeId = 'none';
       let autoSeason = false;
       let zenMode = false;
       let activeCat = 'all';
@@ -1496,6 +1532,12 @@
       }
 
       function syncInputSticker() {
+        if (activeId === 'none') {
+          composer.classList.remove('ag-ai-thinking', 'ag-ai-done', 'ag-has-ai-svg');
+          const eb = composer.querySelector(':scope > .ag-ai-badge');
+          if (eb) eb.remove();
+          return;
+        }
         const t = getTheme();
         const typingNow = composer.classList.contains('ag-typing') && !composer.classList.contains('ag-typing-pause');
         const aiThinkNow = !typingNow && aiSimState === 'thinking' && !!t.thinkingSticker;
@@ -1553,6 +1595,29 @@
 
         const q = (searchQuery || '').trim().toLowerCase();
         const catIds = activeCat !== 'all' ? (THEME_CATS[activeCat] || []) : null;
+
+        // Default (No Theme) card at top of sidebar for instant Before/After comparison
+        if (!q && activeCat === 'all') {
+          const defCard = document.createElement('div');
+          defCard.className = 'ag-theme-card' + (activeId === 'none' ? ' selected' : '');
+          defCard.dataset.themeId = 'none';
+          defCard.innerHTML = `
+            <div class="card-row">
+              <div style="min-width: 0;">
+                <div class="card-name">${ui.defaultCardName}</div>
+                <div class="card-desc">${ui.defaultCardDesc}</div>
+              </div>
+              <span style="font-size:24px; opacity:0.75; flex-shrink:0;">🖥️</span>
+            </div>
+          `;
+          defCard.addEventListener('click', () => {
+            autoSeason = false;
+            activeId = 'none';
+            syncSeasonBtn();
+            applyAll();
+          });
+          listEl.appendChild(defCard);
+        }
 
         THEMES.forEach(t => {
           const loc = localizeTheme(t, lang);
@@ -1684,11 +1749,11 @@
         sfxBtn.textContent = sfxEnabled ? ui.sfxOn : ui.sfxOff;
         bgmBtn.textContent = bgmEnabled ? ui.bgmOn : ui.bgmOff;
         SoundService.configure({
-          enabled: true,
-          sfxEnabled: sfxEnabled,
-          bgmEnabled: bgmEnabled,
+          enabled: activeId !== 'none',
+          sfxEnabled: sfxEnabled && activeId !== 'none',
+          bgmEnabled: bgmEnabled && activeId !== 'none',
           volume: soundVol,
-          themeId: activeId
+          themeId: activeId === 'none' ? 'saigon-coffee' : activeId
         });
       }
 
@@ -1761,14 +1826,44 @@
 
       function applyAll() {
         syncAudioControls();
+        const ui = UI_TEXT[lang];
+        const root = document.documentElement;
+        const isDefault = activeId === 'none';
+
+        document.body.classList.toggle('ag-default-mode', isDefault);
+        document.body.classList.toggle('ag-light-mode', isLight);
+
+        if (isDefault) {
+          document.body.removeAttribute('data-ag-theme');
+          document.getElementById('active-badge').textContent = ui.defaultBadge;
+          document.getElementById('sample-greeting').textContent = ui.defaultGreeting;
+          document.getElementById('hint-text').innerHTML = ui.defaultHint;
+          root.style.setProperty('--ag-theme-accent', '#6366f1');
+          root.style.setProperty('--ag-theme-bubble-bg', isLight ? '#e4e4e7' : '#27272a');
+          root.style.setProperty('--ag-theme-bubble-border', isLight ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.12)');
+          root.style.setProperty('--ag-theme-bubble-text', isLight ? '#18181b' : '#f4f4f5');
+          root.style.setProperty('--ag-theme-input-border', isLight ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.14)');
+          root.style.setProperty('--ag-theme-panel', isLight ? 'rgba(244, 244, 245, 0.96)' : 'rgba(18, 18, 22, 0.96)');
+          bgEl.style.background = isLight ? '#f8fafc' : '#0f1117';
+          root.style.setProperty('--ag-overlay-color', 'transparent');
+          decorEl.innerHTML = '';
+          decorEl.dataset.theme = 'none';
+          document.querySelectorAll('.ag-custom-user-bubble').forEach(b => {
+            b.querySelectorAll('.ag-bubble-frame, .ag-sparkle').forEach(el => el.remove());
+          });
+          syncInputSticker();
+          document.querySelectorAll('.ag-theme-card').forEach(c => {
+            c.classList.toggle('selected', c.dataset.themeId === 'none');
+          });
+          return;
+        }
+
         const t = getTheme();
         const loc = localizeTheme(t, lang);
         document.body.setAttribute('data-ag-theme', t.id);
-        document.body.classList.toggle('ag-light-mode', isLight);
         document.getElementById('active-badge').textContent = loc.name;
         document.getElementById('sample-greeting').textContent = loc.previewText;
-
-        const root = document.documentElement;
+        document.getElementById('hint-text').innerHTML = ui.hint;
         root.style.setProperty('--ag-theme-accent', t.accent);
         root.style.setProperty('--ag-theme-bubble-bg', t.bubbleBg);
         root.style.setProperty('--ag-theme-bubble-border', t.bubbleBorder);

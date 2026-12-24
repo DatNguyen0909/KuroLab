@@ -59,16 +59,24 @@
         animation: jdWaveY 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
       .jd-slither {
-        transform-origin: -8px 44px;
-        animation: jdSlither 0.65s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        transform-origin: 0px 44px;
+        animation: jdSlither 0.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+      }
+      .jd-wing-back {
+        transform-origin: -4px 37px;
+        animation: jdWingBack 0.55s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+      }
+      .jd-wing-front {
+        transform-origin: 4px 39px;
+        animation: jdWingFront 0.55s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
       .jd-tail-wag {
-        transform-origin: -34px 44px;
-        animation: jdTailWag 0.48s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        transform-origin: -20px 48px;
+        animation: jdTailWag 0.52s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
       .jd-whisker {
-        transform-origin: 31px 40px;
-        animation: jdWhisker 0.55s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        transform-origin: 24px 39px;
+        animation: jdWhisker 0.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       }
       .jd-pearl {
         transform-box: fill-box; transform-origin: center;
@@ -81,22 +89,30 @@
       @keyframes jdFlyX {
         0%   { transform: translate(-58px, 6px); opacity: 0; }
         8%   { opacity: 1; }
-        26%  { transform: translate(112px, -6px); opacity: 1; }
-        72%  { transform: translate(116px, -6px); opacity: 1; }
-        90%  { transform: translate(238px, -12px); opacity: 1; }
+        26%  { transform: translate(114px, -4px); opacity: 1; }
+        72%  { transform: translate(118px, -4px); opacity: 1; }
+        90%  { transform: translate(238px, -11px); opacity: 1; }
         98%, 100% { transform: translate(288px, -14px); opacity: 0; }
       }
       @keyframes jdWaveY {
-        0% { transform: translateY(-5px) rotate(-3deg); }
-        100% { transform: translateY(5px) rotate(3deg); }
+        0% { transform: translateY(-4.5px) rotate(-2.5deg); }
+        100% { transform: translateY(4.5px) rotate(2.5deg); }
       }
       @keyframes jdSlither {
-        0% { transform: scaleY(0.95) skewY(-2.5deg); }
-        100% { transform: scaleY(1.05) skewY(2.5deg); }
+        0% { transform: scaleY(0.97); }
+        100% { transform: scaleY(1.03); }
+      }
+      @keyframes jdWingBack {
+        0% { transform: rotate(-18deg) scaleY(0.88); }
+        100% { transform: rotate(14deg) scaleY(1.06); }
+      }
+      @keyframes jdWingFront {
+        0% { transform: rotate(-22deg) scaleY(0.86); }
+        100% { transform: rotate(18deg) scaleY(1.08); }
       }
       @keyframes jdTailWag {
-        0% { transform: rotate(-12deg); }
-        100% { transform: rotate(14deg); }
+        0% { transform: rotate(-10deg); }
+        100% { transform: rotate(12deg); }
       }
       @keyframes jdWhisker {
         0% { transform: rotate(-9deg); }
@@ -163,77 +179,92 @@
     <circle cx="164" cy="54" r="1.8" fill="#6ee7b7" opacity="0.8"/>
     <circle cx="240" cy="24" r="1.5" fill="#a7f3d0" opacity="0.85"/>
 
-    <!-- JADE DRAGON: Decoupled Linear Horizontal Travel + Smooth Sine Wave -->
+    <!-- CHIBI WINGED JADE DRAGON (matching idle.svg proportions, chunky torso + flapping wings + golden antlers) -->
     <g class="jd-fly-x">
       <g class="jd-wave-y">
-        <!-- Floating Mystic Pearl va Jade Energy Trail -->
-        <path d="M -72 46 Q -56 38 -42 45" fill="none" stroke="url(#jdActGold)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.78"/>
-        <circle cx="-64" cy="43" r="2.6" fill="url(#jdActPearl)" opacity="0.85"/>
-        <circle cx="-54" cy="40" r="1.8" fill="#fef08a" opacity="0.85"/>
-        <circle cx="-46" cy="47" r="2.2" fill="#a7f3d0" opacity="0.9"/>
+        <!-- Mystic Jade Energy Trail -->
+        <path d="M -56 49 Q -44 43 -32 48" fill="none" stroke="url(#jdActGold)" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round" opacity="0.72"/>
+        <circle cx="-50" cy="46" r="2.2" fill="url(#jdActPearl)" opacity="0.85"/>
+        <circle cx="-41" cy="43" r="1.6" fill="#fef08a" opacity="0.85"/>
 
-        <!-- Subtle Jade Glow Aura around Dragon -->
-        <ellipse cx="4" cy="44" rx="46" ry="16" fill="#10b981" opacity="0.18"/>
+        <!-- Subtle Jade Glow Aura -->
+        <ellipse cx="6" cy="44" rx="40" ry="18" fill="#10b981" opacity="0.16"/>
 
-        <!-- Hind Leg -->
-        <g transform="translate(-26, 48)">
-          <path d="M 0 0 C -4 5, -2 10, 4 11" fill="none" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/>
-          <path d="M 2 11 L 0 14 M 4 11 L 5 14 M 6 10 L 8 13" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- Back Dragon Wing -->
+        <g class="jd-wing-back">
+          <path d="M -4 37 C -18 18, -28 24, -22 36 C -26 40, -18 44, -6 41 Z" fill="#047857" stroke="#6ee7b7" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M -6 37 C -15 26, -21 29, -18 35" fill="none" stroke="#a7f3d0" stroke-width="1.1" stroke-linecap="round"/>
         </g>
 
-        <!-- Serpentine Jade Dragon Body -->
+        <!-- Curved Chibi Tail with Golden Flame Fan -->
+        <g class="jd-tail-wag">
+          <path d="M -16 48 C -28 50, -37 44, -38 35 C -33 38, -28 42, -16 42 Z" fill="url(#jdActScale)" stroke="#064e3b" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M -37 37 C -43 32, -48 26, -45 20 C -40 23, -37 28, -35 32 C -42 32, -46 37, -45 43 C -40 42, -37 40, -36 37 Z" fill="url(#jdActGold)" stroke="#92400e" stroke-width="0.9" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Chunky Chibi Dragon Body + Segmented Belly Plates + Golden Dorsal Spines -->
         <g class="jd-slither">
-          <!-- Golden Dorsal Spines -->
-          <path d="M -42 41 C -33 27, -19 27, -8 41 C 3 55, 16 54, 27 39" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 6.5"/>
-          <!-- Main Jade Scaled Torso -->
-          <path d="M -42 43 C -31 29, -19 29, -8 43 C 3 57, 16 56, 28 41" fill="none" stroke="url(#jdActScale)" stroke-width="11.5" stroke-linecap="round"/>
-          <!-- Segmented Cream-Gold Belly -->
-          <path d="M -40 46 C -30 33, -19 33, -8 46 C 3 59, 15 58, 26 44" fill="none" stroke="url(#jdActBelly)" stroke-width="4.8" stroke-linecap="round" stroke-dasharray="3.5 2.5"/>
-          <!-- Specular Scale Gleams -->
-          <path d="M -28 36 Q -25 39 -28 42 M -12 40 Q -9 43 -12 46 M 6 47 Q 9 50 6 53" fill="none" stroke="#ecfdf5" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
-          <!-- Golden Wagging Tail Fan -->
-          <g class="jd-tail-wag">
-            <path d="M -40 43 C -47 39, -53 31, -55 24 C -49 26, -44 32, -40 37 C -46 37, -51 42, -53 48 C -48 47, -43 46, -40 43 Z" fill="url(#jdActGold)" stroke="#78350f" stroke-width="0.9"/>
-          </g>
+          <!-- Golden Dorsal Crest along back -->
+          <polygon points="-14,37 -10,31 -6,36" fill="url(#jdActGold)" stroke="#92400e" stroke-width="0.7"/>
+          <polygon points="-6,35 -1,29 3,35" fill="url(#jdActGold)" stroke="#92400e" stroke-width="0.7"/>
+          <!-- Plump Emerald Torso -->
+          <ellipse cx="-2" cy="46" rx="18" ry="11.5" transform="rotate(-8 -2 46)" fill="url(#jdActScale)" stroke="#064e3b" stroke-width="1.4"/>
+          <!-- Cream-Gold Belly Plates -->
+          <path d="M -13 51 C -6 57, 7 56, 13 49 C 8 52, -5 52, -13 51 Z" fill="url(#jdActBelly)"/>
+          <path d="M -9 50 Q -3 55 3 52 M -1 51 Q 4 55 9 50" fill="none" stroke="#d97706" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
         </g>
 
-        <!-- Front Leg -->
-        <g transform="translate(12, 48)">
-          <path d="M 0 0 C 3 5, 6 9, 11 8" fill="none" stroke="#10b981" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M 10 8 L 12 12 M 12 8 L 15 10 M 11 6 L 15 7" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- Chunky Chibi Hind va Front Legs with Golden Claws -->
+        <g>
+          <ellipse cx="-12" cy="54" rx="5.5" ry="4" transform="rotate(-14 -12 54)" fill="url(#jdActScale)" stroke="#064e3b" stroke-width="1.2"/>
+          <path d="M -16 56 L -18 58 M -13 57 L -14 59.5 M -10 57 L -10 59" stroke="#fef08a" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="11" cy="52" rx="5.5" ry="3.8" transform="rotate(14 11 52)" fill="url(#jdActScale)" stroke="#064e3b" stroke-width="1.2"/>
+          <path d="M 14 53 L 17 55 M 15 51 L 18 52 M 13 54.5 L 15 57" stroke="#fef08a" stroke-width="1.3" stroke-linecap="round"/>
         </g>
 
-        <!-- Chibi Dragon Head (Profile Facing Right) -->
-        <g transform="translate(24, 36)">
-          <!-- Golden Mane -->
-          <path d="M -5 -3 C -12 -7, -16 -2, -11 4 C -14 7, -9 13, -3 9" fill="url(#jdActGold)" stroke="#78350f" stroke-width="0.9"/>
-          <!-- Branched Golden Antler -->
-          <path d="M -2 -7 C -5 -15, -13 -18, -16 -14 C -12 -12, -9 -9, -7 -4" fill="url(#jdActGold)" stroke="#78350f" stroke-width="1"/>
-          <path d="M -5 -12 L -9 -17" stroke="url(#jdActGold)" stroke-width="2" stroke-linecap="round"/>
-          <!-- Head Shape -->
-          <path d="M -7 -2 C -7 -10, 4 -12, 11 -7 C 16 -4, 20 -2, 20 4 C 20 8, 13 10, 7 9 C 1 10, -7 7, -7 -2 Z" fill="url(#jdActScale)" stroke="#064e3b" stroke-width="1.2"/>
-          <!-- Rosy Cheek Blush -->
-          <ellipse cx="10" cy="4.5" rx="3" ry="1.6" fill="#fb7185" opacity="0.6"/>
-          <!-- Golden Dragon Eye -->
-          <ellipse cx="5.5" cy="-1.5" rx="3.8" ry="4.2" fill="#064e3b"/>
-          <ellipse cx="6" cy="-1.5" rx="3" ry="3.4" fill="#fbbf24"/>
-          <ellipse cx="6.5" cy="-1.5" rx="1.5" ry="2.4" fill="#022c22"/>
-          <circle cx="4.8" cy="-3.2" r="1.3" fill="#ffffff"/>
-          <circle cx="7.4" cy="0.2" r="0.6" fill="#ffffff"/>
-          <!-- Golden Brow -->
-          <path d="M 1 -6.5 Q 6 -9.5 11 -5.5" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- Cute Smile va Fang -->
-          <path d="M 9 5.5 Q 13.5 8 17.5 5.5" fill="none" stroke="#064e3b" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M 13 6.2 L 14 9 L 15.8 6.2" fill="#ffffff"/>
-          <!-- Animated Flowing Whisker -->
-          <path class="jd-whisker" d="M 17 2 C 23 -3, 28 4, 33 -2" fill="none" stroke="url(#jdActGold)" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Front Flapping Emerald Dragon Wing -->
+        <g class="jd-wing-front">
+          <path d="M 1 40 C -11 21, -24 26, -18 39 C -22 43, -13 47, -2 44 Z" fill="#059669" stroke="#6ee7b7" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M -1 40 C -10 29, -16 32, -13 38 M -2 42 C -10 38, -14 40, -14 43" fill="none" stroke="#a7f3d0" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Big Adorable Majestic Chibi Dragon Head (Profile Facing Right) -->
+        <g transform="translate(18, 34)">
+          <!-- Branched Golden Antlers (matching idle.svg) -->
+          <path d="M -3 -10 C -7 -20, -16 -22, -20 -18 C -15 -16, -11 -12, -9 -6 Z" fill="url(#jdActGold)" stroke="#92400e" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M -8 -15 L -12 -21" stroke="url(#jdActGold)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 2 -11 C 0 -19, -7 -22, -10 -19 C -6 -17, -4 -14, -2 -9 Z" fill="url(#jdActGold)" stroke="#92400e" stroke-width="0.9" stroke-linejoin="round"/>
+          <!-- Cute Pointed Dragon Ear with Gold Inner -->
+          <path d="M -8 -3 C -17 -7, -18 2, -9 4 Z" fill="url(#jdActScale)" stroke="#064e3b" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M -9 -1 C -14 -3, -14 1, -9 2.5 Z" fill="#fde68a"/>
+          <!-- Fluffy Golden Mane Ruff -->
+          <path d="M -8 2 C -14 4, -14 10, -7 11 C -10 14, -4 16, 1 13" fill="url(#jdActGold)" stroke="#92400e" stroke-width="0.9" stroke-linejoin="round"/>
+          <!-- Big Round Chibi Dragon Head + Sculpted Snout -->
+          <path d="M -10 0 C -10 -12, 3 -14, 12 -8 C 18 -4, 24 -2, 23 5 C 22 10, 14 12, 6 11 C -2 12, -10 8, -10 0 Z" fill="url(#jdActScale)" stroke="#064e3b" stroke-width="1.4" stroke-linejoin="round"/>
+          <!-- Golden Forehead Diamond Crest -->
+          <polygon points="4,-11 7,-7 4,-3 1,-7" fill="#fef08a" stroke="#b45309" stroke-width="0.8"/>
+          <!-- Big Expressive Golden-Amber Chibi Eye with 2 Catchlights -->
+          <ellipse cx="6" cy="-1.2" rx="4.5" ry="5" fill="#064e3b"/>
+          <ellipse cx="6.5" cy="-1" rx="3.5" ry="4" fill="#fbbf24"/>
+          <ellipse cx="7" cy="-1" rx="1.8" ry="2.8" fill="#022c22"/>
+          <circle cx="5.2" cy="-3" r="1.5" fill="#ffffff"/>
+          <circle cx="8" cy="0.6" r="0.8" fill="#ffffff"/>
+          <!-- Golden Brow va Rosy Blush -->
+          <path d="M 1.5 -7.5 Q 6.5 -10.5 11.5 -6.5" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="11.5" cy="5.2" rx="3.2" ry="1.8" fill="#fb7185" opacity="0.68"/>
+          <!-- Nostril va Cute Fang Smile -->
+          <circle cx="19" cy="1.8" r="1.1" fill="#064e3b"/>
+          <path d="M 11 6.5 Q 15.5 9.2 20.5 6.4" fill="none" stroke="#064e3b" stroke-width="1.3" stroke-linecap="round"/>
+          <polygon points="15,7.2 16.2,10.2 17.8,7.2" fill="#ffffff"/>
+          <!-- Flowing Twin Golden Whiskers -->
+          <path class="jd-whisker" d="M 18 3.5 C 24 -2, 29 5, 35 -1" fill="none" stroke="url(#jdActGold)" stroke-width="1.8" stroke-linecap="round"/>
         </g>
 
         <!-- Leading Glowing Mystic Pearl -->
         <g class="jd-pearl">
-          <circle cx="48" cy="39" r="9.5" fill="url(#jdActPearl)"/>
-          <circle cx="48" cy="39" r="4.6" fill="#ecfdf5" stroke="#fbbf24" stroke-width="1.1"/>
-          <circle cx="46.6" cy="37.6" r="1.5" fill="#ffffff"/>
+          <circle cx="54" cy="37" r="9.5" fill="url(#jdActPearl)"/>
+          <circle cx="54" cy="37" r="4.6" fill="#ecfdf5" stroke="#fbbf24" stroke-width="1.1"/>
+          <circle cx="52.6" cy="35.6" r="1.5" fill="#ffffff"/>
         </g>
       </g>
     </g>
