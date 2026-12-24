@@ -18,22 +18,40 @@
     }
     body.ag-light-mode { color: #0f172a; }
 
-    #ag-custom-bg, #ag-custom-overlay, #ag-custom-decor {
+    #ag-custom-bg, #ag-ambient-glow, #ag-custom-overlay, #ag-custom-decor {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       transition: background 0.35s ease, background-color 0.2s ease;
     }
+    #ag-custom-bg { transform: scale(1.04); transition: background 0.35s ease, transform 0.24s ease-out; }
+    #ag-ambient-glow {
+      background:
+        radial-gradient(ellipse 56% 48% at 72% 24%, var(--ag-theme-accent, #10b981) 0%, transparent 68%),
+        radial-gradient(ellipse 46% 42% at 24% 66%, var(--ag-theme-bubble-border, rgba(16, 185, 129, 0.45)) 0%, transparent 74%);
+      opacity: 0.22;
+      transform: scale(1.05);
+      transition: transform 0.28s ease-out;
+    }
+    body.ag-light-mode #ag-ambient-glow { opacity: 0.11; }
     #ag-custom-overlay {
       background-color: var(--ag-overlay-color, rgba(0, 0, 0, 0.34));
     }
     #ag-custom-decor { overflow: hidden; }
+    #ag-custom-decor .ag-art-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease-out;
+    }
     #ag-custom-decor .ag-art {
       position: absolute;
       background-repeat: no-repeat;
       background-size: contain;
       background-position: center;
+      filter: none !important;
     }
     #ag-custom-decor .ag-p { position: absolute; line-height: 1; }
     #ag-custom-decor .ag-p.dot { border-radius: 50%; }
@@ -248,14 +266,32 @@
     body.ag-light-mode .ai-msg { background: rgba(255,255,255,0.86); border-color: rgba(15,23,42,0.09); }
 
     .ag-custom-user-bubble {
-      align-self: flex-end; max-width: 75%; position: relative;
+      align-self: flex-end; max-width: 75%; position: relative; overflow: visible;
       background: var(--ag-theme-bubble-bg); border: 1.5px solid var(--ag-theme-bubble-border);
-      color: var(--ag-theme-bubble-text); border-radius: 18px 18px 4px 18px;
-      padding: 12px 18px; margin-top: 34px; font-size: 14px; line-height: 1.5;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 0 14px var(--ag-theme-bubble-border);
-      backdrop-filter: blur(8px); cursor: pointer; transition: transform 0.2s ease;
+      color: var(--ag-theme-bubble-text); border-radius: 16px 16px 4px 16px;
+      padding: 12px 18px; margin-top: 34px; margin-bottom: 14px; font-size: 14px; line-height: 1.5;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08);
+      cursor: pointer; transition: transform 0.2s ease;
     }
     .ag-custom-user-bubble:hover { transform: translateY(-2px); }
+    .ag-custom-user-bubble > .ag-bubble-frame {
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; overflow: visible;
+    }
+    .ag-custom-user-bubble .ag-frame-orn {
+      position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: contain; background-position: center;
+      transform: rotate(var(--r, 0deg));
+    }
+    .ag-custom-user-bubble .ag-frame-mote {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    @keyframes agOrnBreathe { 0%,100% { opacity: 0.78; transform: rotate(var(--r,0deg)) translate3d(0,0,0); } 50% { opacity: 1; transform: rotate(var(--r,0deg)) translate3d(0,-2px,0); } }
+    @keyframes agOrnSway { 0%,100% { transform: rotate(calc(var(--r,0deg) - 2.5deg)); opacity: 0.85; } 50% { transform: rotate(calc(var(--r,0deg) + 2.5deg)); opacity: 1; } }
+    @keyframes agOrnHang { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+    @keyframes agOrnSteam { 0% { opacity: 0; transform: rotate(var(--r,0deg)) translate3d(0,4px,0) scaleY(0.88); } 45% { opacity: 0.85; } 100% { opacity: 0; transform: rotate(var(--r,0deg)) translate3d(2px,-9px,0) scaleY(1.08); } }
+    @keyframes agOrnBlink { 0%,49% { opacity: 0.9; } 50%,100% { opacity: 0.2; } }
+    @keyframes agMoteRise { 0% { opacity: 0; transform: translate3d(0,2px,0) scale(0.7); } 40% { opacity: 0.85; } 100% { opacity: 0; transform: translate3d(3px,-16px,0) scale(1.1); } }
+    @keyframes agMoteDrift { 0% { opacity: 0; transform: translate3d(-4px,-6px,0) scale(0.8); } 45% { opacity: 0.8; } 100% { opacity: 0; transform: translate3d(6px,10px,0) scale(1); } }
+    @keyframes agMoteTwinkle { 0%,100% { opacity: 0.15; transform: scale(0.65); } 50% { opacity: 0.95; transform: scale(1.25); } }
     .ag-custom-user-bubble > .ag-bubble-sticker {
       position: absolute; top: -55px; right: 8px; width: 68px; height: 68px;
       object-fit: contain; pointer-events: none; z-index: 50; transition: opacity 0.14s ease;
@@ -304,7 +340,7 @@
     }
     body.ag-light-mode .gal-card { background: rgba(255,255,255,0.88); border-color: rgba(15,23,42,0.1); }
     .gal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-weight: 700; font-size: 14.5px; }
-    .gal-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: stretch; }
+    .gal-stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: stretch; }
     .gal-box {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 8px 6px; border-radius: 10px; background: rgba(255,255,255,0.04);
@@ -579,6 +615,7 @@
 </head>
 <body class="ag-theme-active" data-ag-theme="jade-dragon">
   <div id="ag-custom-bg"></div>
+  <div id="ag-ambient-glow"></div>
   <div id="ag-custom-overlay"></div>
   <div id="ag-custom-decor"></div>
 
@@ -592,7 +629,7 @@
       </div>
       <div class="controls">
         <button class="seg-btn active" id="tab-sim">💬 Chat Simulator</button>
-        <button class="seg-btn" id="tab-gal">🎨 105-SVG Showcase</button>
+        <button class="seg-btn" id="tab-gal">🎨 144-SVG Showcase</button>
         <button class="seg-btn" id="season-btn" title="Auto-switch mascot by current season / holiday">🗓️ Auto-Season</button>
         <button class="seg-btn active" id="sfx-btn" title="Toggle mascot keystroke sound FX">🎹 SFX: ON</button>
         <button class="seg-btn" id="bgm-btn" title="Toggle theme studio background music">🎶 BGM: OFF</button>
@@ -646,9 +683,6 @@
           <div class="ag-custom-user-bubble">
             <img class="ag-bubble-sticker" alt="" />
             <img class="ag-bubble-sticker-action" alt="" />
-            <span class="ag-sparkle s1">❖</span>
-            <span class="ag-sparkle s2">❖</span>
-            <span class="ag-sparkle s3">❖</span>
             <div id="sample-bubble-1"></div>
           </div>
 
@@ -657,9 +691,6 @@
           <div class="ag-custom-user-bubble">
             <img class="ag-bubble-sticker" alt="" />
             <img class="ag-bubble-sticker-action" alt="" />
-            <span class="ag-sparkle s1">❖</span>
-            <span class="ag-sparkle s2">❖</span>
-            <span class="ag-sparkle s3">❖</span>
             <div id="sample-greeting">Trick or Treat! BOO! 🎃🍬</div>
           </div>
         </div>
@@ -735,7 +766,8 @@
       'fox-chibi', 'sakura-bunny', 'ocean-shark', 'gangster-pawn', 'ice-penguin',
       'ai-robot', 'black-cat', 'noel-snowman', 'tet-lion', 'code-cat',
       'pixel-knight', 'cloud-whale', 'halloween-pumpkin',
-      'midautumn-carp', 'valentine-cupid', 'summer-corgi'
+      'midautumn-carp', 'valentine-cupid', 'summer-corgi',
+      'onsen-capybara', 'matcha-panda', 'saigon-coffee'
     ];
     const STICKERS = {};
     PREVIEW_IDS.forEach(id => {
@@ -744,7 +776,8 @@
         action: './stickers/' + id + '/action.svg',
         typing: './stickers/' + id + '/typing.svg',
         thinking: './stickers/' + id + '/thinking.svg',
-        done: './stickers/' + id + '/done.svg'
+        done: './stickers/' + id + '/done.svg',
+        pet: './stickers/' + id + '/pet.svg'
       };
     });
   </script>
@@ -757,7 +790,7 @@
       const UI_TEXT = {
         en: {
           tabSim: '💬 Chat Simulator',
-          tabGal: '🎨 105-SVG Showcase',
+          tabGal: '🎨 144-SVG Showcase',
           aiThinkBtn: '🧠 AI Thinking',
           aiDoneBtn: '🎉 AI Done + Chime',
           seasonOff: '🗓️ Auto-Season',
@@ -775,13 +808,14 @@
           sideTitle: (n) => `Choose Theme (${n} presets)`,
           hint: '💡 <b>Try interacting:</b> Type &amp; Send below (or click <b>🧠 AI Thinking / 🎉 AI Done</b>) to see dedicated AI reaction SVGs &amp; Chime • Toggle <b>🎶 BGM: ON</b>!',
           bubble1: 'Hover over this chat bubble to trigger the full panoramic hover stage! ✨',
-          aiMsg: 'Welcome! Explore all <b>21 Chibi themes (105 animated SVGs)</b> on the left — click <b>🧠 AI Thinking</b> / <b>🎉 AI Done</b> or <b>send a message below</b> to watch your mascot react to AI states with bespoke SVGs &amp; Chime!',
+          aiMsg: 'Welcome! Explore all <b>24 Chibi themes (144 animated SVGs)</b> on the left — click <b>🧠 AI Thinking</b> / <b>🎉 AI Done</b> or <b>send a message below</b> to watch your mascot react to AI states with bespoke SVGs, bubble skins &amp; Chime!',
           placeholder: 'Type & press Enter to test Typing -> AI Thinking -> AI Done...',
           send: 'Send ↵',
           galIdle: 'Idle + 15s',
           galTyping: 'Typing',
           galThinking: 'AI Thinking',
           galDone: 'AI Done',
+          galPet: 'Head Pat',
           galHover: 'Hover Panoramic Stage',
           donBtn: '☕ Donate',
           donTitle: '☕ Support KuroLab',
@@ -797,7 +831,7 @@
         },
         vi: {
           tabSim: '💬 Mô phỏng khung Chat',
-          tabGal: '🎨 Trưng bày 105 SVG',
+          tabGal: '🎨 Trưng bày 144 SVG',
           aiThinkBtn: '🧠 AI Suy nghĩ',
           aiDoneBtn: '🎉 AI Xong + Chuông',
           seasonOff: '🗓️ Theo mùa',
@@ -815,13 +849,14 @@
           sideTitle: (n) => `Chọn chủ đề (${n} mẫu)`,
           hint: '💡 <b>Thử tương tác:</b> Gõ &amp; Gửi tin nhắn (hoặc bấm <b>🧠 AI Suy nghĩ / 🎉 AI Xong</b>) để xem SVG phản ứng AI + chuông báo • Bật <b>🎶 Nhạc: BẬT</b>!',
           bubble1: 'Rê chuột vào bong bóng chat này để xem hoạt cảnh bay lượn / hành động ngang nhé! ✨',
-          aiMsg: 'Chào bạn! Khám phá trọn bộ <b>21 chủ đề Chibi (105 file SVG động)</b> ở cột trái — bấm <b>🧠 AI Suy nghĩ</b> / <b>🎉 AI Xong</b> hoặc <b>gửi thử tin nhắn bên dưới</b> để xem linh vật đổi sang SVG suy nghĩ &amp; ăn mừng kèm chuông báo nhé!',
+          aiMsg: 'Chào bạn! Khám phá trọn bộ <b>24 chủ đề Chibi (144 file SVG động)</b> ở cột trái — bấm <b>🧠 AI Suy nghĩ</b> / <b>🎉 AI Xong</b> hoặc <b>gửi thử tin nhắn bên dưới</b> để xem linh vật đổi sang SVG suy nghĩ &amp; ăn mừng kèm khung chat 3D và chuông báo nhé!',
           placeholder: 'Gõ & bấm Enter để thử trọn chu trình: Gõ phím → AI Suy nghĩ → AI Xong...',
           send: 'Gửi ↵',
           galIdle: 'Tĩnh + 15s',
           galTyping: 'Đang gõ',
           galThinking: 'AI Suy nghĩ',
           galDone: 'AI Xong',
+          galPet: 'Xoa đầu',
           galHover: 'Rê chuột (Sân khấu ngang)',
           donBtn: '☕ Ủng hộ',
           donTitle: '☕ Ủng hộ KuroLab',
@@ -942,15 +977,20 @@
         decorEl.innerHTML = '';
         const cfg = DECOR[themeId];
         if (!cfg) return;
-        (cfg.art || []).forEach(a => {
+        (cfg.art || []).forEach((a, idx) => {
+          const layer = document.createElement('div');
+          layer.className = 'ag-art-layer';
+          layer.dataset.depth = a.depth || (idx === 0 ? 'mid' : (idx === 1 ? 'far' : 'near'));
           const el = document.createElement('div');
           el.className = 'ag-art';
           el.style.cssText = a.css;
           el.style.backgroundImage = svgUri(a.svg);
-          decorEl.appendChild(el);
+          layer.appendChild(el);
+          decorEl.appendChild(layer);
         });
         (cfg.particles || []).forEach(p => {
-          for (let i = 0; i < p.count; i++) {
+          const count = Math.min(20, Math.max(1, Math.round(p.count * 0.7)));
+          for (let i = 0; i < count; i++) {
             const el = document.createElement('span');
             el.className = 'ag-p ' + p.type;
             const size = rnd(p.size[0], p.size[1]);
@@ -1119,6 +1159,10 @@
                 <img class="sq" src="${t.doneSticker}" alt="${loc.name} done" />
                 <div class="gal-lbl">${ui.galDone}</div>
               </div>
+              <div class="gal-box">
+                <img class="sq" src="${t.petSticker || ('./stickers/' + t.id + '/pet.svg')}" alt="${loc.name} pet" />
+                <div class="gal-lbl">${ui.galPet}</div>
+              </div>
               <div class="gal-box is-wide">
                 <img class="wide" src="${t.actionSticker}" alt="${loc.name} hover" />
                 <div class="gal-lbl">${ui.galHover}</div>
@@ -1221,6 +1265,34 @@
         buildCards();
       }
 
+      function syncBubbleFrame(b, themeId) {
+        const frameCfg = (typeof BUBBLE_FRAME !== 'undefined' && BUBBLE_FRAME[themeId]) ? BUBBLE_FRAME[themeId] : null;
+        let frameEl = b.querySelector(':scope > .ag-bubble-frame');
+        if (!frameCfg) {
+          if (frameEl) frameEl.remove();
+          return;
+        }
+        if (frameEl && frameEl.dataset.theme === themeId) return;
+        if (frameEl) frameEl.remove();
+        frameEl = document.createElement('div');
+        frameEl.className = 'ag-bubble-frame';
+        frameEl.dataset.theme = themeId;
+        (frameCfg.ornaments || []).forEach(o => {
+          const orn = document.createElement('span');
+          orn.className = 'ag-frame-orn';
+          orn.style.cssText = o.css;
+          orn.style.backgroundImage = svgUri(o.svg);
+          frameEl.appendChild(orn);
+        });
+        (frameCfg.motes || []).forEach(m => {
+          const mt = document.createElement('span');
+          mt.className = 'ag-frame-mote';
+          mt.style.cssText = m.css;
+          frameEl.appendChild(mt);
+        });
+        b.appendChild(frameEl);
+      }
+
       function applyAll() {
         syncAudioControls();
         const t = getTheme();
@@ -1257,7 +1329,8 @@
           const a = b.querySelector('.ag-bubble-sticker-action');
           if (s) s.src = t.sticker;
           if (a) a.src = t.actionSticker;
-          b.querySelectorAll('.ag-sparkle').forEach(sp => { sp.textContent = t.sparkle || '✦'; });
+          b.querySelectorAll('.ag-sparkle').forEach(sp => sp.remove());
+          syncBubbleFrame(b, t.id);
         });
 
         syncInputSticker();
@@ -1266,11 +1339,29 @@
         });
       }
 
-      // Wire bubble hover burst
-      function wireBubbleHover(b) {
-        b.addEventListener('mouseenter', () => spawnHoverBurst(b, activeId));
-      }
-      document.querySelectorAll('.ag-custom-user-bubble').forEach(wireBubbleHover);
+      // Lightweight multi-layer 3D parallax matching Antigravity
+      let pxRaf = null, lastMx = -9999, lastMy = -9999, tPx = 0, tPy = 0;
+      document.addEventListener('mousemove', (e) => {
+        if (document.hidden) return;
+        if (Math.abs(e.clientX - lastMx) < 3 && Math.abs(e.clientY - lastMy) < 3) return;
+        lastMx = e.clientX; lastMy = e.clientY;
+        tPx = -(((e.clientX / Math.max(1, window.innerWidth)) - 0.5) * 30);
+        tPy = -(((e.clientY / Math.max(1, window.innerHeight)) - 0.5) * 20);
+        if (!pxRaf) {
+          pxRaf = requestAnimationFrame(() => {
+            pxRaf = null;
+            bgEl.style.transform = 'translate3d(' + (tPx * 0.35).toFixed(1) + 'px,' + (tPy * 0.35).toFixed(1) + 'px,0) scale(1.04)';
+            const glowEl = document.getElementById('ag-ambient-glow');
+            if (glowEl) glowEl.style.transform = 'translate3d(' + (tPx * 0.6).toFixed(1) + 'px,' + (tPy * 0.6).toFixed(1) + 'px,0) scale(1.05)';
+            const layers = decorEl.getElementsByClassName('ag-art-layer');
+            for (let i = 0; i < layers.length; i++) {
+              const d = layers[i].dataset.depth;
+              const mult = d === 'near' ? 1.55 : (d === 'far' ? 0.5 : 1.05);
+              layers[i].style.transform = 'translate3d(' + (tPx * mult).toFixed(1) + 'px,' + (tPy * mult).toFixed(1) + 'px,0)';
+            }
+          });
+        }
+      }, { passive: true });
 
       // Wire Typing Reaction in Simulator
       function clearTyping() {
@@ -1347,13 +1438,10 @@
         b.innerHTML = `
           <img class="ag-bubble-sticker" src="${t.sticker}" alt="" />
           <img class="ag-bubble-sticker-action" src="${t.actionSticker}" alt="" />
-          <span class="ag-sparkle s1">${t.sparkle || '✦'}</span>
-          <span class="ag-sparkle s2">${t.sparkle || '✦'}</span>
-          <span class="ag-sparkle s3">${t.sparkle || '✦'}</span>
           <div></div>
         `;
         b.lastElementChild.textContent = txt;
-        wireBubbleHover(b);
+        syncBubbleFrame(b, t.id);
         msgList.appendChild(b);
         msgList.scrollTop = msgList.scrollHeight;
         inputEl.value = '';
