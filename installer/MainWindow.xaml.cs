@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using KuroLabSetup.ViewModels;
+using WinForms = System.Windows.Forms;
 
 namespace KuroLabSetup
 {
@@ -13,10 +14,19 @@ namespace KuroLabSetup
             InitializeComponent();
             viewModel = new MainViewModel();
             viewModel.RequestClose += Close;
-            viewModel.RequestShowDialog += (title, message) =>
-                MessageBox.Show(this, message, title, MessageBoxButton.OK, MessageBoxImage.Information);
+            viewModel.RequestBrowseFolder += BrowseForFolder;
             DataContext = viewModel;
             Loaded += async (s, e) => await viewModel.InitializeAsync();
+        }
+
+        private string BrowseForFolder(string initialPath)
+        {
+            using (var dlg = new WinForms.FolderBrowserDialog())
+            {
+                dlg.SelectedPath = initialPath;
+                dlg.ShowNewFolderButton = false;
+                return dlg.ShowDialog() == WinForms.DialogResult.OK ? dlg.SelectedPath : null;
+            }
         }
 
         private void DragHeader_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

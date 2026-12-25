@@ -15,9 +15,7 @@ namespace KuroLabSetup.Services
         private readonly string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         private const string TaskName = "KuroLabAutoGuard";
 
-        public string AgDir { get { return Path.Combine(localAppData, "Programs", "antigravity"); } }
-        public string AgExe { get { return Path.Combine(AgDir, "Antigravity.exe"); } }
-        public string AgResources { get { return Path.Combine(AgDir, "resources"); } }
+        public string DefaultAgDir { get { return Path.Combine(localAppData, "Programs", "antigravity"); } }
         public string KuroDir { get { return Path.Combine(localAppData, "KuroLab"); } }
         public string KuroBundle { get { return Path.Combine(KuroDir, "clean_bundle.js"); } }
         public string KuroRepack { get { return Path.Combine(KuroDir, "repack_asar.js"); } }
@@ -25,11 +23,18 @@ namespace KuroLabSetup.Services
         public string KuroGuardVbs { get { return Path.Combine(KuroDir, "KuroLab-Guard.vbs"); } }
         public string ShortcutsLog { get { return Path.Combine(KuroDir, "wrapped_shortcuts.txt"); } }
 
-        public EnvironmentStatus InspectEnvironment()
+        private string GetAgExe(string agDir) { return Path.Combine(agDir, "Antigravity.exe"); }
+        private string GetAgResources(string agDir) { return Path.Combine(agDir, "resources"); }
+
+        public EnvironmentStatus InspectEnvironment(string agDir)
         {
+            string dir = string.IsNullOrWhiteSpace(agDir) ? DefaultAgDir : agDir.Trim();
+            string exe = GetAgExe(dir);
+            string res = GetAgResources(dir);
+
             var status = new EnvironmentStatus
             {
-                AntigravityFound = File.Exists(AgExe) && File.Exists(Path.Combine(AgResources, "app.asar")),
+                AntigravityFound = File.Exists(exe) && File.Exists(Path.Combine(res, "app.asar")),
                 AutoGuardActive = CheckScheduledTaskExists() || File.Exists(KuroLauncherVbs),
                 AntigravityVersion = "",
                 KuroLabInstalled = false
@@ -42,7 +47,7 @@ namespace KuroLabSetup.Services
                 string tempRepack = Path.Combine(Path.GetTempPath(), "kurolab_status_check.js");
                 ExtractResourceText("repack_asar.js", tempRepack);
                 string output;
-                int code = RunNodeScript(tempRepack, "--status", out output);
+                int code = RunNodeScript(exe, tempRepack, "--status --resources \"" + res + "\"", out output);
                 try { File.Delete(tempRepack); } catch { }
                 if (code == 0 && !string.IsNullOrWhiteSpace(output))
                 {
@@ -55,8 +60,12 @@ namespace KuroLabSetup.Services
             return status;
         }
 
-        public void Install(bool enableGuard, Action<int, string> onProgress, Action<string> onLog)
+        public void Install(string agDir, bool enableGuard, Action<int, string> onProgress, Action<string> onLog)
         {
+            string dir = string.IsNullOrWhiteSpace(agDir) ? DefaultAgDir : agDir.Trim();
+            string exe = GetAgExe(dir);
+            string res = GetAgResources(dir);
+
             onProgress(18, "closing");
             CloseAntigravityProcesses(onLog);
 
@@ -68,36 +77,40 @@ namespace KuroLabSetup.Services
 
             onProgress(65, "patching");
             string output;
-            int code = RunNodeScript(KuroRepack, "--install --bundle \"" + KuroBundle + "\"", out output);
+            int code = RunNodeScript(exe, KuroRepack, "--install --bundle \"" + KuroBundle + "\" --resources \"" + res + "\"", out output);
             if (!string.IsNullOrWhiteSpace(output)) onLog(output.Trim());
             if (code != 0) throw new InvalidOperationException("Repack failed (exit code " + code + ").");
 
             if (enableGuard)
             {
                 onProgress(86, "guard");
-                SetupAutoGuard(onLog);
+                SetupAutoGuard(dir, onLog);
             }
             else
             {
-                RemoveAutoGuard(onLog);
+                RemoveAutoGuard(dir, onLog);
             }
 
             onProgress(100, "done");
         }
 
-        public void Uninstall(Action<int, string> onProgress, Action<string> onLog)
+        public void Uninstall(string agDir, Action<int, string> onProgress, Action<string> onLog)
         {
+            string dir = string.IsNullOrWhiteSpace(agDir) ? DefaultAgDir : agDir.Trim();
+            string exe = GetAgExe(dir);
+            string res = GetAgResources(dir);
+
             onProgress(20, "closing");
             CloseAntigravityProcesses(onLog);
 
             onProgress(50, "removing_guard");
-            RemoveAutoGuard(onLog);
+            RemoveAutoGuard(dir, onLog);
 
             onProgress(78, "restoring");
             string tempRepack = Path.Combine(Path.GetTempPath(), "kurolab_uninstall.js");
             ExtractResourceText("repack_asar.js", tempRepack);
             string output;
-            int code = RunNodeScript(tempRepack, "--uninstall", out output);
+            int code = RunNodeScript(exe, tempRepack, "--uninstall --resources \"" + res + "\"", out output);
             try { File.Delete(tempRepack); } catch { }
             if (!string.IsNullOrWhiteSpace(output)) onLog(output.Trim());
             if (code != 0) throw new InvalidOperationException("Restore failed (exit code " + code + ").");
@@ -106,14 +119,15 @@ namespace KuroLabSetup.Services
             onProgress(100, "done");
         }
 
-        public void LaunchAntigravity(bool viaGuard, Action<string> onLog)
+        public void LaunchAntigravity(string agDir, bool viaGuard, Action<string> onLog)
         {
+            string exe = GetAgExe(string.IsNullOrWhiteSpace(agDir) ? DefaultAgDir : agDir.Trim());
             try
             {
                 if (viaGuard && File.Exists(KuroLauncherVbs))
                     Process.Start(new ProcessStartInfo("wscript.exe", "\"" + KuroLauncherVbs + "\"") { UseShellExecute = true });
-                else if (File.Exists(AgExe))
-                    Process.Start(new ProcessStartInfo(AgExe) { UseShellExecute = true });
+                else if (File.Exists(exe))
+                    Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });
             }
             catch (Exception ex) { onLog("Launch warning: " + ex.Message); }
         }
@@ -129,16 +143,20 @@ namespace KuroLabSetup.Services
             Thread.Sleep(600);
         }
 
-        private void SetupAutoGuard(Action<string> onLog)
+        private void SetupAutoGuard(string agDir, Action<string> onLog)
         {
+            string exe = GetAgExe(agDir);
+            string res = GetAgResources(agDir);
+
             string launcherVbs =
                 "Set sh = CreateObject(\"WScript.Shell\")\r\n" +
                 "Set env = sh.Environment(\"Process\")\r\n" +
                 "env(\"ELECTRON_RUN_AS_NODE\") = \"1\"\r\n" +
-                "agExe = sh.ExpandEnvironmentStrings(\"%LOCALAPPDATA%\\Programs\\antigravity\\Antigravity.exe\")\r\n" +
+                "agExe = \"" + exe.Replace("\"", "\"\"") + "\"\r\n" +
+                "agRes = \"" + res.Replace("\"", "\"\"") + "\"\r\n" +
                 "repackJs = sh.ExpandEnvironmentStrings(\"%LOCALAPPDATA%\\KuroLab\\repack_asar.js\")\r\n" +
                 "bundleJs = sh.ExpandEnvironmentStrings(\"%LOCALAPPDATA%\\KuroLab\\clean_bundle.js\")\r\n" +
-                "sh.Run \"\"\"\" & agExe & \"\"\" \"\"\" & repackJs & \"\"\" --guard --bundle \"\"\" & bundleJs & \"\"\"\", 0, True\r\n" +
+                "sh.Run \"\"\"\" & agExe & \"\"\" \"\"\" & repackJs & \"\"\" --guard --bundle \"\"\" & bundleJs & \"\"\" --resources \"\"\" & agRes & \"\"\"\", 0, True\r\n" +
                 "env.Remove \"ELECTRON_RUN_AS_NODE\"\r\n" +
                 "args = \"\"\r\n" +
                 "For i = 0 To WScript.Arguments.Count - 1\r\n" +
@@ -154,24 +172,25 @@ namespace KuroLabSetup.Services
                 "If procs.Count = 0 Then\r\n" +
                 "  Set env = sh.Environment(\"Process\")\r\n" +
                 "  env(\"ELECTRON_RUN_AS_NODE\") = \"1\"\r\n" +
-                "  agExe = sh.ExpandEnvironmentStrings(\"%LOCALAPPDATA%\\Programs\\antigravity\\Antigravity.exe\")\r\n" +
+                "  agExe = \"" + exe.Replace("\"", "\"\"") + "\"\r\n" +
+                "  agRes = \"" + res.Replace("\"", "\"\"") + "\"\r\n" +
                 "  repackJs = sh.ExpandEnvironmentStrings(\"%LOCALAPPDATA%\\KuroLab\\repack_asar.js\")\r\n" +
                 "  bundleJs = sh.ExpandEnvironmentStrings(\"%LOCALAPPDATA%\\KuroLab\\clean_bundle.js\")\r\n" +
-                "  sh.Run \"\"\"\" & agExe & \"\"\" \"\"\" & repackJs & \"\"\" --guard --bundle \"\"\" & bundleJs & \"\"\"\", 0, True\r\n" +
+                "  sh.Run \"\"\"\" & agExe & \"\"\" \"\"\" & repackJs & \"\"\" --guard --bundle \"\"\" & bundleJs & \"\"\" --resources \"\"\" & agRes & \"\"\"\", 0, True\r\n" +
                 "End If\r\n";
             File.WriteAllText(KuroGuardVbs, guardVbs, Encoding.ASCII);
 
             string schOut;
             int schCode = RunHidden("schtasks.exe", "/Create /F /SC ONLOGON /TN \"" + TaskName + "\" /TR \"wscript.exe \\\"" + KuroGuardVbs + "\\\"\"", out schOut);
             onLog(schCode == 0 ? "Registered Auto-Guard logon task." : "Logon task note: " + schOut.Trim());
-            WrapShortcuts(onLog);
+            WrapShortcuts(agDir, onLog);
         }
 
-        private void RemoveAutoGuard(Action<string> onLog)
+        private void RemoveAutoGuard(string agDir, Action<string> onLog)
         {
             string schOut;
             RunHidden("schtasks.exe", "/Delete /F /TN \"" + TaskName + "\"", out schOut);
-            RestoreShortcuts(onLog);
+            RestoreShortcuts(agDir, onLog);
             try { if (File.Exists(KuroLauncherVbs)) File.Delete(KuroLauncherVbs); } catch { }
             try { if (File.Exists(KuroGuardVbs)) File.Delete(KuroGuardVbs); } catch { }
             onLog("Auto-Guard removed.");
@@ -183,8 +202,9 @@ namespace KuroLabSetup.Services
             return RunHidden("schtasks.exe", "/Query /TN \"" + TaskName + "\"", out outText) == 0;
         }
 
-        private void WrapShortcuts(Action<string> onLog)
+        private void WrapShortcuts(string agDir, Action<string> onLog)
         {
+            string exe = GetAgExe(agDir);
             try
             {
                 var candidates = new List<string>();
@@ -201,12 +221,12 @@ namespace KuroLabSetup.Services
                     {
                         dynamic sc = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { lnkPath });
                         string target = (sc.TargetPath ?? "").ToString();
-                        if (target.Equals(AgExe, StringComparison.OrdinalIgnoreCase))
+                        if (target.Equals(exe, StringComparison.OrdinalIgnoreCase))
                         {
                             sc.TargetPath = Path.Combine(Environment.SystemDirectory, "wscript.exe");
                             sc.Arguments = "\"" + KuroLauncherVbs + "\"";
-                            sc.WorkingDirectory = AgDir;
-                            sc.IconLocation = AgExe + ",0";
+                            sc.WorkingDirectory = agDir;
+                            sc.IconLocation = exe + ",0";
                             sc.Save();
                             wrapped.Add(lnkPath);
                         }
@@ -222,8 +242,9 @@ namespace KuroLabSetup.Services
             catch (Exception ex) { onLog("Shortcut note: " + ex.Message); }
         }
 
-        private void RestoreShortcuts(Action<string> onLog)
+        private void RestoreShortcuts(string agDir, Action<string> onLog)
         {
+            string exe = GetAgExe(agDir);
             try
             {
                 var paths = new List<string>();
@@ -247,10 +268,10 @@ namespace KuroLabSetup.Services
                         string args = (sc.Arguments ?? "").ToString();
                         if (args.IndexOf("KuroLab-Launcher.vbs", StringComparison.OrdinalIgnoreCase) >= 0)
                         {
-                            sc.TargetPath = AgExe;
+                            sc.TargetPath = exe;
                             sc.Arguments = "";
-                            sc.WorkingDirectory = AgDir;
-                            sc.IconLocation = AgExe + ",0";
+                            sc.WorkingDirectory = agDir;
+                            sc.IconLocation = exe + ",0";
                             sc.Save();
                             restored++;
                         }
@@ -269,11 +290,11 @@ namespace KuroLabSetup.Services
             try { results.AddRange(Directory.GetFiles(dir, "*Antigravity*.lnk", SearchOption.AllDirectories)); } catch { }
         }
 
-        private int RunNodeScript(string scriptPath, string extraArgs, out string output)
+        private static int RunNodeScript(string agExe, string scriptPath, string extraArgs, out string output)
         {
             var psi = new ProcessStartInfo
             {
-                FileName = AgExe,
+                FileName = agExe,
                 Arguments = "\"" + scriptPath + "\" " + extraArgs,
                 UseShellExecute = false,
                 CreateNoWindow = true,

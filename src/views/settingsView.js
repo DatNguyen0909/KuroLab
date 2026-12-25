@@ -5,9 +5,8 @@
 const SettingsView = (function () {
     const SETTINGS_I18N = {
         vi: {
-            releaseBadge: 'v1.0 · Bản phát hành đầu tiên',
-            releaseTitle: 'KuroLab — Chibi Coding Companions',
-            releaseDesc: '24 chủ đề Chibi (144 SVG động) · 24 bộ nhạc nền & tiếng gõ phím 0 KB MP3 · Đồng bộ 9 mùa lễ hội & tự giữ Theme khi cập nhật.',
+            releaseTitle: 'KuroLab',
+            releaseBadge: 'v1.0',
             toggleTitle: 'Giao diện tùy chỉnh (Custom Theme)',
             toggleDesc: 'Gạt tắt (OFF) để quay về giao diện mặc định gốc (Default) ngay lập tức.',
             seasonTitle: '🗓️ Đồng bộ theo Mùa & Lễ hội',
@@ -53,9 +52,8 @@ const SettingsView = (function () {
             bgCustomBtn: '📁 Ảnh / GIF của tôi...'
         },
         en: {
-            releaseBadge: 'v1.0 · First Release',
-            releaseTitle: 'KuroLab — Chibi Coding Companions',
-            releaseDesc: '24 Chibi themes (144 animated SVGs) · 24 bespoke BGM & keystroke profiles (0 KB MP3) · 9-season Auto-Sync & Update Auto-Guard.',
+            releaseTitle: 'KuroLab',
+            releaseBadge: 'v1.0',
             toggleTitle: 'Enable Custom Theme',
             toggleDesc: 'Switch OFF to instantly restore the native default Antigravity interface.',
             seasonTitle: '🗓️ Seasonal & Holiday Sync',
@@ -194,11 +192,8 @@ const SettingsView = (function () {
             </div>
 
             <div class="ag-release-card">
-                <div class="ag-release-head">
-                    <span class="ag-release-title">${txt.releaseTitle}</span>
-                    <span class="ag-release-badge">${txt.releaseBadge}</span>
-                </div>
-                <div class="ag-release-desc">${txt.releaseDesc}</div>
+                <span class="ag-release-title">${txt.releaseTitle}</span>
+                <span class="ag-release-badge">${txt.releaseBadge}</span>
             </div>
 
             <div class="ag-toggle-card">
