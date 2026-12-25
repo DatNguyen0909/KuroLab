@@ -21,8 +21,6 @@
             d="M 0,0 L 1140,0 L 1108,50 Q 1098,62 1080,62 L 656,62 Q 638,62 628,80 Q 612,107 570,107 Q 528,107 512,80 Q 502,62 484,62 L 60,62 Q 42,62 32,50 Z" />
           <path fill="none" stroke="url(#klRimGrad)" stroke-width="1.8"
             d="M 1,0 L 32,50 Q 42,62 60,62 L 484,62 Q 502,62 512,80 Q 528,107 570,107 Q 612,107 628,80 Q 638,62 656,62 L 1080,62 Q 1098,62 1108,50 L 1139,0" />
-          <path id="rimPulse" class="kl-rim-pulse" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"
-            d="M 1,0 L 32,50 Q 42,62 60,62 L 484,62 Q 502,62 512,80 Q 528,107 570,107 Q 612,107 628,80 Q 638,62 656,62 L 1080,62 Q 1098,62 1108,50 L 1139,0" />
         </svg>
 
         <div class="kl-pill-slider" id="pillSlider"></div>
@@ -32,7 +30,7 @@
           <button type="button" class="kl-nav-tab" data-site-tab="product"><span>🎮</span><span data-i18n="navProduct">Sản phẩm</span></button>
         </div>
 
-        <div></div>
+        <div class="kl-notch-spacer"></div>
 
         <div class="kl-nav-side">
           <button type="button" class="kl-nav-tab" data-site-tab="community"><span>🌐</span><span data-i18n="navCommunity">Cộng đồng</span><span class="kl-soon-pill">Soon</span></button>
@@ -93,33 +91,30 @@
   </header>`;
   }
 
-  function moveSlider(el, firePulse) {
+  function moveSlider(el) {
     const notchBar = document.getElementById('notchBar');
     const pillSlider = document.getElementById('pillSlider');
-    const rimPulse = document.getElementById('rimPulse');
     if (!el || !notchBar || !pillSlider) return;
     const barRect = notchBar.getBoundingClientRect();
     const elRect = el.getBoundingClientRect();
-    pillSlider.style.left = Math.round(elRect.left - barRect.left) + 'px';
+    pillSlider.style.left = Math.round(elRect.left - barRect.left + notchBar.scrollLeft) + 'px';
     pillSlider.style.top = Math.round(elRect.top - barRect.top) + 'px';
     pillSlider.style.width = Math.round(elRect.width) + 'px';
     pillSlider.style.height = Math.round(elRect.height) + 'px';
     pillSlider.style.opacity = '1';
-    if (firePulse && rimPulse) {
-      rimPulse.classList.remove('fire');
-      void rimPulse.getBoundingClientRect();
-      rimPulse.classList.add('fire');
-    }
   }
 
-  function setActiveTab(tabId, firePulse) {
+  function setActiveTab(tabId) {
     let activeEl = null;
     document.querySelectorAll('.kl-nav-tab[data-site-tab]').forEach(btn => {
       const isAct = btn.getAttribute('data-site-tab') === tabId;
       btn.classList.toggle('active', isAct);
       if (isAct) activeEl = btn;
     });
-    moveSlider(activeEl, firePulse);
+    if (activeEl && window.matchMedia('(max-width: 900px), (max-height: 520px)').matches) {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    }
+    moveSlider(activeEl);
   }
 
   function syncLangUI(lang) {

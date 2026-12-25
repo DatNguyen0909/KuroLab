@@ -6,16 +6,18 @@
     return `
   <section id="page-product" class="kl-page">
   <button type="button" class="sidebar-reopen-btn" id="sidebar-reopen-btn" title="Mở danh sách chủ đề">☰</button>
+  <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop"></div>
   <div class="shell" id="app-shell">
     <header class="topbar">
       <div class="topbar-left">
+        <button type="button" class="seg-btn mobile-drawer-btn" id="mobile-drawer-btn" title="Chọn chủ đề">☰ <span id="mobile-drawer-lbl">Themes</span></button>
         <div class="nav-pills">
           <button class="seg-btn active" id="tab-sim">💬 Chat Simulator</button>
           <button class="seg-btn" id="tab-gal">🎨 144-SVG Showcase</button>
         </div>
       </div>
       <!-- Open center cradle reserved for the curved-notch KuroLab medallion -->
-      <div></div>
+      <div class="topbar-spacer"></div>
       <div class="controls">
         <div class="studio-settings-wrap" id="studio-settings-wrap">
           <button type="button" class="seg-btn studio-settings-trigger" id="studio-settings-btn" aria-haspopup="true" aria-expanded="false">
@@ -329,6 +331,7 @@
             activeId = 'none';
             syncSeasonBtn();
             applyAll();
+            closeMobileDrawer();
           });
           listEl.appendChild(defCard);
         }
@@ -360,6 +363,7 @@
               syncSeasonBtn();
               applyAll();
               if (sfxEnabled) SoundService.playKeystroke(t.id, true);
+              closeMobileDrawer();
             });
             listEl.appendChild(card);
           }
@@ -439,14 +443,19 @@
         callout.style.border = '1px solid ' + seasonTheme.bubbleBorder;
         callout.style.boxShadow = '0 2px 10px rgba(0,0,0,0.25)';
         callout.innerHTML = `
-          <img class="ag-season-callout-icon" src="${seasonTheme.sticker}" alt="" />
-          <span style="opacity:0.82; color:${seasonTheme.bubbleText};">${ui.seasonTodayLabel}</span>
-          <strong style="color:${seasonTheme.bubbleText}; font-weight:600;">${seasonLbl}</strong>
-          <span style="opacity:0.6; color:${seasonTheme.bubbleText};">•</span>
-          <strong style="color:${seasonTheme.accent}; font-weight:700;">${seasonLoc.name}</strong>
-          <span class="ag-season-status-pill" style="background:${autoSeason ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.12)'}; color:${autoSeason ? '#6ee7b7' : '#e4e4e7'}; border:1px solid ${autoSeason ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.18)'};">
-            ${autoSeason ? ui.seasonActiveTag : ui.seasonReadyTag}
-          </span>
+          <div class="ag-season-callout-top">
+            <span class="ag-season-callout-label" style="color:${seasonTheme.bubbleText};">${ui.seasonTodayLabel}</span>
+            <span class="ag-season-status-pill" style="background:${autoSeason ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.12)'}; color:${autoSeason ? '#6ee7b7' : '#e4e4e7'}; border:1px solid ${autoSeason ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.18)'};">
+              ${autoSeason ? ui.seasonActiveTag : ui.seasonReadyTag}
+            </span>
+          </div>
+          <div class="ag-season-callout-main">
+            <img class="ag-season-callout-icon" src="${seasonTheme.sticker}" alt="" />
+            <div class="ag-season-callout-text">
+              <div class="ag-season-callout-name" style="color:${seasonTheme.accent};">${seasonLoc.name}</div>
+              <div class="ag-season-callout-season" style="color:${seasonTheme.bubbleText};">${seasonLbl}</div>
+            </div>
+          </div>
         `;
       }
 
@@ -485,6 +494,8 @@
         if (volTitle) volTitle.textContent = lang === 'vi' ? '🔊 Âm lượng' : '🔊 Volume';
         const ssLbl = document.getElementById('studio-settings-label');
         if (ssLbl) ssLbl.textContent = lang === 'vi' ? 'Cài đặt' : 'Settings';
+        const mdLbl = document.getElementById('mobile-drawer-lbl');
+        if (mdLbl) mdLbl.textContent = lang === 'vi' ? 'Chủ đề' : 'Themes';
         const ssTitle = document.getElementById('studio-settings-title');
         if (ssTitle) ssTitle.textContent = lang === 'vi' ? '🎛️ Cài đặt Studio & Âm thanh' : '🎛️ Studio Audio & Display';
         const sideTitle = document.getElementById('side-title');
@@ -905,25 +916,49 @@
       document.getElementById('season-switch').addEventListener('change', (e) => toggleAutoSeason(e.target.checked));
       document.getElementById('season-callout').addEventListener('click', () => toggleAutoSeason());
 
-      // Collapsible Full-Height Left Theme Sidebar (PC & Mobile)
+      // Collapsible Full-Height Left Theme Sidebar (PC & Mobile Drawer)
       const appShell = document.getElementById('app-shell');
       const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
       const sidebarReopenBtn = document.getElementById('sidebar-reopen-btn');
+      const mobileDrawerBtn = document.getElementById('mobile-drawer-btn');
+      const mobileBackdrop = document.getElementById('mobile-sidebar-backdrop');
+      const isMobileStudio = () => window.matchMedia('(max-width: 900px), (max-height: 520px)').matches;
+      const setMobileDrawer = (open) => {
+        if (!appShell) return;
+        appShell.classList.toggle('mobile-drawer-open', open);
+        if (mobileBackdrop) mobileBackdrop.classList.toggle('open', open);
+      };
+      function closeMobileDrawer() {
+        if (isMobileStudio()) setMobileDrawer(false);
+      }
       const syncSidebarCollapse = (collapsed) => {
         if (!appShell) return;
+        if (isMobileStudio()) {
+          setMobileDrawer(!collapsed);
+          return;
+        }
         appShell.classList.toggle('sidebar-collapsed', collapsed);
         document.body.classList.toggle('studio-sidebar-collapsed', collapsed);
         if (sidebarToggleBtn) sidebarToggleBtn.textContent = collapsed ? '☰' : '◀';
         requestAnimationFrame(() => {
-          if (KuroWeb.SiteHeader) KuroWeb.SiteHeader.moveSlider(document.querySelector('.kl-nav-tab.active'), false);
+          if (KuroWeb.SiteHeader) KuroWeb.SiteHeader.moveSlider(document.querySelector('.kl-nav-tab.active'));
         });
       };
       if (sidebarToggleBtn) {
-        sidebarToggleBtn.addEventListener('click', () => syncSidebarCollapse(!appShell.classList.contains('sidebar-collapsed')));
+        sidebarToggleBtn.addEventListener('click', () => {
+          if (isMobileStudio()) { setMobileDrawer(false); return; }
+          syncSidebarCollapse(!appShell.classList.contains('sidebar-collapsed'));
+        });
         sidebarToggleBtn.textContent = '◀';
       }
       if (sidebarReopenBtn) {
         sidebarReopenBtn.addEventListener('click', () => syncSidebarCollapse(false));
+      }
+      if (mobileDrawerBtn) {
+        mobileDrawerBtn.addEventListener('click', () => setMobileDrawer(!appShell.classList.contains('mobile-drawer-open')));
+      }
+      if (mobileBackdrop) {
+        mobileBackdrop.addEventListener('click', () => setMobileDrawer(false));
       }
 
       // Studio Settings Popover (grouped Season + SFX + BGM + Volume + Dim)
