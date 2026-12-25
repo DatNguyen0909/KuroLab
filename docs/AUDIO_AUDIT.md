@@ -27,7 +27,7 @@ Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP
 | 3 | `code-cat` | Lo-Fi Đêm Khuya | Lo-Fi Hip-Hop Study | 128 bước (4/4 · 28.2s) | ✅ **Đợt 1** | 4 phần Micro-Swing: Vinyl & Jazz Intro → Boom-Bap Groove → Neo-Soul Guitar Solo → Drum-Drop Breathe khép vòng êm |
 | 4 | `matcha-panda` | Trà Chiều Rừng Trúc | Chinese Pipa & Muyu Courtyard | 128 bước (4/4 · 26.2s) | ✅ **Đợt 7** | Đàn Tỳ Bà (`pipaAt` + vê dây Luân Chỉ `pipaRollAt`) + Mõ gỗ Trung Hoa (`muyuAt`) + Cổ Tranh + Sáo Địch Tử đối đáp Tỳ Bà tươi vui + tiếng chén trà sứ (`teaClinkAt`) |
 | 5 | `onsen-capybara` | Suối Nóng Yuzu | Chill Onsen Spa & Shinobue | 128 bước (4/4 · 30.1s) | ✅ **Đợt 6** | Chill-Spa Piano ấm + giọt nước suối (`waterDropAt`) + ống tre *Shishi-odoshi* (`shishiOdoshiAt`) + Koto + Sáo Trúc quãng cao trong trẻo (`shinobueNoteAt` ngân vắt sang đầu Hồi 4) |
-| 6 | `wise-owl` | Đêm Thư Viện Cổ | Acoustic Fingerstyle | 32 bước (4/4) | ⏳ Chờ đợt | Guitar dây nylon rải cổ điển + Piano trầm lắng |
+| 6 | `wise-owl` | Đêm Thư Viện Cổ | Cổ Phong Nho Giáo (Yu Mode Am) | 128 bước (4/4 · 34.6s) | ✅ **Đợt 8** | Quãng 5 mở Đàn Cổ Cầm (`guqinAt`) + Cổ Tranh vuốt *Gua Zou* & nhấn *Rou Xian* (`'press'`) + Sáo Trúc đối đáp từ Hồi 2 và hát điệp khúc vắt sang đầu Hồi 4 |
 | 7 | `sakura-bunny` | Gió Hoa Anh Đào | Japanese Koto × Ghibli Hop | 128 bước (4/4 · 27.5s) | ✅ **Đợt 5** | Đàn Koto dây tơ (`kotoAt` nhấn *oshide*) + Hộp nhạc gỗ (`musicBoxAt`) + Piano nhảy nhịp staccato + rẽ chuyển điệu Ghibli `Gm6→Bbmaj7→C6` + chuông gió Furin (`suzuBellAt`) |
 | 8 | `ice-penguin` | Tuyết Rơi Bắc Cực | Winter Music-Box | 32 bước (4/4) | ⏳ Chờ đợt | Piano & Celesta trong trẻo như tuyết rơi |
 | 9 | `noel-snowman` | Đêm Noel Ấm Áp | Fireside Ballad | 32 bước (4/4) | ⏳ Chờ đợt | Hợp âm ấm áp bên lò sưởi, chuông Celesta dịu |
@@ -37,7 +37,7 @@ Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP
 | 13 | `fox-chibi` | Hoàng Hôn Đền Inari | Anime / Ghibli Twilight | 32 bước (4/4) | ⏳ Chờ đợt | Koto + Ocarina hoàng hôn giàu chất tự sự |
 | 14 | `tet-lion` | Khúc Xuân Rộn Ràng | Lễ hội Đông Á | 32 bước (4/4) | ⏳ Chờ đợt | Đàn Tranh + Sáo tươi vui, nhịp lễ hội nhưng vẫn êm khi loop |
 | 15 | `midautumn-carp` | Đêm Hội Trăng Rằm | Đêm trăng Đông Á | 32 bước (4/4) | ⏳ Chờ đợt | Guitar + Đàn Tranh đầm sen ánh trăng |
-| 16 | `fire-phoenix` | Phượng Hoàng Niết Bàn | Cinematic / Epic Soft | 32 bước (4/4) | ⏳ Chờ đợt | Harp + Piano + Pad hùng tráng nhưng mượt, không gắt |
+| 16 | `fire-phoenix` | Phượng Hoàng Niết Bàn | Cổ Phong Tiên Hiệp (Yu Mode Dm) | 128 bước (4/4 · 30.7s) | ✅ **Đợt 8** | Vòng bi tráng `Dm9→Csus2→Bbadd9→Am7` + Cổ Tranh vuốt lửa *Gua Zou* + trống đại cổ trầm êm (`softTangguAt`) + Sáo Phượng Hoàng vút cao vắt sang Hồi 4 |
 | 17 | `ocean-shark` | Sóng Biển Sâu | Deep Ocean Ambient | 32 bước (4/4) | ⏳ Chờ đợt | Harp + Piano + Sub-Pad sâu thẳm theo nhịp thủy triều |
 | 18 | `gangster-pawn` | Jazz Đêm Noir | Late-Night Jazz (12/8) | 96 bước (12/8 · 23.0s) | ✅ **Đợt 2** | Tam tấu Contrabass gỗ + Chổi sắt + Vibraphone rung motor giữ groove; Saxophone lưỡi gà `WaveShaper` lên sân điểm nhấn Phần 2 & 3 (kiểu TFT 10) |
 | 19 | `moon-witch` | Vũ Điệu Ánh Trăng | Fantasy Waltz (3/4) | 96 bước (3/4 · 23.0s) | ✅ **Đợt 1** | 4 chương Waltz 3/4: Hộp nhạc Celesta → Mở sáng Sol Trưởng + Piano → Sáo Ocarina sao băng → Harp rút Bass nối êm về `Em9` |

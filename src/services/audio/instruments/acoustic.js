@@ -6,6 +6,7 @@
 function createAcousticInstruments(engine) {
     const kotoCache = new Map();
     const pipaCache = new Map();
+    const guqinCache = new Map();
 
     // ---- Audio v2 Physical-Modeling Acoustic Helpers (Guzheng, Deep Bamboo Xiao, Upright Bass, Vibraphone, Wire Brush, Cane-Reed Saxophone) ----
     const guzhengCache = new Map();
@@ -60,7 +61,13 @@ function createAcousticInstruments(engine) {
         const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
         const src = engine.ctx.createBufferSource();
         src.buffer = getGuzhengBuffer(midi);
-        if (bendSemitones) {
+        if (bendSemitones === 'press') {
+            src.detune.setValueAtTime(0, t0);
+            src.detune.setValueAtTime(0, t0 + 0.12);
+            src.detune.linearRampToValueAtTime(65, t0 + 0.28);
+            src.detune.linearRampToValueAtTime(15, t0 + 0.55);
+            src.detune.linearRampToValueAtTime(0, t0 + 0.80);
+        } else if (bendSemitones) {
             src.playbackRate.setValueAtTime(Math.pow(2, bendSemitones / 12), t0);
             src.playbackRate.exponentialRampToValueAtTime(1.0, t0 + 0.14);
         } else {
@@ -857,8 +864,66 @@ function createAcousticInstruments(engine) {
         o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.06); o2.stop(t0 + dur + 0.06);
     }
 
+    // Ancient 7-String Guqin (Cổ Cầm — Deep, woody, mellow scholar silk-string with slow slide)
+    function getGuqinBuffer(midi) {
+        if (guqinCache.has(midi)) return guqinCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 3.0);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 3));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.28 + (tri * 2 - 1) * 0.72;
+        }
+        for (let p = 0; p < 6; p++) {
+            let prev = ring[N - 1];
+            for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.52 * cur + 0.48 * prev; prev = cur; }
+        }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        for (let i = N; i < len; i++) out[i] = 0.9975 * (0.52 * out[i - N] + 0.48 * out[i - N + 1]);
+        let peak = 0.001; for (let i = 0; i < Math.min(len, N * 4); i++) peak = Math.max(peak, Math.abs(out[i]));
+        for (let i = 0; i < len; i++) out[i] *= (0.78 / peak);
+        const att = Math.floor(sr * 0.009), rel = Math.floor(sr * 0.08);
+        for (let i = 0; i < att; i++) out[i] *= 0.5 * (1 - Math.cos((Math.PI * i) / att));
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        guqinCache.set(midi, buf);
+        return buf;
+    }
+
+    function guqinAt(midi, vol, when, slideSemi, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getGuqinBuffer(midi);
+        if (slideSemi) { src.detune.setValueAtTime(slideSemi * 100, t0); src.detune.linearRampToValueAtTime(0, t0 + 0.26); }
+        const body = engine.ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 420; body.Q.value = 1.1; body.gain.value = 3.8;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1650, t0); lp.frequency.exponentialRampToValueAtTime(720, t0 + 1.2);
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(body); body.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || -0.15, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.78; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    // Ultra-Soft Deep Ancient Temple Drum (Tanggu)
+    function softTangguAt(vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain(), lp = engine.ctx.createBiquadFilter();
+        o.type = 'sine'; o.frequency.setValueAtTime(92, t0); o.frequency.exponentialRampToValueAtTime(46, t0 + 0.22);
+        lp.type = 'lowpass'; lp.frequency.value = 155;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.018); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.78);
+        o.connect(lp); lp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.62; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.82);
+    }
+
     return {
-        guzhengAt, guzhengGlissAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
+        guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
         uprightBassAt, vibesAt, jazzBrushAt, saxNoteAt,
         spacePadAt, spacePluckAt,

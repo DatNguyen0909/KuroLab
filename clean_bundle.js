@@ -2248,6 +2248,7 @@ function createCoreInstruments(engine) {
 function createAcousticInstruments(engine) {
     const kotoCache = new Map();
     const pipaCache = new Map();
+    const guqinCache = new Map();
 
     // ---- Audio v2 Physical-Modeling Acoustic Helpers (Guzheng, Deep Bamboo Xiao, Upright Bass, Vibraphone, Wire Brush, Cane-Reed Saxophone) ----
     const guzhengCache = new Map();
@@ -2302,7 +2303,13 @@ function createAcousticInstruments(engine) {
         const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
         const src = engine.ctx.createBufferSource();
         src.buffer = getGuzhengBuffer(midi);
-        if (bendSemitones) {
+        if (bendSemitones === 'press') {
+            src.detune.setValueAtTime(0, t0);
+            src.detune.setValueAtTime(0, t0 + 0.12);
+            src.detune.linearRampToValueAtTime(65, t0 + 0.28);
+            src.detune.linearRampToValueAtTime(15, t0 + 0.55);
+            src.detune.linearRampToValueAtTime(0, t0 + 0.80);
+        } else if (bendSemitones) {
             src.playbackRate.setValueAtTime(Math.pow(2, bendSemitones / 12), t0);
             src.playbackRate.exponentialRampToValueAtTime(1.0, t0 + 0.14);
         } else {
@@ -3099,8 +3106,66 @@ function createAcousticInstruments(engine) {
         o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.06); o2.stop(t0 + dur + 0.06);
     }
 
+    // Ancient 7-String Guqin (Cổ Cầm — Deep, woody, mellow scholar silk-string with slow slide)
+    function getGuqinBuffer(midi) {
+        if (guqinCache.has(midi)) return guqinCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 3.0);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 3));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.28 + (tri * 2 - 1) * 0.72;
+        }
+        for (let p = 0; p < 6; p++) {
+            let prev = ring[N - 1];
+            for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.52 * cur + 0.48 * prev; prev = cur; }
+        }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        for (let i = N; i < len; i++) out[i] = 0.9975 * (0.52 * out[i - N] + 0.48 * out[i - N + 1]);
+        let peak = 0.001; for (let i = 0; i < Math.min(len, N * 4); i++) peak = Math.max(peak, Math.abs(out[i]));
+        for (let i = 0; i < len; i++) out[i] *= (0.78 / peak);
+        const att = Math.floor(sr * 0.009), rel = Math.floor(sr * 0.08);
+        for (let i = 0; i < att; i++) out[i] *= 0.5 * (1 - Math.cos((Math.PI * i) / att));
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        guqinCache.set(midi, buf);
+        return buf;
+    }
+
+    function guqinAt(midi, vol, when, slideSemi, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getGuqinBuffer(midi);
+        if (slideSemi) { src.detune.setValueAtTime(slideSemi * 100, t0); src.detune.linearRampToValueAtTime(0, t0 + 0.26); }
+        const body = engine.ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 420; body.Q.value = 1.1; body.gain.value = 3.8;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1650, t0); lp.frequency.exponentialRampToValueAtTime(720, t0 + 1.2);
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(body); body.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || -0.15, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.78; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    // Ultra-Soft Deep Ancient Temple Drum (Tanggu)
+    function softTangguAt(vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain(), lp = engine.ctx.createBiquadFilter();
+        o.type = 'sine'; o.frequency.setValueAtTime(92, t0); o.frequency.exponentialRampToValueAtTime(46, t0 + 0.22);
+        lp.type = 'lowpass'; lp.frequency.value = 155;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.018); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.78);
+        o.connect(lp); lp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.62; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.82);
+    }
+
     return {
-        guzhengAt, guzhengGlissAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
+        guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
         uprightBassAt, vibesAt, jazzBrushAt, saxNoteAt,
         spacePadAt, spacePluckAt,
@@ -4343,24 +4408,82 @@ SoundService.registerBgm('code-cat', (a) => {
 
 
 // ---- [services/audio/bgm/fire-phoenix.js] ----
-// 2. Fire Phoenix: Majestic Cinematic Felt Piano + Concert Harp + Warm Swelling Pad
+// 2. Fire Phoenix: AUDIO v2 (Batch 8) — 128-Step Authentic Xianxia Rebirth (Yu Mode Dm: Dm9-Csus2-Bbadd9-Am7, Guzheng, Soft Tanggu & Soaring Dizi, ~30.7s)
+// 1. Open-5th Xianxia Guzheng (0..31) -> 2. Noble Guzheng & Piano Duet + Soft Tanggu (32..63) -> 3. Soaring Phoenix Dizi overhanging to s=96 (64..95) -> 4. Lingering Return (96..127)
 SoundService.registerBgm('fire-phoenix', (a) => {
-    const { pianoAt, stringAt, warmPadAt, softKickAt } = a;
+    const { pianoAt, warmPadAt, guzhengAt, guzhengGlissAt, softTangguAt, shinobueNoteAt } = a;
     return {
-        sec: 0.24, len: 32,
+        sec: 0.24, len: 128,
         tick: (s, t) => {
-            const bars = [[50, 57, 62, 65], [46, 53, 58, 62], [53, 60, 65, 69], [48, 55, 60, 64]];
-            const c = bars[Math.floor(s / 8)];
+            const bars = [
+                { d: [38, 45], g: [50, 53, 57, 62] }, { d: [36, 43], g: [48, 50, 55, 60] },
+                { d: [46, 53], g: [53, 55, 58, 62] }, { d: [45, 52], g: [52, 55, 57, 60] },
+                { d: [46, 53], g: [53, 55, 58, 62] }, { d: [36, 43], g: [48, 50, 55, 60] },
+                { d: [45, 52], g: [52, 55, 57, 60] }, { d: [38, 45], g: [50, 53, 57, 62] },
+                { d: [43, 50], g: [55, 57, 58, 62] }, { d: [45, 52], g: [52, 55, 57, 60] },
+                { d: [46, 53], g: [53, 55, 58, 62] }, { d: [36, 43], g: [55, 57, 60, 62] },
+                { d: [46, 53], g: [53, 55, 58, 62] }, { d: [36, 43], g: [48, 50, 55, 60] },
+                { d: [45, 52], g: [52, 55, 57, 60] }, { d: [38, 45], g: [50, 53, 57, 62] }
+            ];
+            const bar = Math.floor(s / 8);
             const sub = s % 8;
+            const b = bars[bar];
+            const isEdge = (bar === 0 || bar >= 14);
+
+            // Open-5th Xianxia Drone + Flowing Guzheng Fire-Water Ripples + Soft Deep Tanggu
             if (sub === 0) {
-                warmPadAt([c[0], c[1], c[2]], 1.9, 0.07, t);
-                softKickAt(0.12, t);
-                pianoAt(c[0] - 12, 0.14, t);
+                guzhengAt(b.d[0] + 12, isEdge ? 0.125 : 0.142, t);
+                guzhengAt(b.d[1] + 12, 0.095, t + 0.035);
+                warmPadAt([b.d[0] + 12, b.d[1] + 12, b.g[2]], 2.0, isEdge ? 0.036 : 0.048, t, 0.65);
+                if (bar >= 4 && bar < 14) softTangguAt(0.120, t);
             }
-            const arp = [0, 1, 2, 3, 2, 1, 2, 3];
-            stringAt('harp', c[arp[sub]], 0.085, t);
-            const anthem = { 0: 74, 3: 77, 6: 81, 8: 79, 12: 77, 16: 81, 20: 84, 24: 79, 28: 76 };
-            if (anthem[s]) pianoAt(anthem[s], 0.16, t);
+            if (sub === 2) guzhengAt(b.g[1] + 12, 0.075, t);
+            if (sub === 4) guzhengAt(b.g[2] + 12, 0.082, t);
+            if (sub === 5) guzhengAt(b.g[3] + 12, 0.070, t + 0.01);
+            if (sub === 7 && bar % 2 === 0) guzhengAt(b.g[2] + 12, 0.065, t);
+
+            // Xianxia Pentatonic Gua Zou Flame Sweeps
+            if (s === 0) guzhengGlissAt([50, 53, 55, 57, 60, 62], 0.092, t, 0.030);
+            if (s === 30) guzhengGlissAt([62, 65, 67, 69, 72, 74], 0.105, t, 0.028);
+            if (s === 62) guzhengGlissAt([65, 67, 69, 72, 74, 77], 0.110, t, 0.026);
+            if (s === 124) guzhengGlissAt([74, 72, 69, 67, 65, 62], 0.085, t, 0.042);
+
+            // 1. Poetic Xianxia Guzheng Lead with Rou Xian press (0..31)
+            const z1 = {
+                4: [74, 'press'], 6: [77, 0], 7: [79, 0],
+                8: [81, 'press'], 11: [79, 0], 12: [77, 0], 14: [74, 0],
+                16: [72, 0], 18: [74, 0], 20: [77, 'press'], 22: [74, 0],
+                24: [72, 0], 26: [69, 'press']
+            };
+            if (z1[s]) guzhengAt(z1[s][0], 0.145, t + 0.008, z1[s][1]);
+
+            // 2. Noble Guzheng & Warm Felt Piano Open-Octave Duet (32..63)
+            const z2 = {
+                32: [77, 0], 34: [79, 0], 36: [81, 'press'], 38: [79, 0],
+                40: [79, 0], 42: [77, 0], 44: [74, 'press'], 46: [72, 0],
+                48: [74, 0], 50: [77, 0], 52: [79, 'press'], 54: [77, 0],
+                56: [74, 'press'], 60: [72, 0]
+            };
+            if (z2[s]) {
+                guzhengAt(z2[s][0], 0.145, t + 0.008, z2[s][1]);
+                if (sub === 0 || sub === 4) pianoAt(z2[s][0] - 12, 0.105, t + 0.012);
+            }
+
+            // 3. Soaring Xianxia Phoenix Dizi Flute overhanging onto s=96 (64..95)
+            const fl3 = {
+                64: [79, 0.25, 77], 65: [81, 0.25, 0], 66: [84, 0.48, 81], 68: [81, 0.48, 0], 70: [79, 1.05, 81],
+                72: [77, 0.25, 74], 73: [79, 0.25, 0], 74: [81, 0.48, 79], 76: [79, 0.48, 0], 78: [77, 1.00, 79],
+                80: [81, 0.45, 79], 82: [84, 0.45, 0], 84: [86, 1.15, 84], 88: [84, 0.45, 86], 90: [81, 0.45, 0],
+                92: [79, 0.90, 81], 95: [77, 0.25, 0], 96: [74, 1.65, 77]
+            };
+            if (fl3[s]) shinobueNoteAt(fl3[s][0], fl3[s][1], s === 96 ? 0.084 : 0.098, t, fl3[s][2]);
+
+            // 4. Noble Lingering Return (96..127)
+            const z4 = {
+                100: [77, 'press'], 102: [79, 0], 104: [81, 'press'], 108: [79, 0],
+                112: [77, 0], 114: [74, 0], 116: [72, 'press'], 120: [74, 0]
+            };
+            if (z4[s]) guzhengAt(z4[s][0], bar >= 14 ? 0.128 : 0.142, t + 0.008, z4[s][1]);
         }
     };
 });
@@ -5476,18 +5599,81 @@ SoundService.registerBgm('valentine-cupid', (a) => {
 
 
 // ---- [services/audio/bgm/wise-owl.js] ----
-// 4. Wise Owl: Peaceful Fingerpicked Nylon Guitar & Nocturnal Felt Piano
+// 4. Wise Owl: AUDIO v2 (Batch 8) — 128-Step Authentic Guofeng Confucian Study (Yu Mode Am: Guqin, Guzheng Rou-Xian & Crystal Dizi, ~34.6s)
+// 1. Open-5th Guqin & Gua Zou (0..31) -> 2. Guzheng & Dizi Call-Response (32..63) -> 3. Moonlight Guofeng Refrain overhanging to s=96 (64..95) -> 4. Lingering Return (96..127)
 SoundService.registerBgm('wise-owl', (a) => {
-    const { pianoAt, stringAt } = a;
+    const { guqinAt, guzhengAt, guzhengGlissAt, shinobueNoteAt } = a;
     return {
-        sec: 0.27, len: 32,
+        sec: 0.27, len: 128,
         tick: (s, t) => {
-            const bars = [[52, 59, 64, 67], [48, 55, 60, 64], [45, 52, 57, 64], [47, 54, 59, 66]];
-            const c = bars[Math.floor(s / 8)];
-            const pick = [0, 1, 2, 3, 2, 1, 2, 1];
-            stringAt('guitar', c[pick[s % 8]], s % 8 === 0 ? 0.13 : 0.085, t);
-            const mel = { 2: 76, 6: 74, 10: 72, 14: 71, 18: 69, 22: 72, 26: 71 };
-            if (mel[s]) pianoAt(mel[s], 0.14, t);
+            const bars = [
+                { d: [45, 52], g: [57, 60, 64, 67] }, { d: [43, 50], g: [55, 57, 62, 67] },
+                { d: [41, 48], g: [53, 55, 60, 64] }, { d: [40, 47], g: [52, 55, 59, 62] },
+                { d: [41, 48], g: [53, 55, 60, 64] }, { d: [43, 50], g: [55, 57, 62, 67] },
+                { d: [40, 47], g: [52, 55, 59, 62] }, { d: [45, 52], g: [57, 60, 64, 67] },
+                { d: [50, 57], g: [57, 60, 62, 64] }, { d: [40, 47], g: [55, 59, 62, 64] },
+                { d: [41, 48], g: [57, 60, 64, 67] }, { d: [43, 50], g: [55, 57, 62, 67] },
+                { d: [41, 48], g: [53, 55, 60, 64] }, { d: [43, 50], g: [55, 57, 62, 67] },
+                { d: [40, 47], g: [52, 55, 59, 62] }, { d: [45, 52], g: [57, 60, 64, 67] }
+            ];
+            const bar = Math.floor(s / 8);
+            const sub = s % 8;
+            const b = bars[bar];
+            const isEdge = (bar === 0 || bar >= 14);
+
+            // Open-5th Ancient Guqin Drone + Flowing Pentatonic Guzheng Water Pattern
+            if (sub === 0) {
+                guqinAt(b.d[0], isEdge ? 0.135 : 0.148, t, 0, -0.25);
+                guqinAt(b.d[1], isEdge ? 0.090 : 0.105, t + 0.045, 0, -0.15);
+            }
+            if (sub === 2) guzhengAt(b.g[1], 0.072, t);
+            if (sub === 4) guzhengAt(b.g[2], 0.080, t);
+            if (sub === 5) guzhengAt(b.g[3], 0.068, t + 0.01);
+            if (sub === 7 && bar % 2 === 0) guzhengAt(b.g[2], 0.062, t);
+
+            // Cascading Pentatonic Gua Zou Sweeps
+            if (s === 0) guzhengGlissAt([57, 60, 62, 64, 67, 69], 0.088, t, 0.036);
+            if (s === 30) guzhengGlissAt([60, 62, 64, 67, 69], 0.088, t, 0.035);
+            if (s === 62) guzhengGlissAt([64, 67, 69, 72, 74], 0.095, t, 0.032);
+            if (s === 124) guzhengGlissAt([69, 67, 64, 62, 60, 57], 0.082, t, 0.048);
+
+            // 1. Poetic Yu-Mode Guzheng Melody with Rou Xian press (0..31)
+            const z1 = {
+                4: [69, 'press'], 6: [72, 0], 7: [74, 0],
+                8: [76, 'press'], 11: [74, 0], 12: [72, 0], 14: [69, 0],
+                16: [67, 0], 18: [69, 0], 20: [72, 'press'], 22: [69, 0],
+                24: [67, 0], 26: [64, 'press']
+            };
+            if (z1[s]) guzhengAt(z1[s][0], 0.140, t + 0.008, z1[s][1]);
+
+            // 2. Guzheng & Crystal Dizi Flute Call-Response (32..63)
+            const z2 = {
+                32: [72, 0], 34: [74, 0], 36: [76, 'press'], 38: [74, 0],
+                48: [69, 0], 50: [72, 0], 52: [74, 'press'], 54: [72, 0]
+            };
+            if (z2[s]) guzhengAt(z2[s][0], 0.140, t + 0.008, z2[s][1]);
+
+            const fl2 = {
+                40: [79, 0.45, 76], 42: [76, 0.45, 0], 44: [74, 1.15, 76],
+                56: [76, 0.45, 74], 58: [79, 0.45, 0], 60: [81, 1.25, 79]
+            };
+            if (fl2[s]) shinobueNoteAt(fl2[s][0], fl2[s][1], 0.086, t, fl2[s][2]);
+
+            // 3. Guofeng Moonlight Dizi Flute Refrain overhanging onto s=96 (64..95)
+            const fl3 = {
+                64: [79, 0.28, 76], 65: [81, 0.28, 0], 66: [84, 0.52, 81], 68: [81, 0.52, 0], 70: [79, 1.10, 81],
+                72: [76, 0.28, 74], 73: [79, 0.28, 0], 74: [81, 0.52, 79], 76: [79, 0.52, 0], 78: [76, 1.05, 79],
+                80: [81, 0.50, 79], 82: [84, 0.50, 0], 84: [86, 1.15, 84], 88: [84, 0.50, 86], 90: [81, 0.50, 0],
+                92: [79, 0.95, 81], 95: [76, 0.28, 0], 96: [81, 1.65, 79]
+            };
+            if (fl3[s]) shinobueNoteAt(fl3[s][0], fl3[s][1], s === 96 ? 0.082 : 0.095, t, fl3[s][2]);
+
+            // 4. Lingering Confucian Return (96..127)
+            const z4 = {
+                100: [76, 'press'], 102: [74, 0], 104: [72, 0], 106: [69, 0],
+                108: [67, 'press'], 112: [64, 0], 114: [67, 0], 116: [69, 'press'], 120: [69, 0]
+            };
+            if (z4[s]) guzhengAt(z4[s][0], bar >= 14 ? 0.125 : 0.138, t + 0.008, z4[s][1]);
         }
     };
 });
