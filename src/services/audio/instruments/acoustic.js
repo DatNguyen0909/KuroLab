@@ -5,6 +5,7 @@
 // ========================================================
 function createAcousticInstruments(engine) {
     const kotoCache = new Map();
+    const pipaCache = new Map();
 
     // ---- Audio v2 Physical-Modeling Acoustic Helpers (Guzheng, Deep Bamboo Xiao, Upright Bass, Vibraphone, Wire Brush, Cane-Reed Saxophone) ----
     const guzhengCache = new Map();
@@ -752,13 +753,117 @@ function createAcousticInstruments(engine) {
         o.start(t0); lfo.start(t0); o.stop(t0 + dur + 0.04); lfo.stop(t0 + dur + 0.04);
     }
 
+    // Chinese Pipa Lute (Crisp woody percussive pluck + Lunzhi tremolo roll)
+    function getPipaBuffer(midi) {
+        if (pipaCache.has(midi)) return pipaCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 1.15);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 8));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.55 + (tri * 2 - 1) * 0.45;
+        }
+        let prev = ring[N - 1];
+        for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.68 * cur + 0.32 * prev; prev = cur; }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        const damp = midi > 76 ? 0.9905 : 0.9928;
+        for (let i = N; i < len; i++) out[i] = damp * (0.58 * out[i - N] + 0.42 * out[i - N + 1]);
+        let peak = 0.001;
+        for (let i = 0; i < Math.min(len, N * 4); i++) { const a = Math.abs(out[i]); if (a > peak) peak = a; }
+        const norm = 0.80 / peak; for (let i = 0; i < len; i++) out[i] *= norm;
+        const att = Math.floor(sr * 0.0018), rel = Math.floor(sr * 0.04);
+        for (let i = 0; i < att; i++) out[i] *= (i / att);
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        pipaCache.set(midi, buf);
+        return buf;
+    }
+
+    function pipaAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getPipaBuffer(midi);
+        const body = engine.ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 1650; body.Q.value = 1.6; body.gain.value = 3.8;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(4200, t0); lp.frequency.exponentialRampToValueAtTime(1600, t0 + 0.35);
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(body); body.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0.12, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.55; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    function pipaRollAt(midi, vol, when, panVal) {
+        [0, 0.055, 0.110, 0.165].forEach((dt, i) => {
+            pipaAt(midi, vol * (0.72 + i * 0.09), when + dt, panVal);
+        });
+    }
+
+    // Chinese Wooden Muyu Temple Block
+    function muyuAt(vol, when, high) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const f = high ? 920 : 640;
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f * 1.18, t0); o.frequency.exponentialRampToValueAtTime(f, t0 + 0.016);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
+        o.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.45; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.09);
+    }
+
+    // Ceramic Tea-Cup Clink
+    function teaClinkAt(vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        [2780, 4120].forEach((hz, idx) => {
+            const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(hz, t0);
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * (idx === 0 ? 1.0 : 0.42), t0 + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + (idx === 0 ? 0.24 : 0.12));
+            o.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.68; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0); o.stop(t0 + 0.28);
+        });
+    }
+
+    // Ethereal Distant Sky-Whale Song
+    function whaleSongAt(mStart, mMid, mEnd, dur, vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine';
+        const g2 = engine.ctx.createGain(); g2.gain.value = 0.14;
+        [o1, o2].forEach((osc, idx) => {
+            const m = idx + 1;
+            osc.frequency.setValueAtTime(engine.m2f(mStart) * m, t0);
+            osc.frequency.exponentialRampToValueAtTime(engine.m2f(mMid) * m, t0 + dur * 0.45);
+            osc.frequency.exponentialRampToValueAtTime(engine.m2f(mEnd) * m, t0 + dur);
+        });
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 680;
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0); env.gain.linearRampToValueAtTime(vol, t0 + dur * 0.35);
+        env.gain.linearRampToValueAtTime(vol * 0.72, t0 + dur * 0.70); env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(env);
+        const dry = engine.ctx.createGain(); dry.gain.value = 0.25;
+        env.connect(dry); dry.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 1.15; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.06); o2.stop(t0 + dur + 0.06);
+    }
+
     return {
-        guzhengAt, guzhengGlissAt,
+        guzhengAt, guzhengGlissAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
         uprightBassAt, vibesAt, jazzBrushAt, saxNoteAt,
         spacePadAt, spacePluckAt,
         kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
-        pizzAt, thereminWhisperAt,
+        pizzAt, thereminWhisperAt, whaleSongAt,
         cyberPluckAt, aiChirpAt
     };
 }

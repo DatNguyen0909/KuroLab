@@ -2247,6 +2247,7 @@ function createCoreInstruments(engine) {
 // ========================================================
 function createAcousticInstruments(engine) {
     const kotoCache = new Map();
+    const pipaCache = new Map();
 
     // ---- Audio v2 Physical-Modeling Acoustic Helpers (Guzheng, Deep Bamboo Xiao, Upright Bass, Vibraphone, Wire Brush, Cane-Reed Saxophone) ----
     const guzhengCache = new Map();
@@ -2994,13 +2995,117 @@ function createAcousticInstruments(engine) {
         o.start(t0); lfo.start(t0); o.stop(t0 + dur + 0.04); lfo.stop(t0 + dur + 0.04);
     }
 
+    // Chinese Pipa Lute (Crisp woody percussive pluck + Lunzhi tremolo roll)
+    function getPipaBuffer(midi) {
+        if (pipaCache.has(midi)) return pipaCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 1.15);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 8));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.55 + (tri * 2 - 1) * 0.45;
+        }
+        let prev = ring[N - 1];
+        for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.68 * cur + 0.32 * prev; prev = cur; }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        const damp = midi > 76 ? 0.9905 : 0.9928;
+        for (let i = N; i < len; i++) out[i] = damp * (0.58 * out[i - N] + 0.42 * out[i - N + 1]);
+        let peak = 0.001;
+        for (let i = 0; i < Math.min(len, N * 4); i++) { const a = Math.abs(out[i]); if (a > peak) peak = a; }
+        const norm = 0.80 / peak; for (let i = 0; i < len; i++) out[i] *= norm;
+        const att = Math.floor(sr * 0.0018), rel = Math.floor(sr * 0.04);
+        for (let i = 0; i < att; i++) out[i] *= (i / att);
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        pipaCache.set(midi, buf);
+        return buf;
+    }
+
+    function pipaAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getPipaBuffer(midi);
+        const body = engine.ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 1650; body.Q.value = 1.6; body.gain.value = 3.8;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(4200, t0); lp.frequency.exponentialRampToValueAtTime(1600, t0 + 0.35);
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(body); body.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0.12, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.55; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    function pipaRollAt(midi, vol, when, panVal) {
+        [0, 0.055, 0.110, 0.165].forEach((dt, i) => {
+            pipaAt(midi, vol * (0.72 + i * 0.09), when + dt, panVal);
+        });
+    }
+
+    // Chinese Wooden Muyu Temple Block
+    function muyuAt(vol, when, high) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const f = high ? 920 : 640;
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f * 1.18, t0); o.frequency.exponentialRampToValueAtTime(f, t0 + 0.016);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
+        o.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.45; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.09);
+    }
+
+    // Ceramic Tea-Cup Clink
+    function teaClinkAt(vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        [2780, 4120].forEach((hz, idx) => {
+            const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(hz, t0);
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * (idx === 0 ? 1.0 : 0.42), t0 + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + (idx === 0 ? 0.24 : 0.12));
+            o.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.68; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0); o.stop(t0 + 0.28);
+        });
+    }
+
+    // Ethereal Distant Sky-Whale Song
+    function whaleSongAt(mStart, mMid, mEnd, dur, vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine';
+        const g2 = engine.ctx.createGain(); g2.gain.value = 0.14;
+        [o1, o2].forEach((osc, idx) => {
+            const m = idx + 1;
+            osc.frequency.setValueAtTime(engine.m2f(mStart) * m, t0);
+            osc.frequency.exponentialRampToValueAtTime(engine.m2f(mMid) * m, t0 + dur * 0.45);
+            osc.frequency.exponentialRampToValueAtTime(engine.m2f(mEnd) * m, t0 + dur);
+        });
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 680;
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0); env.gain.linearRampToValueAtTime(vol, t0 + dur * 0.35);
+        env.gain.linearRampToValueAtTime(vol * 0.72, t0 + dur * 0.70); env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(env);
+        const dry = engine.ctx.createGain(); dry.gain.value = 0.25;
+        env.connect(dry); dry.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 1.15; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.06); o2.stop(t0 + dur + 0.06);
+    }
+
     return {
-        guzhengAt, guzhengGlissAt,
+        guzhengAt, guzhengGlissAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
         uprightBassAt, vibesAt, jazzBrushAt, saxNoteAt,
         spacePadAt, spacePluckAt,
         kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
-        pizzAt, thereminWhisperAt,
+        pizzAt, thereminWhisperAt, whaleSongAt,
         cyberPluckAt, aiChirpAt
     };
 }
@@ -4029,23 +4134,79 @@ SoundService.registerBgm('black-cat', (a) => {
 
 
 // ---- [services/audio/bgm/cloud-whale.js] ----
-// 17. Cloud Whale: Soaring Studio-Ghibli Felt Grand Piano & Concert Harp Waltz
+// 17. Cloud Whale: AUDIO v2 (Batch 7) — 96-Step Heartfelt Ghibli Sunset Lullaby & Distant Sky-Whale Song (~25.4s)
+// 1. Sunset Lullaby A1 (0..23) -> 2. Cloud Harmony & Whale Echo A2 (24..47) -> 3. Bittersweet Fm6 Sunset Bloom B (48..71) -> 4. Tender Return A3 (72..95)
 SoundService.registerBgm('cloud-whale', (a) => {
-    const { pianoAt, stringAt, warmPadAt } = a;
+    const { pianoAt, stringAt, warmPadAt, celestaAt, whaleSongAt } = a;
     return {
-        sec: 0.24, len: 24,
+        sec: 0.265, len: 96,
         tick: (s, t) => {
-            const bars = [[53, 60, 64, 69], [55, 59, 62, 67], [52, 59, 64, 67], [45, 52, 57, 64]];
-            const c = bars[Math.floor(s / 6)];
+            const bars = [
+                { r: 53, c: [53, 60, 64, 69] }, { r: 55, c: [55, 59, 62, 67] },
+                { r: 52, c: [52, 59, 62, 67] }, { r: 45, c: [45, 52, 57, 64] },
+                { r: 50, c: [50, 57, 60, 64] }, { r: 43, c: [55, 59, 62, 64] },
+                { r: 48, c: [48, 55, 59, 64] }, { r: 48, c: [48, 55, 58, 62] },
+                { r: 53, c: [53, 60, 64, 69] }, { r: 53, c: [53, 56, 60, 62] },
+                { r: 52, c: [52, 59, 62, 67] }, { r: 45, c: [45, 52, 57, 64] },
+                { r: 50, c: [50, 57, 60, 64] }, { r: 55, c: [55, 59, 62, 67] },
+                { r: 52, c: [52, 59, 62, 67] }, { r: 45, c: [45, 52, 57, 64] }
+            ];
+            const bar = Math.floor(s / 6);
             const beat = s % 6;
-            if (beat === 0) {
-                pianoAt(c[0], 0.145, t);
-                warmPadAt([c[0], c[2], c[3]], 1.45, 0.055, t);
-            }
+            const mov = Math.floor(s / 24);
+            const b = bars[bar];
+            const isEdge = (bar === 0 || bar === 15);
+
+            // Continuous gentle 3/4 Cloud-Harp cradle & cashmere pad
             const pat = [0, 1, 2, 3, 2, 1];
-            stringAt('harp', c[pat[beat]] + 12, 0.08, t);
-            const sky = { 0: 76, 3: 79, 6: 83, 9: 81, 12: 79, 15: 76, 18: 81, 21: 79 };
-            if (sky[s]) pianoAt(sky[s], 0.165, t);
+            if (beat < 5) {
+                stringAt('harp', b.c[pat[beat]] + 12, isEdge ? 0.052 : 0.062, t + beat * 0.004);
+            }
+            if (beat === 0) {
+                pianoAt(b.r, isEdge ? 0.105 : 0.122, t);
+                warmPadAt([b.c[0], b.c[2], b.c[3]], 1.95, mov === 2 ? 0.056 : 0.046, t, 0.55);
+            }
+
+            // Distant ethereal Sky-Whale Song answering in the sunset air
+            if (s === 40) whaleSongAt(57, 60, 55, 3.2, 0.052, t);
+            if (s === 68) whaleSongAt(60, 64, 57, 3.6, 0.055, t);
+
+            // A1 (0..23): Singing tender rising melody + pickup into A2
+            const a1 = {
+                0: 72, 2: 76, 4: 79, 6: 83, 9: 81, 10: 79,
+                12: 76, 14: 74, 16: 72, 18: 76, 20: 74, 22: 72, 23: 74
+            };
+            if (a1[s]) pianoAt(a1[s], s === 0 ? 0.125 : 0.145, t + 0.012);
+
+            // A2 (24..47): Warm 3rd/6th piano harmony + pickup into B
+            const a2 = {
+                24: [77, 69], 26: [76, 69], 28: [74, 65], 30: [79, 71], 33: [76, 67], 34: [74, 67],
+                36: [76, 67], 38: [79, 72], 40: [84, 76], 42: [83, 74], 44: [81, 72], 46: [79, 70], 47: [77, 69]
+            };
+            if (a2[s]) {
+                pianoAt(a2[s][1], 0.085, t);
+                pianoAt(a2[s][0], 0.148, t + 0.016);
+            }
+
+            // B (48..71): Bittersweet Ghibli Sunset Bloom (Fmaj9 -> Fm6 -> Em9 -> Am9)
+            const bMel = {
+                48: [81, 72], 50: [83, 74], 52: [84, 76],
+                54: [80, 72], 57: [79, 71], 58: [77, 68],
+                60: [79, 71], 62: [76, 67], 64: [74, 67],
+                66: [76, 69], 69: [74, 67], 70: [72, 64]
+            };
+            if (bMel[s]) {
+                pianoAt(bMel[s][1], 0.090, t);
+                pianoAt(bMel[s][0], 0.150, t + 0.018);
+                if (s === 48 || s === 54 || s === 60) celestaAt(bMel[s][0] + 12, 1.85, 0.026, t + 0.04, (s === 54 ? -0.30 : 0.30));
+            }
+
+            // A3 (72..95): Tender Lullaby Return -> Seamless breath into Bar 0
+            const a3 = { 72: 77, 74: 76, 76: 74, 78: 79, 81: 76, 82: 74, 84: 76, 86: 74, 88: 72, 90: 74, 93: 71, 94: 72 };
+            if (a3[s]) {
+                pianoAt(a3[s], bar >= 14 ? 0.118 : 0.138, t + 0.012);
+                if (s === 78 || s === 90) celestaAt(a3[s] + 12, 1.9, 0.024, t + 0.05, 0.22);
+            }
         }
     };
 });
@@ -4512,21 +4673,86 @@ SoundService.registerBgm('jade-dragon', (a) => {
 
 
 // ---- [services/audio/bgm/matcha-panda.js] ----
-// 23. Matcha Panda: Warm Tea-House Lo-Fi Felt Piano & Gentle Nylon Guitar
+// 23. Matcha Panda: AUDIO v2 (Batch 7) — 128-Step Chinese Courtyard Pipa, Guzheng, Muyu & Dizi Call-Response (~26.2s)
+// 1. Bamboo Courtyard Pipa (0..31) -> 2. Muyu Woodblock & Lunzhi Tremolo (32..63) -> 3. Dizi & Pipa Call-Response (64..95) -> 4. Tea-Cup Turnaround (96..127)
 SoundService.registerBgm('matcha-panda', (a) => {
-    const { pianoAt, stringAt, bassAt } = a;
+    const { guzhengAt, guzhengGlissAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt, shinobueNoteAt } = a;
     return {
-        sec: 0.23, len: 32,
+        sec: 0.205, len: 128,
         tick: (s, t) => {
-            const bars = [[53, 57, 60, 64], [50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]];
-            const c = bars[Math.floor(s / 8)];
+            const bars = [
+                { r: 50, z: [62, 66, 69, 74] }, { r: 47, z: [59, 62, 66, 71] },
+                { r: 43, z: [55, 59, 62, 66] }, { r: 45, z: [57, 62, 64, 69] },
+                { r: 50, z: [62, 66, 69, 74] }, { r: 42, z: [54, 57, 61, 66] },
+                { r: 43, z: [55, 59, 62, 66] }, { r: 45, z: [57, 62, 64, 69] },
+                { r: 52, z: [59, 62, 64, 67] }, { r: 45, z: [57, 61, 64, 66] },
+                { r: 47, z: [59, 62, 66, 71] }, { r: 43, z: [55, 59, 62, 69] },
+                { r: 50, z: [62, 66, 69, 74] }, { r: 47, z: [59, 62, 66, 71] },
+                { r: 43, z: [55, 59, 62, 66] }, { r: 45, z: [57, 62, 64, 69] }
+            ];
+            const bar = Math.floor(s / 8);
             const sub = s % 8;
-            if (sub === 0) {
-                bassAt(c[0] - 12, 1.7, 0.12, t);
-                c.forEach((n, i) => pianoAt(n, 0.085, t + i * 0.025));
+            const mov = Math.floor(s / 32);
+            const b = bars[bar];
+            const isEdge = (bar === 0 || bar >= 14);
+
+            // Continuous Chinese Guzheng bass & silk-string accompaniment
+            if (sub === 0) guzhengAt(b.r, isEdge ? 0.125 : 0.140, t);
+            if (sub === 2) guzhengAt(b.z[1], 0.082, t);
+            if (sub === 4) guzhengAt(b.z[2], 0.088, t);
+            if (sub === 6) guzhengAt(b.z[1], 0.075, t);
+
+            // Playful Chinese wooden Muyu temple-block groove (Parts 2, 3, Bars 12-13)
+            if (mov === 1 || mov === 2 || bar === 12 || bar === 13) {
+                if (sub === 0 || sub === 4) muyuAt(0.055, t, false);
+                if (sub === 2 || sub === 6) muyuAt(0.042, t, true);
+                if (sub === 7 && bar % 2 === 1) muyuAt(0.036, t, true);
             }
-            const lofi = { 3: 72, 6: 76, 10: 74, 14: 72, 18: 77, 21: 76, 26: 72, 29: 74 };
-            if (lofi[s]) stringAt('guitar', lofi[s], 0.12, t);
+
+            // Ceramic tea-cup clink & crisp Guzheng glissandos at transitions
+            if (s === 30 || s === 126) teaClinkAt(0.024, t);
+            if (s === 62) guzhengGlissAt([62, 64, 66, 69, 71, 74], 0.105, t, 0.025);
+            if (s === 94) guzhengGlissAt([69, 71, 74, 76, 78], 0.100, t, 0.026);
+
+            // 1. Bouncy Chinese Courtyard Pipa Melody (0..31)
+            const p1 = {
+                0: 74, 1: 76, 2: 78, 4: 81, 6: 78, 8: 76, 10: 74, 12: 71, 14: 74,
+                16: 71, 17: 74, 18: 76, 20: 78, 22: 76, 24: 74, 26: 71, 28: 69
+            };
+            if (p1[s]) pipaAt(p1[s], s === 0 ? 0.125 : 0.138, t, 0.15);
+
+            // 2. Joyful Pipa + Lunzhi Tremolo Rolls (32..63)
+            const p2 = {
+                32: 74, 33: 76, 34: 78, 36: 81, 38: 83, 40: 81, 42: 78, 44: 76,
+                48: 74, 49: 76, 50: 78, 52: 81, 54: 78, 56: 76, 58: 74, 60: 73
+            };
+            if (p2[s]) {
+                if (s === 36 || s === 44 || s === 52) pipaRollAt(p2[s], 0.125, t, 0.18);
+                else pipaAt(p2[s], 0.140, t, 0.15);
+            }
+
+            // 3. Dizi Flute <-> Pipa Call & Response (64..95)
+            const fluteAsk = {
+                64: [76, 0.22, 74], 65: [78, 0.22, 0], 66: [81, 0.42, 78], 68: [78, 0.22, 0], 69: [76, 0.65, 78],
+                80: [81, 0.22, 78], 81: [83, 0.22, 0], 82: [86, 0.42, 83], 84: [83, 0.22, 0], 85: [81, 0.65, 83]
+            };
+            if (fluteAsk[s]) shinobueNoteAt(fluteAsk[s][0], fluteAsk[s][1], 0.088, t, fluteAsk[s][2]);
+
+            const pipaAns = { 72: 74, 73: 76, 74: 78, 76: 76, 78: 74, 88: 78, 89: 81, 90: 83, 92: 81, 94: 78 };
+            if (pipaAns[s]) {
+                if (s === 78 || s === 92) pipaRollAt(pipaAns[s], 0.125, t, 0.20);
+                else pipaAt(pipaAns[s], 0.138, t, 0.18);
+            }
+
+            // 4. Warm Courtyard Return -> Seamless Loop to Bar 0 (96..127)
+            const p4 = {
+                96: 74, 97: 76, 98: 78, 100: 81, 102: 78, 104: 76, 106: 74, 108: 71,
+                112: 71, 114: 74, 116: 76, 118: 78, 120: 76, 122: 74, 124: 73
+            };
+            if (p4[s]) {
+                if (s === 100) pipaRollAt(p4[s], 0.120, t, 0.16);
+                else pipaAt(p4[s], bar >= 14 ? 0.122 : 0.136, t, 0.15);
+            }
         }
     };
 });
