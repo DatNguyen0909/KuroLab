@@ -46,3 +46,10 @@ Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP
 | 22 | `space-astronaut` | Tinh Vân Mơ Màng | Cosmic Sci-Fi Ambient | 128 bước (4/4 · 28.2s) | ✅ **Đợt 4** | Analog Space Pad mở lọc sáng dần (`spacePadAt`) + Deep Sub-Orbit + Chuông sao stereo 2 quãng tám (`spacePluckAt`) khép vòng vô tận |
 | 23 | `ai-robot` | Nhịp Đập Neon | Cyber-Chill Glitch & Zero-G | 128 bước (4/4 · 21.5s) | ✅ **Đợt 5** | Phá khuôn không đẩy ồn: Active Pulse (`cyberPluckAt`) → Bot Dialogue đối đáp `aiChirpAt` + data-packet → Zero-G Matrix rút Kick lơ lửng Dorian → Re-Sync nối vòng |
 | 24 | `pixel-knight` | Hành Trình 8-Bit | Retro NES Chiptune | 128 bước (4/4 · 18.6s) | ✅ **Đợt 3** | 1 mạch 16 ô liên hoàn `A1 (Hỏi) → A2 (Đáp) → B (Mở rộng) → A3 (Hồi quy)` giữ nguyên nhịp nền Nintendo xuyên suốt, kết D5→C5 mượt |
+
+---
+
+## 3. Nâng cấp Âm Gõ Phím & Âm Báo Hoàn Thành (SFX v2 — 24/24 Riêng Biệt) ✅
+
+- **24/24 Bộ tiếng gõ phím (`src/services/audio/keystrokes.js`):** Loại bỏ toàn bộ tình trạng trùng âm sắc giữa các chủ đề; mỗi chủ đề sở hữu bộ phím thường + phím Space/Enter đặc trưng theo đúng nhạc cụ BGM v2 (PBT Thock, Shamisen, Tỳ Bà + chén trà, Đá ly phin, Giọt nước Onsen, Cổ Cầm, Koto, Guitar Nilon + Accordion, Trống Lân + Chập Cheng, Radar Sonar, Hộp nhạc Coraline lệch dây, Máy đánh chữ đồng cổ, v.v.).
+- **24/24 Chuông báo hoàn thành AI (`DONE_CHIMES` trong `keystrokes.js` & `playDoneChime` trong `soundService.js`):** Thay thế 5 nhóm chuông chung bản cũ bằng 24 mini-fanfare riêng biệt, định tuyến qua `fxGain` để hoạt động độc lập ngay cả khi tắt nhạc nền BGM.
