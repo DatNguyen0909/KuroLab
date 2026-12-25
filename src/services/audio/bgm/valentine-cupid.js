@@ -89,7 +89,7 @@ SoundService.registerBgm('valentine-cupid', (a) => {
 
             // 6) Paris Fairy-Light Celesta Sparkles (in breathing gaps)
             const cel = { 4: 88, 16: 86, 28: 88, 38: 93, 51: 93, 63: 91, 76: 89, 86: 88 };
-            if (cel[s]) celestaAt(cel[s], 0.048, t + 0.03, s % 2 === 0 ? 0.32 : -0.28);
+            if (cel[s]) celestaAt(cel[s], 1.35, 0.048, t + 0.03, s % 2 === 0 ? 0.32 : -0.28);
         }
     };
 });

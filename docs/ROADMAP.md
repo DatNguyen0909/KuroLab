@@ -22,7 +22,7 @@ Tài liệu theo dõi các giai đoạn đã hoàn thành, đợt nâng cấp m�
 - [x] **3.4 — Nâng cấp đồng bộ 21 linh vật còn lại sang chuẩn SVG v2 & kịch bản 3 nhịp `action.svg`:** Hoàn tất toàn bộ **21/21** qua 5 đợt (tổng **24/24 linh vật** có kịch bản 3 nhịp hài hước chuẩn `y=0..71` + SFX tiếng Anh).
 - [x] **3.5 — Cập nhật đồng bộ `README.md` (24 chủ đề / 144 SVG) và trang preview `index.html` (giao diện PRO + Flash Intro trượt ngang).**
 
-## Phase 4: Nâng cấp Âm thanh BGM v2 (Đa phong cách & Vòng lặp vô tận) 🚧 *(Đang triển khai)*
+## Phase 4: Nâng cấp Âm thanh BGM v2 (Đa phong cách & Vòng lặp vô tận) ✅ *(Hoàn thành 24/24)*
 - [x] **4.1 — Pilot #1 (`black-cat` — Dạ Khúc Đêm Mưa) & Chuẩn hóa `docs/AUDIO_AUDIT.md`:** Nâng cấp `black-cat` lên cấu trúc 5 phần 144 bước (~41s) theo kỹ thuật Nocturne *Ebb & Flow* (Tĩnh lặng → Ấm áp → Khoảng thở → Nở rộ êm → 2 ô Lắng đọng khép vòng không giật). Chốt quy tắc: mỗi chủ đề giữ đúng bản sắc style riêng (không sao chép logic Mèo Than sang style khác).
 - [x] **4.2.1 — Đợt 1 (`code-cat` & `moon-witch`):** Nâng cấp `code-cat` lên 128 bước (4/4 Lo-Fi Micro-Swing · 28.2s) và `moon-witch` lên 96 bước (3/4 Fantasy Waltz · 23.0s).
 - [x] **4.2.2 — Đợt 2 (`jade-dragon` & `gangster-pawn`):** Nâng cấp `jade-dragon` lên 128 bước (100% Acoustic Cổ Tranh + Sáo Tre trầm ấm · 34.6s) và `gangster-pawn` lên 96 bước (12/8 Noir Jazz Quartet + Saxophone lưỡi gà `WaveShaper` điểm nhấn · 23.0s).
@@ -34,7 +34,7 @@ Tài liệu theo dõi các giai đoạn đã hoàn thành, đợt nâng cấp m�
 - [x] **4.2.8 — Đợt 8 (`wise-owl` & `fire-phoenix`):** Nâng cấp `wise-owl` (*Đêm Thư Viện Cổ* 128 bước Cổ Phong Nho Giáo Vũ Điều Am · Cổ Cầm + Cổ Tranh + Sáo Trúc · 34.6s) và `fire-phoenix` (*Phượng Hoàng Niết Bàn* 128 bước Cổ Phong Tiên Hiệp Vũ Điều Dm · Cổ Tranh + Trống trầm + Sáo Phượng Hoàng · 30.7s).
 - [x] **4.2.9 — Đợt 9 (`ocean-shark` & `ice-penguin`):** Nâng cấp `ocean-shark` (*Sóng Biển Sâu* 128 bước Vực Thẳm Phrygian C–Db *Subnautica × Jaws* + Sonar · 30.7s) và `ice-penguin` (*Tuyết Rơi Bắc Cực* 128 bước Cánh Cụt Lạch Bạch & Đêm Cực Quang · 27.5s), tổng hoàn thành **19/24** bản BGM v2.
 - [x] **4.2.10 — Đợt 10 (`valentine-cupid` & `fox-chibi`):** Nâng cấp `valentine-cupid` (*Bản Tình Ca Ngọt* 96 bước 3/4 Sweet Chanson d'Amour · Accordion Musette nhung + Guitar nilon + Celesta · 24.5s) và `fox-chibi` (*Hoàng Hôn Đền Inari* 128 bước Naruto Kitsune OST · Shamisen + Taiko + Sáo Nhật gắn kết 4 hồi · 28.2s), tổng hoàn thành **21/24** bản BGM v2.
-- [ ] **4.2.11 — Đợt 11 (Đợt cuối — 3 bản nhạc BGM còn lại):** `noel-snowman`, `tet-lion`, `midautumn-carp`.
+- [x] **4.2.11 — Đợt 11 (Đợt cuối — `noel-snowman`, `tet-lion`, `midautumn-carp`):** Nâng cấp `noel-snowman` (*Đêm Noel Ấm Áp* 96 bước 3/4 Studio Felt Grand Piano + Chuông Đêm Thánh + `Fm6/C→Cmaj9` · 25.4s), `tet-lion` (*Khúc Xuân Rộn Ràng* 128 bước Tết Cổ Truyền Việt–Hoa + Tỳ Bà + Đàn Tranh + Trống Lân Chập Cheng + Sáo Trúc · 24.3s), và `midautumn-carp` (*Đêm Hội Trăng Rằm* 128 bước Thuần Acoustic Đầm Sen Trăng · Guitar Nilon + Đàn Tranh + Tỳ Bà + Sáo Trúc · 32.6s). **Hoàn tất 100% (24/24) bản nhạc BGM v2!**
 
 ## Backlog 📋 *(Dự kiến)*
 - [ ] Hoàn thiện nâng cấp 5 trạng thái SVG v2 còn lại (`idle`, `typing`, `thinking`, `done`, `pet`) cho 21 linh vật còn lại (sau nhóm Pilot 3 linh vật).

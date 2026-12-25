@@ -1182,6 +1182,84 @@ function createAcousticInstruments(engine) {
         o.start(t0); o.stop(t0 + 0.46);
     }
 
+    // Warm Golden Christmas Tubular Chime (Lush deep holiday bell glow)
+    function christmasChimeAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const ratios = [1, 2.0, 2.76], weights = [0.70, 0.22, 0.08], durs = [2.6, 1.5, 0.65];
+        const mix = engine.ctx.createGain();
+        ratios.forEach((r, i) => {
+            const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f * r, t0);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.linearRampToValueAtTime(vol * weights[i], t0 + 0.016);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + durs[i]);
+            o.connect(g); g.connect(mix);
+            o.start(t0); o.stop(t0 + durs[i] + 0.04);
+        });
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            mix.connect(pan); pan.connect(engine.bgmGain);
+        } else { mix.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.92; mix.connect(rg); rg.connect(engine.reverbSend); }
+    }
+
+    // Silky Snow-Shimmer Sleigh Bell (Filtered airy noise only, zero sine pings)
+    function sleighBellAt(vol, when, isAccent) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const dur = isAccent ? 0.30 : 0.18;
+        const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+        const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 7200; bp.Q.value = 1.8;
+        const ng = engine.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, t0); ng.gain.linearRampToValueAtTime(vol * 0.42, t0 + 0.025);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(bp); bp.connect(ng); ng.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.65; ng.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0, Math.random() * 1.2, dur + 0.04);
+    }
+
+    // Vietnamese Lion-Dance Drum & Soft Chập Cheng Cymbal (Natural membrane + filtered brass noise)
+    function lionDrumAt(vol, when, type) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        if (type === 'cymbal') {
+            if (!engine.noiseBuf) return;
+            const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+            const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 4600; bp.Q.value = 1.1;
+            const g = engine.ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * 0.46, t0 + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+            src.connect(bp); bp.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.52; g.connect(rg); rg.connect(engine.reverbSend); }
+            src.start(t0, Math.random() * 1.2, 0.28);
+            return;
+        }
+        const o = engine.ctx.createOscillator(), lp = engine.ctx.createBiquadFilter(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(138, t0); o.frequency.exponentialRampToValueAtTime(68, t0 + 0.08);
+        lp.type = 'lowpass'; lp.frequency.value = 215;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.010);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+        o.connect(lp); lp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.45; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.38);
+    }
+
+    // Soft Festive Brass Gong Shimmer (Warm Tết opening wash)
+    function festiveGongAt(vol, when) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+        const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 1.1;
+        const g = engine.ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * 0.38, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.4);
+        src.connect(bp); bp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.72; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0, Math.random() * 1.2, 1.45);
+    }
+
     return {
         guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
@@ -1191,6 +1269,7 @@ function createAcousticInstruments(engine) {
         pizzAt, thereminWhisperAt, whaleSongAt,
         abyssalSwellAt, sharkBassAt, sonarPingAt, bubbleClusterAt,
         accordionAt, nylonGuitarAt, shamisenAt, taikoAt,
+        christmasChimeAt, sleighBellAt, lionDrumAt, festiveGongAt,
         cyberPluckAt, aiChirpAt
     };
 }

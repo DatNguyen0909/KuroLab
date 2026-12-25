@@ -3424,6 +3424,84 @@ function createAcousticInstruments(engine) {
         o.start(t0); o.stop(t0 + 0.46);
     }
 
+    // Warm Golden Christmas Tubular Chime (Lush deep holiday bell glow)
+    function christmasChimeAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const ratios = [1, 2.0, 2.76], weights = [0.70, 0.22, 0.08], durs = [2.6, 1.5, 0.65];
+        const mix = engine.ctx.createGain();
+        ratios.forEach((r, i) => {
+            const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f * r, t0);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.linearRampToValueAtTime(vol * weights[i], t0 + 0.016);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + durs[i]);
+            o.connect(g); g.connect(mix);
+            o.start(t0); o.stop(t0 + durs[i] + 0.04);
+        });
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            mix.connect(pan); pan.connect(engine.bgmGain);
+        } else { mix.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.92; mix.connect(rg); rg.connect(engine.reverbSend); }
+    }
+
+    // Silky Snow-Shimmer Sleigh Bell (Filtered airy noise only, zero sine pings)
+    function sleighBellAt(vol, when, isAccent) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const dur = isAccent ? 0.30 : 0.18;
+        const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+        const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 7200; bp.Q.value = 1.8;
+        const ng = engine.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, t0); ng.gain.linearRampToValueAtTime(vol * 0.42, t0 + 0.025);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(bp); bp.connect(ng); ng.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.65; ng.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0, Math.random() * 1.2, dur + 0.04);
+    }
+
+    // Vietnamese Lion-Dance Drum & Soft Chập Cheng Cymbal (Natural membrane + filtered brass noise)
+    function lionDrumAt(vol, when, type) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        if (type === 'cymbal') {
+            if (!engine.noiseBuf) return;
+            const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+            const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 4600; bp.Q.value = 1.1;
+            const g = engine.ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * 0.46, t0 + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+            src.connect(bp); bp.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.52; g.connect(rg); rg.connect(engine.reverbSend); }
+            src.start(t0, Math.random() * 1.2, 0.28);
+            return;
+        }
+        const o = engine.ctx.createOscillator(), lp = engine.ctx.createBiquadFilter(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(138, t0); o.frequency.exponentialRampToValueAtTime(68, t0 + 0.08);
+        lp.type = 'lowpass'; lp.frequency.value = 215;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.010);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+        o.connect(lp); lp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.45; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.38);
+    }
+
+    // Soft Festive Brass Gong Shimmer (Warm Tết opening wash)
+    function festiveGongAt(vol, when) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+        const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 1.1;
+        const g = engine.ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * 0.38, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.4);
+        src.connect(bp); bp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.72; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0, Math.random() * 1.2, 1.45);
+    }
+
     return {
         guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
@@ -3433,6 +3511,7 @@ function createAcousticInstruments(engine) {
         pizzAt, thereminWhisperAt, whaleSongAt,
         abyssalSwellAt, sharkBassAt, sonarPingAt, bubbleClusterAt,
         accordionAt, nylonGuitarAt, shamisenAt, taikoAt,
+        christmasChimeAt, sleighBellAt, lionDrumAt, festiveGongAt,
         cyberPluckAt, aiChirpAt
     };
 }
@@ -5290,23 +5369,82 @@ SoundService.registerBgm('matcha-panda', (a) => {
 
 
 // ---- [services/audio/bgm/midautumn-carp.js] ----
-// 19. Mid-Autumn Carp: Moonlit Lotus Pond (Flowing Nylon Guitar, Silk Đàn Tranh & Felt Piano)
+// 19. Mid-Autumn Carp: AUDIO v2 (Batch 11) — 128-Step Serene Moonlit Lotus Pond (~32.6s)
+// Pure Acoustic Tranquility: Nylon Guitar + Đàn Tranh + Soft Pipa + Balanced Crystal Bamboo Flute (zero percussion)
 SoundService.registerBgm('midautumn-carp', (a) => {
-    const { pianoAt, stringAt, warmPadAt } = a;
+    const { warmPadAt, bassAt, celestaAt, nylonGuitarAt, guzhengAt, guzhengGlissAt, pipaAt, pipaRollAt, shinobueNoteAt } = a;
+    const hum = (ms) => (Math.random() * 2 - 1) * (ms / 1000);
     return {
-        sec: 0.25, len: 32,
+        sec: 0.255, len: 128,
         tick: (s, t) => {
-            const bars = [[55, 62, 67, 71], [52, 59, 64, 67], [48, 55, 60, 64], [50, 57, 62, 66]];
-            const c = bars[Math.floor(s / 8)];
-            const sub = s % 8;
+            const bar = Math.floor(s / 8), sub = s % 8, mov = Math.floor(s / 32);
+            const prog = [
+                // 1. Trăng Lên Êm Đềm (Gmaj7 -> Em9 -> Cmaj7 -> D6/9)
+                { b: 43, n: [55, 59, 62, 67], g: [67, 69, 71, 74, 76] },
+                { b: 40, n: [52, 55, 59, 64], g: [64, 67, 69, 71, 76] },
+                { b: 48, n: [55, 60, 64, 67], g: [64, 67, 69, 72, 76] },
+                { b: 50, n: [54, 57, 62, 66], g: [62, 66, 69, 71, 74] },
+                // 2. Đèn Lồng Đêm Thu (Gmaj7 -> Em9 -> Am9 -> D6/9)
+                { b: 43, n: [55, 59, 62, 67], g: [67, 69, 71, 74, 76] },
+                { b: 40, n: [52, 55, 59, 64], g: [64, 67, 69, 71, 76] },
+                { b: 45, n: [52, 57, 60, 64], g: [64, 67, 69, 72, 76] },
+                { b: 50, n: [54, 57, 62, 66], g: [62, 66, 69, 71, 74] },
+                // 3. Xuân Giang Hoa Nguyệt (Cmaj7 -> D6 -> Bm7 -> Em9)
+                { b: 48, n: [55, 60, 64, 67], g: [64, 67, 69, 72, 76] },
+                { b: 50, n: [54, 57, 62, 66], g: [62, 66, 69, 71, 74] },
+                { b: 47, n: [54, 59, 62, 66], g: [62, 66, 69, 71, 74] },
+                { b: 40, n: [52, 55, 59, 64], g: [64, 67, 69, 71, 76] },
+                // 4. Mặt Hồ An Lành (Am9 -> D6/9 -> Gmaj7 -> D6/9)
+                { b: 45, n: [52, 57, 60, 64], g: [64, 67, 69, 72, 76] },
+                { b: 50, n: [54, 57, 62, 66], g: [62, 66, 69, 71, 74] },
+                { b: 43, n: [55, 59, 62, 67], g: [67, 69, 71, 74, 76] },
+                { b: 50, n: [54, 57, 62, 66], g: [62, 66, 69, 71, 74] }
+            ];
+            const ch = prog[bar];
+            const h = hum(10);
+
+            // 1) Serene Nylon Guitar Cradle & Warm Pad
             if (sub === 0) {
-                warmPadAt([c[0], c[1], c[2]], 2.0, 0.052, t);
-                stringAt('guitar', c[0] - 12, 0.13, t);
+                nylonGuitarAt(ch.b + 12, 0.100, t + h, -0.26);
+                bassAt(ch.b, 2.10, 0.092, t);
+                warmPadAt([ch.n[0], ch.n[1], ch.n[3]], 2.15, 0.034, t);
             }
-            const pat = [0, 1, 2, 3, 2, 1, 2, 3];
-            stringAt('zither', c[pat[sub]], 0.082, t);
-            const moon = { 0: 79, 4: 76, 6: 74, 8: 76, 12: 71, 16: 72, 20: 74, 24: 76, 28: 74 };
-            if (moon[s]) pianoAt(moon[s], 0.155, t);
+            if (sub === 2) nylonGuitarAt(ch.n[1], 0.072, t + h, -0.20);
+            if (sub === 4) nylonGuitarAt(ch.n[2], 0.078, t + h, -0.14);
+            if (sub === 6) nylonGuitarAt(ch.n[3], 0.070, t + h, -0.22);
+
+            // 2) Flowing Đàn Tranh & Soft Pipa Moonbeams
+            if (sub === 0) guzhengAt(ch.g[0], 0.082, t + 0.018 + h, null, 0.20);
+            if (sub === 3) guzhengAt(ch.g[2], 0.078, t + h, (bar % 2 === 1 ? 'press' : null), 0.28);
+            if (sub === 5 && (mov === 1 || mov === 2)) pipaAt(ch.g[3], 0.064, t + h, -0.22);
+            if (sub === 7 && (bar === 3 || bar === 7 || bar === 11)) {
+                guzhengGlissAt([ch.g[0], ch.g[1], ch.g[2], ch.g[4]], 0.062, t, 0.050);
+            }
+            if (s === 48 || s === 80) pipaRollAt(ch.g[3], 0.058, t, 5, -0.20);
+            if (s === 126) guzhengAt(74, 0.080, t + h, null, 0.16);
+            if (s === 127) guzhengAt(76, 0.086, t + h, null, 0.22);
+
+            // 3) Balanced Serene Crystal Bamboo Flute (lowered ~32% for gentle moonlit tranquility)
+            const fl = {
+                0: [79, 1.30, 0.052, 76], 4: [83, 1.00, 0.055, 81],
+                8: [81, 1.15, 0.054, 83], 12: [79, 1.00, 0.052, null],
+                16: [76, 1.35, 0.054, 74], 22: [74, 0.75, 0.048, null],
+                24: [76, 1.35, 0.050, 74], 30: [74, 0.65, 0.048, null],
+                32: [79, 1.20, 0.054, 76], 36: [83, 1.00, 0.056, 81],
+                40: [86, 1.25, 0.058, 83], 46: [83, 0.70, 0.052, null],
+                48: [81, 1.20, 0.055, 83], 52: [79, 1.00, 0.054, 76],
+                56: [81, 1.35, 0.055, 79], 62: [79, 0.65, 0.052, null],
+                64: [83, 1.40, 0.058, 81], 70: [86, 0.68, 0.055, null],
+                72: [88, 1.55, 0.060, 86], 78: [86, 0.68, 0.054, null],
+                80: [83, 1.20, 0.056, 86], 84: [81, 1.05, 0.055, 83],
+                88: [79, 1.45, 0.056, 81], 94: [76, 0.65, 0.050, null],
+                96: [79, 1.80, 0.050, 76], 104: [76, 1.20, 0.045, 74],
+                112: [79, 1.30, 0.046, 76], 118: [76, 0.75, 0.042, null],
+                120: [74, 1.55, 0.044, 76]
+            };
+            if (fl[s]) shinobueNoteAt(fl[s][0], fl[s][1], fl[s][2], t + hum(7), fl[s][3]);
+
+            if (s === 68 || s === 114) celestaAt(91, 1.55, 0.032, t + 0.02, 0.28);
         }
     };
 });
@@ -5412,36 +5550,94 @@ SoundService.registerBgm('moon-witch', (a) => {
 
 
 // ---- [services/audio/bgm/noel-snowman.js] ----
-// 13. Noel Snowman: FIXED! Zero-Stutter Flowing Fireside Christmas Piano & Celesta Ballad!
+// 13. Noel Snowman: AUDIO v2 (Batch 11) — 96-Step Lyrical Fireside Christmas Waltz (3/4 · ~25.4s)
+// Studio Felt Grand Piano flowing cradle + Warm Strings + Golden Christmas Chimes & Fm6/C -> Cmaj9 Finale
 SoundService.registerBgm('noel-snowman', (a) => {
-    const { pianoAt, warmPadAt, celestaAt } = a;
+    const { pianoAt, warmPadAt, bassAt, uprightBassAt, celestaAt, jazzBrushAt, christmasChimeAt, sleighBellAt } = a;
+    const hum = (ms) => (Math.random() * 2 - 1) * (ms / 1000);
     return {
-        sec: 0.23, len: 32, // Steady, silky-smooth flowing 4/4 cradle arpeggio (0% hiccup!)
+        sec: 0.265, len: 96,
         tick: (s, t) => {
-            const bars = [
-                [48, 55, 60, 64], // Cmaj7
-                [45, 52, 57, 64], // Am9
-                [53, 60, 65, 69], // Fmaj7
-                [43, 50, 55, 62]  // G6
+            const bar = Math.floor(s / 6), sub = s % 6;
+            const prog = [
+                // 1. Fireside Hearth (Cmaj7 -> Am9 -> Fmaj7 -> G9sus4)
+                { b: 36, c: [48, 55, 59, 64, 67] }, { b: 45, c: [52, 57, 59, 64, 67] },
+                { b: 41, c: [53, 57, 60, 64, 69] }, { b: 43, c: [50, 55, 57, 60, 67] },
+                // 2. Snowfall Jazz Waltz (Em7 -> A7 -> Dm9 -> G13)
+                { b: 40, c: [52, 55, 59, 62, 67] }, { b: 45, c: [52, 55, 61, 64, 69] },
+                { b: 38, c: [50, 53, 57, 60, 65] }, { b: 43, c: [53, 57, 59, 64, 67] },
+                // 3. Christmas Eve Magic (Fmaj7 -> Fm6 -> Em7 -> A7)
+                { b: 41, c: [53, 57, 60, 64, 69] }, { b: 41, c: [53, 56, 60, 62, 68] },
+                { b: 40, c: [52, 55, 59, 64, 67] }, { b: 45, c: [52, 55, 61, 64, 69] },
+                // 4. Midnight Chimes Finale (Dm9 -> G13b9 -> Fm6/C -> Cmaj9)
+                { b: 38, c: [50, 53, 57, 60, 65] }, { b: 43, c: [53, 56, 59, 64, 67] },
+                { b: 36, c: [48, 53, 56, 60, 68] }, { b: 36, c: [48, 55, 59, 62, 67] }
             ];
-            const c = bars[Math.floor(s / 8)];
-            const sub = s % 8;
+            const ch = prog[bar];
+            const h = hum(9);
 
-            // Continuous, seamless left-hand Felt Piano cradle arpeggio!
-            const cradle = [0, 1, 2, 3, 2, 1, 2, 3];
-            pianoAt(c[cradle[sub]], sub === 0 ? 0.135 : 0.082, t);
-            if (sub === 0) warmPadAt([c[0], c[2], c[3]], 1.85, 0.055, t);
+            // 1) Flowing Studio Felt Grand Piano cradle arpeggio + warm strings
+            if (sub === 0) {
+                pianoAt(ch.c[0], 0.115, t + h);
+                if (bar < 4 || bar >= 14) bassAt(ch.b, 1.85, 0.100, t);
+                else uprightBassAt(ch.b, 1.65, 0.112, t);
+                warmPadAt([ch.c[1], ch.c[2], ch.c[3]], 1.85, bar >= 8 ? 0.038 : 0.030, t);
+            } else if (sub === 1) {
+                pianoAt(ch.c[1], 0.068, t + h);
+            } else if (sub === 2) {
+                pianoAt(ch.c[2], 0.076, t + h);
+            } else if (sub === 3) {
+                pianoAt(ch.c[3], 0.066, t + h);
+            } else if (sub === 4) {
+                pianoAt(ch.c[2], 0.064, t + h);
+            } else if (sub === 5) {
+                pianoAt(ch.c[1], 0.056, t + h);
+            }
 
-            // Flowing, heartwarming fireside Christmas melody (Piano + Celesta)
-            const xmas = {
-                0: 76, 2: 79, 4: 76, 6: 72,
-                8: 76, 10: 79, 12: 81,
-                16: 81, 18: 79, 20: 77, 22: 76,
-                24: 74, 28: 79
+            // 2) Whisper-soft snow shimmer & brush
+            if (bar >= 4 && bar <= 11) {
+                if (sub === 2) jazzBrushAt(0.013, 0.16, t, true);
+                if (sub === 0 && bar % 2 === 0) sleighBellAt(0.038, t, false);
+            }
+            if (bar === 14 && sub === 0) sleighBellAt(0.046, t, true);
+
+            // 3) Lyrical Fireside Christmas Piano Melody
+            const pMel = {
+                0: [76, 0.145], 3: [79, 0.125], 4: [76, 0.130],
+                6: [72, 0.142], 10: [74, 0.120],
+                12: [76, 0.145], 15: [79, 0.128], 16: [81, 0.136],
+                18: [79, 0.138], 22: [76, 0.120], 23: [79, 0.128],
+                24: [83, 0.148], 27: [81, 0.126], 28: [79, 0.132],
+                30: [76, 0.144], 34: [73, 0.122],
+                36: [77, 0.146], 39: [79, 0.128], 40: [81, 0.136],
+                42: [79, 0.140], 46: [79, 0.122], 47: [81, 0.132],
+                72: [81, 0.146], 75: [79, 0.126], 76: [77, 0.132],
+                78: [79, 0.146], 81: [83, 0.134], 82: [81, 0.132],
+                84: [80, 0.152], 88: [79, 0.130],
+                90: [76, 0.145], 94: [72, 0.120], 95: [74, 0.128]
             };
-            if (xmas[s]) {
-                pianoAt(xmas[s], 0.165, t);
-                celestaAt(xmas[s] + 12, 0.85, 0.035, t);
+            if (pMel[s]) pianoAt(pMel[s][0], pMel[s][1], t + 0.008 + hum(7));
+
+            // 4) Snowfall Celesta & Golden Christmas Chimes Finale
+            const cel = {
+                4: [88, 0.042], 16: [93, 0.042], 28: [91, 0.044], 40: [93, 0.044],
+                48: [84, 0.088], 51: [81, 0.078], 52: [84, 0.082],
+                54: [86, 0.092], 57: [84, 0.080], 58: [80, 0.086],
+                60: [83, 0.088], 64: [79, 0.080],
+                66: [81, 0.086], 70: [79, 0.076], 71: [81, 0.082],
+                72: [84, 0.072]
+            };
+            if (cel[s]) celestaAt(cel[s][0], 1.55, cel[s][1], t + 0.012 + hum(6), (s % 4 === 0 ? 0.22 : -0.22));
+
+            if (s === 72) christmasChimeAt(72, 0.085, t, -0.25);
+            if (s === 78) christmasChimeAt(79, 0.082, t, 0.25);
+            if (s === 84) {
+                christmasChimeAt(72, 0.092, t, 0);
+                [80, 84, 87, 91, 96].forEach((m, i) => celestaAt(m, 1.45, 0.044, t + 0.06 + i * 0.078, -0.3 + i * 0.15));
+            }
+            if (s === 90) {
+                christmasChimeAt(84, 0.078, t, 0.15);
+                [91, 88, 84].forEach((m, i) => celestaAt(m, 1.45, 0.040, t + 0.12 + i * 0.098, 0.25 - i * 0.25));
             }
         }
     };
@@ -6008,23 +6204,86 @@ SoundService.registerBgm('summer-corgi', (a) => {
 
 
 // ---- [services/audio/bgm/tet-lion.js] ----
-// 14. Tet Lion: Flowing Spring Peach-Blossom Silk Zither, Felt Piano & Soft Flute
+// 14. Tet Lion: AUDIO v2 (Batch 11) — 128-Step Bustling Vietnamese-Chinese Spring Festival (~24.3s)
+// Traditional C Major Gong Mode: Pipa Luân Chỉ + Đàn Tranh Gua Zou + Lion Drum & Chập Cheng + Balanced Crystal Flute
 SoundService.registerBgm('tet-lion', (a) => {
-    const { pianoAt, stringAt, warmPadAt, softFluteAt } = a;
+    const { bassAt, guzhengAt, guzhengGlissAt, pipaAt, pipaRollAt, shinobueNoteAt, lionDrumAt, festiveGongAt } = a;
+    const hum = (ms) => (Math.random() * 2 - 1) * (ms / 1000);
     return {
-        sec: 0.23, len: 32,
+        sec: 0.19, len: 128,
         tick: (s, t) => {
-            const bars = [[53, 60, 65, 69], [50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64]];
-            const c = bars[Math.floor(s / 8)];
-            const sub = s % 8;
-            const pat = [0, 1, 2, 3, 2, 1, 2, 3];
-            stringAt('zither', c[pat[sub]], sub === 0 ? 0.115 : 0.075, t);
-            if (sub === 0) warmPadAt([c[0], c[1], c[2]], 1.85, 0.05, t);
-            const xuan = { 0: 77, 2: 81, 4: 79, 6: 77, 8: 74, 12: 77, 16: 79, 18: 81, 20: 84, 24: 79, 28: 77 };
-            if (xuan[s]) {
-                pianoAt(xuan[s], 0.145, t);
-                if (s % 4 === 0) softFluteAt(xuan[s], 0.85, 0.048, t);
+            const bar = Math.floor(s / 8), sub = s % 8, mov = Math.floor(s / 32);
+            const prog = [
+                // 1. Khai Xuân Rộn Ràng (C6 -> G6 -> Am7 -> G6)
+                { b: 48, g: [60, 64, 67, 69, 72] }, { b: 43, g: [62, 67, 69, 71, 74] },
+                { b: 45, g: [60, 64, 67, 69, 72] }, { b: 43, g: [62, 64, 67, 69, 74] },
+                // 2. Múa Lân Phố Xuân (C6 -> Fmaj7 -> G6 -> C6)
+                { b: 48, g: [60, 64, 67, 69, 72] }, { b: 41, g: [60, 62, 65, 69, 72] },
+                { b: 43, g: [62, 64, 67, 69, 74] }, { b: 48, g: [60, 64, 67, 69, 72] },
+                // 3. Hội Xuân Tưng Bừng (Fmaj7 -> G6 -> Em7 -> Am7)
+                { b: 41, g: [60, 62, 65, 69, 72] }, { b: 43, g: [62, 67, 69, 71, 74] },
+                { b: 40, g: [64, 67, 69, 71, 76] }, { b: 45, g: [60, 64, 67, 69, 72] },
+                // 4. Chúc Tết Khép Vòng (Dm7 -> G6 -> C6 -> G6)
+                { b: 38, g: [62, 65, 69, 72, 74] }, { b: 43, g: [62, 64, 67, 69, 74] },
+                { b: 48, g: [60, 64, 67, 69, 72] }, { b: 43, g: [62, 64, 67, 69, 74] }
+            ];
+            const ch = prog[bar];
+            const h = hum(8);
+
+            if (s === 0 || s === 64) festiveGongAt(0.082, t);
+            if (sub === 0) bassAt(ch.b, 0.78, 0.112, t);
+            if (sub === 4) bassAt(ch.b - 5, 0.68, 0.086, t);
+
+            // 1) Humanized Pipa + Đàn Tranh festive ensemble
+            if (sub === 0) { pipaAt(ch.g[0], 0.108, t + h, -0.24); guzhengAt(ch.g[2], 0.092, t + 0.012 + h, null, 0.22); }
+            if (sub === 2) pipaAt(ch.g[2], 0.092, t + h, -0.15);
+            if (sub === 3 && (mov === 1 || mov === 2)) pipaAt(ch.g[3], 0.078, t + h, -0.20);
+            if (sub === 4) { guzhengAt(ch.g[4], 0.098, t + h, (bar % 2 === 1 ? 'press' : null), 0.24); pipaAt(ch.g[1], 0.086, t + 0.01 + h, -0.22); }
+            if (sub === 6 && s < 126) guzhengAt(ch.g[3], 0.088, t + h, null, 0.26);
+            if (sub === 7 && (bar === 3 || bar === 7 || bar === 11)) pipaAt(ch.g[2], 0.084, t + h, -0.12);
+
+            if (s === 0 || s === 32 || s === 64 || s === 96) {
+                guzhengGlissAt([ch.g[0], ch.g[1], ch.g[2], ch.g[3], ch.g[4]], 0.072, t, 0.028);
             }
+            if (s === 24 || s === 56 || s === 88) pipaRollAt(ch.g[4], 0.082, t, 5, -0.18);
+            if (s === 126) pipaAt(67, 0.092, t + h, -0.15);
+            if (s === 127) guzhengAt(69, 0.098, t + h, null, 0.15);
+
+            // 2) Warm Lion Drum + Soft Chập Cheng Cymbal
+            if (bar < 4) {
+                if (sub === 0) lionDrumAt(0.088, t, 'don');
+                if (sub === 4) lionDrumAt(0.074, t, 'don');
+                if (bar === 3 && sub === 6) lionDrumAt(0.098, t, 'don');
+                if (bar === 3 && sub === 7) lionDrumAt(0.078, t, 'cymbal');
+            } else if (mov === 1 || mov === 2) {
+                if (sub === 0) lionDrumAt(0.118, t, 'don');
+                if (sub === 2) lionDrumAt(0.084, t, 'don');
+                if (sub === 3) lionDrumAt(0.080, t, 'cymbal');
+                if (sub === 4) lionDrumAt(0.108, t, 'don');
+                if (sub === 6) lionDrumAt(0.086, t, 'don');
+                if (sub === 7 && bar % 2 === 1) lionDrumAt(0.076, t, 'cymbal');
+            } else {
+                if (sub === 0) lionDrumAt(bar < 14 ? 0.096 : 0.084, t, 'don');
+                if (sub === 4) lionDrumAt(0.076, t, 'don');
+                if (sub === 6 && bar < 14) lionDrumAt(0.064, t, 'cymbal');
+            }
+
+            // 3) Balanced Crystal Bamboo Flute (lowered ~32% for silky blend with Pipa & Đàn Tranh)
+            const fl = {
+                0: [79, 0.65, 0.056, 76], 3: [81, 0.38, 0.054, null], 4: [84, 0.58, 0.058, 81],
+                8: [86, 0.82, 0.060, 84], 12: [84, 0.48, 0.055, null], 14: [81, 0.38, 0.054, null],
+                16: [79, 0.68, 0.056, 76], 20: [81, 0.58, 0.056, 79], 24: [76, 0.88, 0.055, 74], 30: [79, 0.42, 0.055, 76],
+                32: [84, 0.60, 0.058, 81], 35: [81, 0.38, 0.055, null], 36: [79, 0.52, 0.055, null],
+                40: [81, 0.72, 0.058, 79], 44: [84, 0.54, 0.058, 81], 46: [86, 0.40, 0.058, null],
+                48: [88, 0.80, 0.061, 86], 52: [86, 0.56, 0.058, null], 56: [84, 0.86, 0.060, 81], 62: [81, 0.42, 0.056, 79],
+                64: [88, 0.94, 0.062, 86], 70: [86, 0.44, 0.056, null],
+                72: [84, 0.86, 0.061, 86], 78: [81, 0.44, 0.055, null],
+                80: [84, 0.72, 0.060, 81], 84: [86, 0.68, 0.061, 84],
+                88: [88, 0.98, 0.062, 86], 94: [86, 0.44, 0.056, null],
+                96: [84, 1.12, 0.056, 86], 104: [81, 0.76, 0.054, 79], 108: [79, 0.66, 0.052, null],
+                112: [79, 0.84, 0.054, 76], 118: [76, 0.56, 0.050, null], 120: [74, 1.00, 0.052, 76]
+            };
+            if (fl[s]) shinobueNoteAt(fl[s][0], fl[s][1], fl[s][2], t + hum(6), fl[s][3]);
         }
     };
 });
@@ -6122,7 +6381,7 @@ SoundService.registerBgm('valentine-cupid', (a) => {
 
             // 6) Paris Fairy-Light Celesta Sparkles (in breathing gaps)
             const cel = { 4: 88, 16: 86, 28: 88, 38: 93, 51: 93, 63: 91, 76: 89, 86: 88 };
-            if (cel[s]) celestaAt(cel[s], 0.048, t + 0.03, s % 2 === 0 ? 0.32 : -0.28);
+            if (cel[s]) celestaAt(cel[s], 1.35, 0.048, t + 0.03, s % 2 === 0 ? 0.32 : -0.28);
         }
     };
 });
