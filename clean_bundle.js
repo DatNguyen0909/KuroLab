@@ -2249,6 +2249,8 @@ function createAcousticInstruments(engine) {
     const kotoCache = new Map();
     const pipaCache = new Map();
     const guqinCache = new Map();
+    const nylonCache = new Map();
+    const shamisenCache = new Map();
 
     // ---- Audio v2 Physical-Modeling Acoustic Helpers (Guzheng, Deep Bamboo Xiao, Upright Bass, Vibraphone, Wire Brush, Cane-Reed Saxophone) ----
     const guzhengCache = new Map();
@@ -3252,6 +3254,176 @@ function createAcousticInstruments(engine) {
         });
     }
 
+    // Sweet Velvety Parisian Musette Accordion (3 pure warm triangle/sine reeds, zero sawtooth buzz)
+    function accordionAt(midi, dur, vol, when, graceMidi) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const targetF = engine.m2f(midi);
+        const startF = graceMidi ? engine.m2f(graceMidi) : targetF * 0.996;
+        const slideDur = graceMidi ? 0.060 : 0.025;
+
+        const oC = engine.ctx.createOscillator(), oL = engine.ctx.createOscillator(), oR = engine.ctx.createOscillator(), oH = engine.ctx.createOscillator();
+        oC.type = 'triangle'; oL.type = 'sine'; oR.type = 'triangle'; oH.type = 'sine';
+        const gC = engine.ctx.createGain(), gL = engine.ctx.createGain(), gR = engine.ctx.createGain(), gH = engine.ctx.createGain();
+        gC.gain.value = 0.58; gL.gain.value = 0.36; gR.gain.value = 0.24; gH.gain.value = 0.10;
+
+        oC.frequency.setValueAtTime(startF, t0); oC.frequency.exponentialRampToValueAtTime(targetF, t0 + slideDur);
+        oL.frequency.setValueAtTime(startF, t0); oL.frequency.exponentialRampToValueAtTime(targetF, t0 + slideDur);
+        oR.frequency.setValueAtTime(startF, t0); oR.frequency.exponentialRampToValueAtTime(targetF, t0 + slideDur);
+        oH.frequency.setValueAtTime(startF * 2, t0); oH.frequency.exponentialRampToValueAtTime(targetF * 2, t0 + slideDur);
+        oL.detune.value = -7.5; oR.detune.value = 8.0;
+
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1350, t0);
+        lp.frequency.linearRampToValueAtTime(1600, t0 + Math.min(0.24, dur * 0.35));
+        lp.frequency.exponentialRampToValueAtTime(980, t0 + dur);
+
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(vol * 0.85, t0 + Math.min(0.085, dur * 0.24));
+        env.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.28, dur * 0.48));
+        env.gain.setValueAtTime(vol * 0.88, t0 + dur * 0.74);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        oC.connect(gC); oL.connect(gL); oR.connect(gR); oH.connect(gH);
+        gC.connect(lp); gL.connect(lp); gR.connect(lp); gH.connect(lp);
+        lp.connect(env);
+
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(0.10, t0);
+            env.connect(pan); pan.connect(engine.bgmGain);
+        } else { env.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.68; env.connect(rg); rg.connect(engine.reverbSend); }
+
+        oC.start(t0); oL.start(t0); oR.start(t0); oH.start(t0);
+        const stopT = t0 + dur + 0.05;
+        oC.stop(stopT); oL.stop(stopT); oR.stop(stopT); oH.stop(stopT);
+    }
+
+    // Warm Nylon-String Acoustic Guitar (Karplus-Strong soft flesh pluck)
+    function getNylonBuffer(midi) {
+        if (nylonCache.has(midi)) return nylonCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 2.1);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 4.2));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.26 + (tri * 2 - 1) * 0.74;
+        }
+        for (let p = 0; p < 4; p++) {
+            let prev = ring[N - 1];
+            for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.56 * cur + 0.44 * prev; prev = cur; }
+        }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        const damp = midi > 68 ? 0.9942 : 0.9964;
+        for (let i = N; i < len; i++) out[i] = damp * (0.58 * out[i - N] + 0.42 * out[i - N + 1]);
+        let peak = 0.001;
+        for (let i = 0; i < Math.min(len, N * 4); i++) { const a = Math.abs(out[i]); if (a > peak) peak = a; }
+        const norm = 0.78 / peak; for (let i = 0; i < len; i++) out[i] *= norm;
+        const att = Math.floor(sr * 0.005), rel = Math.floor(sr * 0.06);
+        for (let i = 0; i < att; i++) out[i] *= (i / att);
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        nylonCache.set(midi, buf);
+        return buf;
+    }
+
+    function nylonGuitarAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getNylonBuffer(midi);
+        const bodyLow = engine.ctx.createBiquadFilter(); bodyLow.type = 'peaking'; bodyLow.frequency.value = 230; bodyLow.Q.value = 1.2; bodyLow.gain.value = 3.0;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(2100, t0); lp.frequency.exponentialRampToValueAtTime(920, t0 + 0.75);
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(bodyLow); bodyLow.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal !== undefined ? panVal : -0.22, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.56; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    // Japanese Shamisen (Crisp bachi plectrum snap + dry woody skin resonance)
+    function getShamisenBuffer(midi) {
+        if (shamisenCache.has(midi)) return shamisenCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 1.15);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 7.5));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.62 + (tri * 2 - 1) * 0.38;
+        }
+        let prev = ring[N - 1];
+        for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.72 * cur + 0.28 * prev; prev = cur; }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        const damp = midi > 72 ? 0.9865 : 0.9905;
+        for (let i = N; i < len; i++) out[i] = damp * (0.58 * out[i - N] + 0.42 * out[i - N + 1]);
+        let peak = 0.001;
+        for (let i = 0; i < Math.min(len, N * 4); i++) { const a = Math.abs(out[i]); if (a > peak) peak = a; }
+        const norm = 0.82 / peak; for (let i = 0; i < len; i++) out[i] *= norm;
+        const att = Math.floor(sr * 0.0015), rel = Math.floor(sr * 0.035);
+        for (let i = 0; i < att; i++) out[i] *= (i / att);
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        shamisenCache.set(midi, buf);
+        return buf;
+    }
+
+    function shamisenAt(midi, vol, when, bendCents, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getShamisenBuffer(midi);
+        if (bendCents) {
+            src.detune.setValueAtTime(bendCents, t0);
+            src.detune.exponentialRampToValueAtTime(1, t0 + 0.09);
+        }
+        const skin = engine.ctx.createBiquadFilter(); skin.type = 'peaking'; skin.frequency.value = 960; skin.Q.value = 1.6; skin.gain.value = 4.2;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(4200, t0); lp.frequency.exponentialRampToValueAtTime(1550, t0 + 0.32);
+
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(skin); skin.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal !== undefined ? panVal : -0.18, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.42; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    // Japanese Taiko Drum (Deep "Don" + optional warm wooden "Ka" rim tap)
+    function taikoAt(vol, when, isRim) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        if (isRim) {
+            const o = engine.ctx.createOscillator(), bp = engine.ctx.createBiquadFilter(), g = engine.ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(520, t0); o.frequency.exponentialRampToValueAtTime(290, t0 + 0.038);
+            bp.type = 'bandpass'; bp.frequency.value = 680; bp.Q.value = 1.6;
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * 0.55, t0 + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.065);
+            o.connect(bp); bp.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.35; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0); o.stop(t0 + 0.08);
+            return;
+        }
+        const o = engine.ctx.createOscillator(), lp = engine.ctx.createBiquadFilter(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(118, t0);
+        o.frequency.exponentialRampToValueAtTime(62, t0 + 0.09);
+        lp.type = 'lowpass'; lp.frequency.value = 210;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(vol, t0 + 0.009);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+        o.connect(lp); lp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.45; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.46);
+    }
+
     return {
         guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
@@ -3260,6 +3432,7 @@ function createAcousticInstruments(engine) {
         kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
         pizzAt, thereminWhisperAt, whaleSongAt,
         abyssalSwellAt, sharkBassAt, sonarPingAt, bubbleClusterAt,
+        accordionAt, nylonGuitarAt, shamisenAt, taikoAt,
         cyberPluckAt, aiChirpAt
     };
 }
@@ -4579,24 +4752,101 @@ SoundService.registerBgm('fire-phoenix', (a) => {
 
 
 // ---- [services/audio/bgm/fox-chibi.js] ----
-// 6. Fox Chibi: FIXED! Mellow Spirited-Away Twilight (Warm Koto + Felt Piano + Soft Ocarina)
+// 6. Fox Chibi: AUDIO v2 (Batch 10) — 128-Step Naruto Kitsune OST (~28.2s)
+// Cohesive 4-section Japanese Em9 arc: Unifying Shamisen + Piano thread, gradual Taiko fade, and A->A'->B->A'' Shinobue Flute
 SoundService.registerBgm('fox-chibi', (a) => {
-    const { pianoChordAt, stringAt, warmPadAt, softFluteAt } = a;
+    const { pianoAt, pianoChordAt, warmPadAt, bassAt, shamisenAt, taikoAt, shinobueNoteAt, suzuBellAt } = a;
     return {
-        sec: 0.25, len: 32,
+        sec: 0.22, len: 128,
         tick: (s, t) => {
-            // Warm consonant Japanese pentatonic (Dm9 - Bbmaj7 - Cadd9 - Am7) - zero harsh half-steps!
-            const bars = [[50, 57, 60, 65], [46, 53, 58, 62], [48, 55, 60, 64], [45, 52, 57, 60]];
-            const c = bars[Math.floor(s / 8)];
-            const sub = s % 8;
+            const bar = Math.floor(s / 8), sub = s % 8, mov = Math.floor(s / 32);
+            const prog = [
+                // 1. Konoha Twilight (Em9 -> Cmaj7 -> D6 -> Bm7)
+                { b: 40, p: [52, 59, 62, 66], sh: [64, 67, 71, 74, 76] },
+                { b: 48, p: [48, 55, 59, 64], sh: [60, 64, 67, 71, 76] },
+                { b: 50, p: [50, 57, 62, 66], sh: [62, 66, 69, 74, 76] },
+                { b: 47, p: [47, 54, 59, 62], sh: [59, 62, 66, 71, 74] },
+                // 2. Kitsune Stride (Em9 -> Cmaj7 -> D6 -> Bm7)
+                { b: 40, p: [52, 59, 62, 66], sh: [64, 67, 71, 74, 76] },
+                { b: 48, p: [48, 55, 59, 64], sh: [60, 64, 67, 71, 76] },
+                { b: 50, p: [50, 57, 62, 66], sh: [62, 66, 69, 74, 76] },
+                { b: 47, p: [47, 54, 59, 62], sh: [59, 62, 66, 71, 74] },
+                // 3. Nine-Tails Moonlit Chorus (Cmaj7 -> D6 -> Bm7 -> Em9)
+                { b: 48, p: [48, 55, 59, 64], sh: [60, 64, 67, 71, 76] },
+                { b: 50, p: [50, 57, 62, 66], sh: [62, 66, 69, 74, 76] },
+                { b: 47, p: [47, 54, 59, 66], sh: [59, 62, 66, 71, 74] },
+                { b: 40, p: [52, 59, 62, 67], sh: [64, 67, 71, 74, 76] },
+                // 4. Autumn Leaves Return (Cmaj7 -> D6 -> Bm7 -> Em9)
+                { b: 48, p: [48, 55, 59, 64], sh: [60, 64, 67, 71, 76] },
+                { b: 50, p: [50, 57, 62, 66], sh: [62, 66, 69, 74, 76] },
+                { b: 47, p: [47, 54, 59, 62], sh: [59, 62, 66, 71, 74] },
+                { b: 40, p: [52, 59, 62, 66], sh: [64, 67, 71, 74, 76] }
+            ];
+            const ch = prog[bar];
+
+            // 1) Unifying Emotional Naruto Piano Thread
             if (sub === 0) {
-                pianoChordAt(c, 0.13, t, 0.035);
-                warmPadAt([c[0], c[1], c[2]], 1.9, 0.048, t);
+                pianoChordAt(ch.p, 0.102, t, 0.032);
+                bassAt(ch.b, 1.78, (mov === 1 || mov === 2) ? 0.122 : 0.105, t);
+                warmPadAt([ch.p[0], ch.p[1], ch.p[3]], 1.85, 0.030, t);
             }
-            const pat = [0, 1, 2, 3, 2, 1, 2, 3];
-            stringAt('zither', c[pat[sub]] + 12, 0.075, t);
-            const twilight = { 2: [74, 1.0, 72], 6: [72, 0.6], 8: [69, 1.2], 18: [72, 0.9, 69], 22: [74, 0.7], 24: [69, 1.4] };
-            if (twilight[s]) softFluteAt(twilight[s][0], twilight[s][1], 0.062, t, twilight[s][2]);
+            if (sub === 2) pianoAt(ch.p[1] + 12, mov === 1 ? 0.072 : 0.084, t, null, 0.85);
+            if (sub === 4) pianoAt(ch.p[2] + 12, mov === 1 ? 0.075 : 0.088, t, null, 0.95);
+            if (sub === 6 && s < 126) pianoAt(ch.p[3] + 12, mov === 1 ? 0.068 : 0.078, t, null, 0.78);
+            if (s === 126) pianoAt(71, 0.088, t, null, 0.55);
+            if (s === 127) pianoAt(74, 0.094, t, null, 0.55);
+
+            // 2) Continuous Shamisen Thread (anchors across all 4 sections, blooms in Sections 2-3)
+            if (sub === 0) shamisenAt(ch.sh[0], mov === 0 || bar >= 14 ? 0.082 : 0.108, t, 0, -0.22);
+            if (sub === 4) shamisenAt(ch.sh[2], mov === 0 || bar >= 14 ? 0.078 : 0.100, t, -55, 0.18);
+            if ((bar >= 2 && bar <= 13) && sub === 6) {
+                shamisenAt(ch.sh[3], bar < 4 || bar >= 12 ? 0.076 : 0.098, t, 0, -0.14);
+            }
+            if (mov === 1 || mov === 2) {
+                if (sub === 2) shamisenAt(ch.sh[1], 0.095, t, 0, 0.12);
+                if (sub === 3) shamisenAt(ch.sh[2], 0.098, t, -60, -0.18);
+                if (sub === 7 && (bar === 7 || bar === 11)) shamisenAt(ch.sh[4], 0.092, t, 0, 0.22);
+            }
+
+            // 3) Gradual Taiko Drum Arc (soft cue in bar 3, steady in 2-3, gentle decay in bar 12-13)
+            if (bar === 3) {
+                if (sub === 0) taikoAt(0.070, t, false);
+                if (sub === 6) taikoAt(0.080, t, false);
+                if (sub === 7) taikoAt(0.055, t, true);
+            } else if (mov === 1 || mov === 2) {
+                if (sub === 0) taikoAt(mov === 2 ? 0.128 : 0.115, t, false);
+                if (sub === 3) taikoAt(0.078, t, false);
+                if (sub === 4) taikoAt(0.062, t, true);
+                if (sub === 6 && mov === 2) taikoAt(0.085, t, false);
+            } else if (bar === 12) {
+                if (sub === 0) taikoAt(0.090, t, false);
+                if (sub === 4) taikoAt(0.048, t, true);
+            } else if (bar === 13 && sub === 0) {
+                taikoAt(0.062, t, false);
+            }
+
+            // 4) Unified Naruto Shinobue Flute Motif (A -> A' -> B -> A'')
+            const flute = {
+                0: [76, 1.10, 0.080, 74], 4: [83, 0.85, 0.084, 81],
+                8: [81, 0.95, 0.082, 83], 12: [79, 0.85, 0.080, null],
+                16: [78, 1.15, 0.082, 79], 22: [76, 0.65, 0.078, null],
+                24: [74, 1.15, 0.078, 76], 30: [76, 0.50, 0.078, null],
+                32: [76, 0.95, 0.084, 74], 36: [83, 0.85, 0.088, 81],
+                40: [86, 0.90, 0.090, 83], 44: [83, 0.80, 0.086, null],
+                48: [81, 0.95, 0.086, 83], 52: [79, 0.80, 0.084, null],
+                56: [78, 1.05, 0.084, 79], 62: [81, 0.55, 0.086, 79],
+                64: [83, 1.15, 0.092, 81], 70: [86, 0.55, 0.088, null],
+                72: [88, 1.25, 0.094, 86], 78: [86, 0.55, 0.086, null],
+                80: [83, 0.95, 0.090, 86], 84: [81, 0.85, 0.088, 83],
+                88: [79, 1.20, 0.090, 81], 94: [78, 0.55, 0.082, null],
+                96: [76, 1.45, 0.082, 78], 104: [79, 0.95, 0.074, 78],
+                108: [78, 0.80, 0.072, null], 112: [76, 1.10, 0.072, 74],
+                118: [74, 0.70, 0.068, null], 120: [76, 1.40, 0.070, 74]
+            };
+            if (flute[s]) shinobueNoteAt(flute[s][0], flute[s][1], flute[s][2], t, flute[s][3]);
+
+            // 5) Subtle Suzu Wind-Chime at transitions
+            if (s === 31 || s === 96 || s === 124) suzuBellAt(0.020, t);
         }
     };
 });
@@ -5781,20 +6031,98 @@ SoundService.registerBgm('tet-lion', (a) => {
 
 
 // ---- [services/audio/bgm/valentine-cupid.js] ----
-// 20. Valentine Cupid: Intimate Fingerstyle Nylon Guitar & Romantic Felt Jazz Piano Ballad!
+// 20. Valentine Cupid: AUDIO v2 (Batch 10) — 96-Step Sweet French Chanson d'Amour (3/4 Waltz · ~24.5s)
+// 1. Paris Letter (0..23) -> 2. La Vie en Rose Accordion (24..47) -> 3. Seine Starlight Bbm6 Solo (48..71) -> 4. Whispered Turnaround (72..95)
 SoundService.registerBgm('valentine-cupid', (a) => {
-    const { pianoAt, stringAt, bassAt } = a;
+    const { pianoAt, bassAt, uprightBassAt, jazzBrushAt, celestaAt, accordionAt, nylonGuitarAt } = a;
     return {
-        sec: 0.24, len: 32,
+        sec: 0.255, len: 96,
         tick: (s, t) => {
-            const bars = [[53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 64], [57, 60, 64, 67]];
-            const c = bars[Math.floor(s / 8)];
-            const sub = s % 8;
-            if (sub === 0) bassAt(c[0] - 12, 1.8, 0.125, t);
-            const finger = [0, 1, 2, 3, 2, 1, 2, 3];
-            stringAt('guitar', c[finger[sub]], 0.095, t);
-            const rom = { 2: 76, 5: 77, 8: 74, 14: 72, 18: 74, 21: 76, 24: 79, 28: 76 };
-            if (rom[s]) pianoAt(rom[s], 0.155, t);
+            const bar = Math.floor(s / 6), sub = s % 6;
+            const prog = [
+                // 1. Paris Letter: Fmaj7 -> Am7 -> Dm9 -> C9sus4
+                { b: 41, g: [53, 57, 60, 64, 69] }, { b: 45, g: [52, 57, 60, 64, 67] },
+                { b: 38, g: [50, 53, 57, 60, 64] }, { b: 48, g: [53, 55, 58, 62, 67] },
+                // 2. La Vie en Rose: Gm9 -> C13 -> Fmaj7 -> D7b9
+                { b: 43, g: [50, 53, 58, 62, 65] }, { b: 48, g: [52, 57, 58, 62, 64] },
+                { b: 41, g: [53, 57, 60, 64, 69] }, { b: 38, g: [50, 54, 57, 60, 63] },
+                // 3. Seine Starlight: Bbmaj7 -> Bbm6 -> Am7 -> D7
+                { b: 46, g: [50, 53, 57, 62, 65] }, { b: 46, g: [49, 53, 55, 62, 65] },
+                { b: 45, g: [52, 55, 60, 64, 67] }, { b: 38, g: [50, 54, 57, 60, 64] },
+                // 4. Whispered Turnaround: Gm9 -> C13 -> Fmaj7 -> C9sus4
+                { b: 43, g: [50, 53, 58, 62, 65] }, { b: 48, g: [52, 57, 58, 62, 64] },
+                { b: 41, g: [53, 57, 60, 64, 69] }, { b: 48, g: [53, 55, 58, 62, 67] }
+            ];
+            const ch = prog[bar];
+
+            // 1) Flowing Fingerstyle Nylon Guitar Arpeggio
+            const gScale = (bar >= 8 && bar <= 11) ? 0.85 : 1.0;
+            if (sub === 0) {
+                nylonGuitarAt(ch.b + 12, 0.118 * gScale, t, -0.24);
+                nylonGuitarAt(ch.g[1], 0.070 * gScale, t + 0.055, -0.16);
+            } else if (sub === 1) {
+                nylonGuitarAt(ch.g[2], 0.075 * gScale, t, -0.12);
+            } else if (sub === 2) {
+                nylonGuitarAt(ch.g[3], 0.082 * gScale, t, -0.18);
+            } else if (sub === 3) {
+                nylonGuitarAt(ch.g[4], 0.070 * gScale, t, -0.06);
+            } else if (sub === 4) {
+                nylonGuitarAt(ch.g[3], 0.076 * gScale, t, -0.14);
+            } else if (sub === 5) {
+                nylonGuitarAt(ch.g[2], 0.065 * gScale, t, -0.20);
+            }
+
+            // 2) Warm Bass / Upright Bass
+            if (sub === 0) {
+                if (bar < 4 || bar >= 14) bassAt(ch.b, 1.50, 0.098, t);
+                else uprightBassAt(ch.b, 1.42, 0.118, t);
+            } else if (sub === 5 && bar >= 4 && bar <= 12) {
+                const nextB = prog[(bar + 1) % 16].b;
+                uprightBassAt(nextB + (nextB > ch.b ? -1 : 1), 0.34, 0.062, t);
+            }
+
+            // 3) Soft Parisian Brush Swish (Sections 2 & 3)
+            if (bar >= 4 && bar <= 11) {
+                if (sub === 2) jazzBrushAt(0.020, 0.15, t, true);
+                if (sub === 4) jazzBrushAt(0.014, 0.09, t, false);
+            }
+
+            // 4) Sweet Singing Felt Piano (gentle low-mid chord touch in Section 3 so Accordion shines cleanly)
+            if (bar >= 8 && bar <= 11 && sub === 0) {
+                pianoAt(ch.g[1], 0.062, t, null, 1.35);
+                pianoAt(ch.g[3], 0.056, t + 0.025, null, 1.35);
+            }
+            const pMel = {
+                0: [81, 0.132, 1.4], 3: [79, 0.118, 0.7], 4: [77, 0.122, 0.85],
+                6: [76, 0.130, 1.3], 10: [72, 0.118, 0.85],
+                12: [77, 0.132, 1.2], 15: [76, 0.118, 0.7], 16: [74, 0.122, 0.85],
+                18: [72, 0.128, 1.1], 22: [76, 0.118, 0.55], 23: [77, 0.124, 0.55],
+                24: [79, 0.088, 1.2], 30: [81, 0.088, 1.2], 36: [81, 0.092, 1.3], 42: [78, 0.085, 1.1],
+                72: [79, 0.128, 1.3], 76: [77, 0.116, 0.85],
+                78: [76, 0.128, 1.3], 82: [79, 0.118, 0.85],
+                84: [77, 0.132, 1.5], 88: [72, 0.114, 0.9],
+                90: [74, 0.122, 1.0], 94: [77, 0.116, 0.52], 95: [79, 0.124, 0.52]
+            };
+            if (pMel[s]) pianoAt(pMel[s][0], pMel[s][1], t, null, pMel[s][2]);
+
+            // 5) Velvety Sweet Parisian Musette Accordion
+            const acc = {
+                18: [72, 1.25, 0.068, 70],
+                24: [79, 1.15, 0.095, 77], 27: [81, 0.60, 0.092, 79], 28: [79, 0.80, 0.088, null],
+                30: [76, 1.15, 0.095, 74], 34: [72, 0.78, 0.086, null],
+                36: [81, 1.20, 0.098, 79], 39: [84, 0.65, 0.096, 81], 40: [81, 0.85, 0.092, null],
+                42: [78, 1.10, 0.094, 76], 46: [79, 0.50, 0.088, null], 47: [81, 0.50, 0.094, null],
+                48: [86, 1.48, 0.104, 84], 52: [84, 0.78, 0.092, null],
+                54: [85, 1.48, 0.105, 86], 58: [81, 0.78, 0.092, null],
+                60: [84, 1.38, 0.100, 81], 64: [79, 0.78, 0.088, null],
+                66: [81, 1.15, 0.096, 79], 70: [77, 0.52, 0.086, null], 71: [79, 0.52, 0.092, null],
+                72: [81, 1.45, 0.088, 79], 78: [79, 1.35, 0.072, 77], 84: [77, 1.50, 0.062, 76]
+            };
+            if (acc[s]) accordionAt(acc[s][0], acc[s][1], acc[s][2], t, acc[s][3]);
+
+            // 6) Paris Fairy-Light Celesta Sparkles (in breathing gaps)
+            const cel = { 4: 88, 16: 86, 28: 88, 38: 93, 51: 93, 63: 91, 76: 89, 86: 88 };
+            if (cel[s]) celestaAt(cel[s], 0.048, t + 0.03, s % 2 === 0 ? 0.32 : -0.28);
         }
     };
 });

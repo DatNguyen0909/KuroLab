@@ -7,6 +7,8 @@ function createAcousticInstruments(engine) {
     const kotoCache = new Map();
     const pipaCache = new Map();
     const guqinCache = new Map();
+    const nylonCache = new Map();
+    const shamisenCache = new Map();
 
     // ---- Audio v2 Physical-Modeling Acoustic Helpers (Guzheng, Deep Bamboo Xiao, Upright Bass, Vibraphone, Wire Brush, Cane-Reed Saxophone) ----
     const guzhengCache = new Map();
@@ -1010,6 +1012,176 @@ function createAcousticInstruments(engine) {
         });
     }
 
+    // Sweet Velvety Parisian Musette Accordion (3 pure warm triangle/sine reeds, zero sawtooth buzz)
+    function accordionAt(midi, dur, vol, when, graceMidi) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const targetF = engine.m2f(midi);
+        const startF = graceMidi ? engine.m2f(graceMidi) : targetF * 0.996;
+        const slideDur = graceMidi ? 0.060 : 0.025;
+
+        const oC = engine.ctx.createOscillator(), oL = engine.ctx.createOscillator(), oR = engine.ctx.createOscillator(), oH = engine.ctx.createOscillator();
+        oC.type = 'triangle'; oL.type = 'sine'; oR.type = 'triangle'; oH.type = 'sine';
+        const gC = engine.ctx.createGain(), gL = engine.ctx.createGain(), gR = engine.ctx.createGain(), gH = engine.ctx.createGain();
+        gC.gain.value = 0.58; gL.gain.value = 0.36; gR.gain.value = 0.24; gH.gain.value = 0.10;
+
+        oC.frequency.setValueAtTime(startF, t0); oC.frequency.exponentialRampToValueAtTime(targetF, t0 + slideDur);
+        oL.frequency.setValueAtTime(startF, t0); oL.frequency.exponentialRampToValueAtTime(targetF, t0 + slideDur);
+        oR.frequency.setValueAtTime(startF, t0); oR.frequency.exponentialRampToValueAtTime(targetF, t0 + slideDur);
+        oH.frequency.setValueAtTime(startF * 2, t0); oH.frequency.exponentialRampToValueAtTime(targetF * 2, t0 + slideDur);
+        oL.detune.value = -7.5; oR.detune.value = 8.0;
+
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1350, t0);
+        lp.frequency.linearRampToValueAtTime(1600, t0 + Math.min(0.24, dur * 0.35));
+        lp.frequency.exponentialRampToValueAtTime(980, t0 + dur);
+
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(vol * 0.85, t0 + Math.min(0.085, dur * 0.24));
+        env.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.28, dur * 0.48));
+        env.gain.setValueAtTime(vol * 0.88, t0 + dur * 0.74);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        oC.connect(gC); oL.connect(gL); oR.connect(gR); oH.connect(gH);
+        gC.connect(lp); gL.connect(lp); gR.connect(lp); gH.connect(lp);
+        lp.connect(env);
+
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(0.10, t0);
+            env.connect(pan); pan.connect(engine.bgmGain);
+        } else { env.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.68; env.connect(rg); rg.connect(engine.reverbSend); }
+
+        oC.start(t0); oL.start(t0); oR.start(t0); oH.start(t0);
+        const stopT = t0 + dur + 0.05;
+        oC.stop(stopT); oL.stop(stopT); oR.stop(stopT); oH.stop(stopT);
+    }
+
+    // Warm Nylon-String Acoustic Guitar (Karplus-Strong soft flesh pluck)
+    function getNylonBuffer(midi) {
+        if (nylonCache.has(midi)) return nylonCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 2.1);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 4.2));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.26 + (tri * 2 - 1) * 0.74;
+        }
+        for (let p = 0; p < 4; p++) {
+            let prev = ring[N - 1];
+            for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.56 * cur + 0.44 * prev; prev = cur; }
+        }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        const damp = midi > 68 ? 0.9942 : 0.9964;
+        for (let i = N; i < len; i++) out[i] = damp * (0.58 * out[i - N] + 0.42 * out[i - N + 1]);
+        let peak = 0.001;
+        for (let i = 0; i < Math.min(len, N * 4); i++) { const a = Math.abs(out[i]); if (a > peak) peak = a; }
+        const norm = 0.78 / peak; for (let i = 0; i < len; i++) out[i] *= norm;
+        const att = Math.floor(sr * 0.005), rel = Math.floor(sr * 0.06);
+        for (let i = 0; i < att; i++) out[i] *= (i / att);
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        nylonCache.set(midi, buf);
+        return buf;
+    }
+
+    function nylonGuitarAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getNylonBuffer(midi);
+        const bodyLow = engine.ctx.createBiquadFilter(); bodyLow.type = 'peaking'; bodyLow.frequency.value = 230; bodyLow.Q.value = 1.2; bodyLow.gain.value = 3.0;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(2100, t0); lp.frequency.exponentialRampToValueAtTime(920, t0 + 0.75);
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(bodyLow); bodyLow.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal !== undefined ? panVal : -0.22, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.56; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    // Japanese Shamisen (Crisp bachi plectrum snap + dry woody skin resonance)
+    function getShamisenBuffer(midi) {
+        if (shamisenCache.has(midi)) return shamisenCache.get(midi);
+        const sr = engine.ctx.sampleRate, freq = engine.m2f(midi), len = Math.floor(sr * 1.15);
+        const buf = engine.ctx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+        const N = Math.max(10, Math.round(sr / freq)), ring = new Float32Array(N);
+        const pluckPos = Math.max(2, Math.floor(N / 7.5));
+        for (let i = 0; i < N; i++) {
+            const tri = i < pluckPos ? (i / pluckPos) : ((N - i) / (N - pluckPos));
+            ring[i] = (Math.random() * 2 - 1) * 0.62 + (tri * 2 - 1) * 0.38;
+        }
+        let prev = ring[N - 1];
+        for (let i = 0; i < N; i++) { const cur = ring[i]; ring[i] = 0.72 * cur + 0.28 * prev; prev = cur; }
+        let mean = 0; for (let i = 0; i < N; i++) mean += ring[i]; mean /= N;
+        for (let i = 0; i < N; i++) out[i] = ring[i] - mean;
+        const damp = midi > 72 ? 0.9865 : 0.9905;
+        for (let i = N; i < len; i++) out[i] = damp * (0.58 * out[i - N] + 0.42 * out[i - N + 1]);
+        let peak = 0.001;
+        for (let i = 0; i < Math.min(len, N * 4); i++) { const a = Math.abs(out[i]); if (a > peak) peak = a; }
+        const norm = 0.82 / peak; for (let i = 0; i < len; i++) out[i] *= norm;
+        const att = Math.floor(sr * 0.0015), rel = Math.floor(sr * 0.035);
+        for (let i = 0; i < att; i++) out[i] *= (i / att);
+        for (let i = 0; i < rel; i++) out[len - 1 - i] *= (i / rel);
+        shamisenCache.set(midi, buf);
+        return buf;
+    }
+
+    function shamisenAt(midi, vol, when, bendCents, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const src = engine.ctx.createBufferSource(); src.buffer = getShamisenBuffer(midi);
+        if (bendCents) {
+            src.detune.setValueAtTime(bendCents, t0);
+            src.detune.exponentialRampToValueAtTime(1, t0 + 0.09);
+        }
+        const skin = engine.ctx.createBiquadFilter(); skin.type = 'peaking'; skin.frequency.value = 960; skin.Q.value = 1.6; skin.gain.value = 4.2;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(4200, t0); lp.frequency.exponentialRampToValueAtTime(1550, t0 + 0.32);
+
+        const g = engine.ctx.createGain(); g.gain.setValueAtTime(vol, t0);
+        src.connect(skin); skin.connect(lp); lp.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal !== undefined ? panVal : -0.18, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.42; g.connect(rg); rg.connect(engine.reverbSend); }
+        src.start(t0);
+    }
+
+    // Japanese Taiko Drum (Deep "Don" + optional warm wooden "Ka" rim tap)
+    function taikoAt(vol, when, isRim) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        if (isRim) {
+            const o = engine.ctx.createOscillator(), bp = engine.ctx.createBiquadFilter(), g = engine.ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(520, t0); o.frequency.exponentialRampToValueAtTime(290, t0 + 0.038);
+            bp.type = 'bandpass'; bp.frequency.value = 680; bp.Q.value = 1.6;
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol * 0.55, t0 + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.065);
+            o.connect(bp); bp.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.35; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0); o.stop(t0 + 0.08);
+            return;
+        }
+        const o = engine.ctx.createOscillator(), lp = engine.ctx.createBiquadFilter(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(118, t0);
+        o.frequency.exponentialRampToValueAtTime(62, t0 + 0.09);
+        lp.type = 'lowpass'; lp.frequency.value = 210;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(vol, t0 + 0.009);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+        o.connect(lp); lp.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.45; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.46);
+    }
+
     return {
         guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
@@ -1018,6 +1190,7 @@ function createAcousticInstruments(engine) {
         kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
         pizzAt, thereminWhisperAt, whaleSongAt,
         abyssalSwellAt, sharkBassAt, sonarPingAt, bubbleClusterAt,
+        accordionAt, nylonGuitarAt, shamisenAt, taikoAt,
         cyberPluckAt, aiChirpAt
     };
 }

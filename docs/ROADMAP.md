@@ -33,7 +33,8 @@ Tài liệu theo dõi các giai đoạn đã hoàn thành, đợt nâng cấp m�
 - [x] **4.2.7 — Đợt 7 (`matcha-panda` & `cloud-whale`):** Nâng cấp `matcha-panda` (*Trà Chiều Rừng Trúc* 128 bước Tỳ Bà Luân Chỉ + Mõ Tre + Sáo Địch Tử đối đáp · 26.2s) và `cloud-whale` (*Biển Mây Hoàng Hôn* 96 bước 3/4 Ghibli Lullaby `Fm6` & tiếng Cá Voi trời · 25.4s).
 - [x] **4.2.8 — Đợt 8 (`wise-owl` & `fire-phoenix`):** Nâng cấp `wise-owl` (*Đêm Thư Viện Cổ* 128 bước Cổ Phong Nho Giáo Vũ Điều Am · Cổ Cầm + Cổ Tranh + Sáo Trúc · 34.6s) và `fire-phoenix` (*Phượng Hoàng Niết Bàn* 128 bước Cổ Phong Tiên Hiệp Vũ Điều Dm · Cổ Tranh + Trống trầm + Sáo Phượng Hoàng · 30.7s).
 - [x] **4.2.9 — Đợt 9 (`ocean-shark` & `ice-penguin`):** Nâng cấp `ocean-shark` (*Sóng Biển Sâu* 128 bước Vực Thẳm Phrygian C–Db *Subnautica × Jaws* + Sonar · 30.7s) và `ice-penguin` (*Tuyết Rơi Bắc Cực* 128 bước Cánh Cụt Lạch Bạch & Đêm Cực Quang · 27.5s), tổng hoàn thành **19/24** bản BGM v2.
-- [ ] **4.2.10 — Nâng cấp 5 bản nhạc BGM cuối cùng (Đợt 10–11):** `noel-snowman`, `valentine-cupid`, `fox-chibi`, `tet-lion`, `midautumn-carp`.
+- [x] **4.2.10 — Đợt 10 (`valentine-cupid` & `fox-chibi`):** Nâng cấp `valentine-cupid` (*Bản Tình Ca Ngọt* 96 bước 3/4 Sweet Chanson d'Amour · Accordion Musette nhung + Guitar nilon + Celesta · 24.5s) và `fox-chibi` (*Hoàng Hôn Đền Inari* 128 bước Naruto Kitsune OST · Shamisen + Taiko + Sáo Nhật gắn kết 4 hồi · 28.2s), tổng hoàn thành **21/24** bản BGM v2.
+- [ ] **4.2.11 — Đợt 11 (Đợt cuối — 3 bản nhạc BGM còn lại):** `noel-snowman`, `tet-lion`, `midautumn-carp`.
 
 ## Backlog 📋 *(Dự kiến)*
 - [ ] Hoàn thiện nâng cấp 5 trạng thái SVG v2 còn lại (`idle`, `typing`, `thinking`, `done`, `pet`) cho 21 linh vật còn lại (sau nhóm Pilot 3 linh vật).
