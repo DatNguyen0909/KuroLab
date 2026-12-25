@@ -7,14 +7,18 @@
   <section id="page-product" class="kl-page">
   <div class="shell" id="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="Thu gọn / Mở rộng danh sách chủ đề">☰</button>
-        <span class="badge" id="active-badge">Jade Dragon</span>
+      <div class="topbar-left">
+        <div class="brand">
+          <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="Thu gọn / Mở rộng danh sách chủ đề">☰</button>
+          <span class="badge" id="active-badge">Jade Dragon</span>
+        </div>
+        <div class="nav-pills">
+          <button class="seg-btn active" id="tab-sim">💬 Chat Simulator</button>
+          <button class="seg-btn" id="tab-gal">🎨 144-SVG Showcase</button>
+        </div>
       </div>
-      <div class="nav-pills">
-        <button class="seg-btn active" id="tab-sim">💬 Chat Simulator</button>
-        <button class="seg-btn" id="tab-gal">🎨 144-SVG Showcase</button>
-      </div>
+      <!-- Open center cradle reserved for the curved-notch KuroLab medallion -->
+      <div></div>
       <div class="controls">
         <button class="seg-btn" id="season-btn" title="Auto-switch mascot by current season / holiday">🗓️ Auto-Season</button>
         <button class="seg-btn active" id="sfx-btn" title="Toggle mascot keystroke sound FX">🎹 SFX: ON</button>

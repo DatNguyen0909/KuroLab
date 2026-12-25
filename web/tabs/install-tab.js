@@ -38,8 +38,8 @@
       <!-- System Requirements & Configuration -->
       <div class="kl-card">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <h3 style="font-size:16.5px; font-weight:800; color:#f8fafc;" data-i18n="cfgTitle">⚙️ Cấu hình &amp; Yêu cầu hệ thống</h3>
-          <span class="kl-chip-muted" style="color:#38bdf8; font-family:monospace;" data-i18n="cfgBadge">Siêu nhẹ · 0 KB MP3</span>
+          <h3 style="font-size:16.5px; font-weight:700; color:#f8fafc;" data-i18n="cfgTitle">⚙️ Cấu hình &amp; Yêu cầu hệ thống</h3>
+          <span class="kl-chip-muted" style="color:#38bdf8;" data-i18n="cfgBadge">Siêu nhẹ · 0 KB MP3</span>
         </div>
         <div class="kl-spec-grid">
           <div class="kl-spec-item">
