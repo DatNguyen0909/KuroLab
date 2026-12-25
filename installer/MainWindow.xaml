@@ -178,7 +178,7 @@
 
     <StackPanel Margin="24,20,24,18">
       <!-- Draggable Header -->
-      <Grid x:Name="DragHeader" Background="Transparent" Margin="0,0,0,18" MouseLeftButtonDown="DragHeader_MouseLeftButtonDown">
+      <Grid Background="Transparent" Margin="0,0,0,18" MouseLeftButtonDown="DragHeader_MouseLeftButtonDown">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
@@ -253,13 +253,13 @@
               <TextBlock Text="v1.0" FontSize="10.5" FontWeight="Bold" Foreground="#38BDF8"/>
             </Border>
           </StackPanel>
-          <TextBlock x:Name="lblSubtitle" Margin="0,3,0,0" FontSize="12" Foreground="#94A3B8" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="{Binding SubtitleText}" Margin="0,3,0,0" FontSize="12" Foreground="#94A3B8" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
 
         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="8,0,0,0">
-          <Button x:Name="btnLang" Content="VI" Style="{StaticResource LangPillBtn}" Margin="0,0,6,0" Click="BtnLang_Click"/>
-          <Button x:Name="btnMin" Content="—" Style="{StaticResource WinCtrlBtn}" Margin="0,0,2,0" Click="BtnMin_Click"/>
-          <Button x:Name="btnClose" Content="✕" Style="{StaticResource WinCtrlBtn}" Click="BtnClose_Click"/>
+          <Button Content="{Binding LangCode}" Command="{Binding ToggleLanguageCommand}" Style="{StaticResource LangPillBtn}" Margin="0,0,6,0"/>
+          <Button Content="—" Style="{StaticResource WinCtrlBtn}" Margin="0,0,2,0" Click="BtnMin_Click"/>
+          <Button Content="✕" Style="{StaticResource WinCtrlBtn}" Click="BtnClose_Click"/>
         </StackPanel>
       </Grid>
 
@@ -267,26 +267,26 @@
       <Border CornerRadius="14" Background="#111829" BorderBrush="#222D47" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
         <StackPanel>
           <Grid Margin="0,0,0,10">
-            <TextBlock x:Name="lblAgTitle" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding AgTitle}" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-              <Ellipse x:Name="dotAg" Width="8" Height="8" Margin="0,1,7,0" Fill="#34D399"/>
-              <TextBlock x:Name="lblAgVal" FontSize="12.5" FontWeight="Bold" Foreground="#F8FAFC"/>
+              <Ellipse Width="8" Height="8" Margin="0,1,7,0" Fill="{Binding AgBrush}"/>
+              <TextBlock Text="{Binding AgValue}" FontSize="12.5" FontWeight="Bold" Foreground="{Binding AgBrush}"/>
             </StackPanel>
           </Grid>
           <Border Height="1" Background="#1A2338" Margin="0,0,0,10"/>
           <Grid Margin="0,0,0,10">
-            <TextBlock x:Name="lblKlTitle" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding KlTitle}" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-              <Ellipse x:Name="dotKl" Width="8" Height="8" Margin="0,1,7,0" Fill="#FBBF24"/>
-              <TextBlock x:Name="lblKlVal" FontSize="12.5" FontWeight="Bold" Foreground="#F8FAFC"/>
+              <Ellipse Width="8" Height="8" Margin="0,1,7,0" Fill="{Binding KlBrush}"/>
+              <TextBlock Text="{Binding KlValue}" FontSize="12.5" FontWeight="Bold" Foreground="{Binding KlBrush}"/>
             </StackPanel>
           </Grid>
           <Border Height="1" Background="#1A2338" Margin="0,0,0,10"/>
           <Grid>
-            <TextBlock x:Name="lblGuardTitle" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding GuardTitle}" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-              <Ellipse x:Name="dotGuard" Width="8" Height="8" Margin="0,1,7,0" Fill="#64748B"/>
-              <TextBlock x:Name="lblGuardVal" FontSize="12.5" FontWeight="Bold" Foreground="#F8FAFC"/>
+              <Ellipse Width="8" Height="8" Margin="0,1,7,0" Fill="{Binding GuardDotBrush}"/>
+              <TextBlock Text="{Binding GuardValue}" FontSize="12.5" FontWeight="Bold" Foreground="{Binding GuardTextBrush}"/>
             </StackPanel>
           </Grid>
         </StackPanel>
@@ -301,10 +301,10 @@
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Margin="0,0,14,0" VerticalAlignment="Center">
-              <TextBlock x:Name="lblOptGuard" FontSize="12.5" FontWeight="SemiBold" Foreground="#E2E8F0" TextWrapping="Wrap"/>
-              <TextBlock x:Name="lblOptGuardSub" Margin="0,2,0,0" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding OptGuardTitle}" FontSize="12.5" FontWeight="SemiBold" Foreground="#E2E8F0" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding OptGuardSub}" Margin="0,2,0,0" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
             </StackPanel>
-            <ToggleButton x:Name="chkAutoGuard" Grid.Column="1" IsChecked="True" Style="{StaticResource ModernToggle}" VerticalAlignment="Center"/>
+            <ToggleButton Grid.Column="1" IsChecked="{Binding EnableAutoGuard}" IsEnabled="{Binding IsNotBusy}" Style="{StaticResource ModernToggle}" VerticalAlignment="Center"/>
           </Grid>
           <Border Height="1" Background="#1A2338" Margin="0,0,0,10"/>
           <Grid>
@@ -312,8 +312,8 @@
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock x:Name="lblOptLaunch" Grid.Column="0" FontSize="12.5" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
-            <ToggleButton x:Name="chkRelaunch" Grid.Column="1" IsChecked="True" Style="{StaticResource ModernToggle}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding OptLaunchTitle}" Grid.Column="0" FontSize="12.5" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+            <ToggleButton Grid.Column="1" IsChecked="{Binding RelaunchAfter}" IsEnabled="{Binding IsNotBusy}" Style="{StaticResource ModernToggle}" VerticalAlignment="Center"/>
           </Grid>
         </StackPanel>
       </Border>
@@ -326,12 +326,14 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
-          <CheckBox x:Name="chkConsent" Grid.Column="0" IsChecked="False" VerticalAlignment="Center" Margin="0,0,10,0" Cursor="Hand"
-                    Checked="ChkConsent_Changed" Unchecked="ChkConsent_Changed"/>
-          <TextBlock x:Name="lblConsent" Grid.Column="1" FontSize="11.5" Foreground="#CBD5E1" TextWrapping="Wrap" VerticalAlignment="Center"
-                     Cursor="Hand" MouseLeftButtonUp="LblConsent_MouseLeftButtonUp"/>
-          <Button x:Name="btnViewTerms" Grid.Column="2" Background="Transparent" BorderThickness="0" Foreground="#38BDF8" FontSize="11"
-                  FontWeight="SemiBold" Cursor="Hand" Padding="8,2" VerticalAlignment="Center" Click="BtnViewTerms_Click"/>
+          <CheckBox Grid.Column="0" IsChecked="{Binding IsConsentAccepted}" IsEnabled="{Binding IsNotBusy}" VerticalAlignment="Center" Margin="0,0,10,0" Cursor="Hand"/>
+          <TextBlock Grid.Column="1" Text="{Binding ConsentText}" FontSize="11.5" Foreground="#CBD5E1" TextWrapping="Wrap" VerticalAlignment="Center" Cursor="Hand">
+            <TextBlock.InputBindings>
+              <MouseBinding MouseAction="LeftClick" Command="{Binding ToggleConsentCommand}"/>
+            </TextBlock.InputBindings>
+          </TextBlock>
+          <Button Grid.Column="2" Content="{Binding DetailsLabel}" Command="{Binding ViewTermsCommand}" Background="Transparent" BorderThickness="0"
+                  Foreground="#38BDF8" FontSize="11" FontWeight="SemiBold" Cursor="Hand" Padding="8,2" VerticalAlignment="Center"/>
         </Grid>
       </Border>
 
@@ -342,8 +344,8 @@
           <ColumnDefinition Width="10"/>
           <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
-        <Button x:Name="btnInstall" Grid.Column="0" Style="{StaticResource PrimaryBtn}" Click="BtnInstall_Click"/>
-        <Button x:Name="btnUninstall" Grid.Column="2" Style="{StaticResource SecondaryBtn}" Click="BtnUninstall_Click"/>
+        <Button Grid.Column="0" Content="{Binding InstallButtonLabel}" Command="{Binding InstallCommand}" Style="{StaticResource PrimaryBtn}"/>
+        <Button Grid.Column="2" Content="{Binding UninstallButtonLabel}" Command="{Binding UninstallCommand}" Style="{StaticResource SecondaryBtn}"/>
       </Grid>
 
       <!-- Sleek Gradient Progress Track with Live Percentage -->
@@ -352,8 +354,11 @@
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <Border x:Name="progressTrack" Grid.Column="0" Height="6" CornerRadius="3" Background="#172033" VerticalAlignment="Center" ClipToBounds="True">
-          <Border x:Name="progressFill" Width="0" HorizontalAlignment="Left" CornerRadius="3">
+        <Border Grid.Column="0" Height="6" CornerRadius="3" Background="#172033" VerticalAlignment="Center" ClipToBounds="True">
+          <Border CornerRadius="3" RenderTransformOrigin="0,0.5">
+            <Border.RenderTransform>
+              <ScaleTransform ScaleX="{Binding ProgressRatio}"/>
+            </Border.RenderTransform>
             <Border.Background>
               <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                 <GradientStop Color="#38BDF8" Offset="0"/>
@@ -363,7 +368,7 @@
             </Border.Background>
           </Border>
         </Border>
-        <TextBlock x:Name="lblPercent" Grid.Column="1" Text="0%" Margin="10,0,0,0" MinWidth="36" TextAlignment="Right"
+        <TextBlock Grid.Column="1" Text="{Binding ProgressPercentText}" Margin="10,0,0,0" MinWidth="36" TextAlignment="Right"
                    FontSize="11.5" FontWeight="Bold" Foreground="#38BDF8" VerticalAlignment="Center"/>
       </Grid>
 
@@ -373,19 +378,19 @@
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <TextBlock x:Name="lblStatus" Grid.Column="0" FontSize="11.8" FontWeight="SemiBold" Foreground="#94A3B8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-        <Button x:Name="btnToggleLog" Grid.Column="1" Background="Transparent" BorderThickness="0" Foreground="#64748B" FontSize="11"
-                FontWeight="SemiBold" Cursor="Hand" Padding="6,2" Click="BtnToggleLog_Click"/>
+        <TextBlock Grid.Column="0" Text="{Binding StatusText}" FontSize="11.8" FontWeight="SemiBold" Foreground="#94A3B8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        <Button Grid.Column="1" Content="{Binding LogToggleLabel}" Command="{Binding ToggleLogCommand}" Background="Transparent" BorderThickness="0"
+                Foreground="#64748B" FontSize="11" FontWeight="SemiBold" Cursor="Hand" Padding="6,2"/>
       </Grid>
 
       <!-- Collapsible Clean Dark Log Box -->
-      <Border x:Name="logPanel" Visibility="Collapsed" CornerRadius="10" Background="#070A12" BorderBrush="#1C253B" BorderThickness="1" Padding="8,6" Margin="0,4,0,8">
-        <TextBox x:Name="txtLog" Height="74" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+      <Border Visibility="{Binding LogVisibility}" CornerRadius="10" Background="#070A12" BorderBrush="#1C253B" BorderThickness="1" Padding="8,6" Margin="0,4,0,8">
+        <TextBox Text="{Binding LogText, Mode=OneWay}" Height="74" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                  Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontFamily="Consolas" FontSize="11"/>
       </Border>
 
       <!-- Footer -->
-      <TextBlock x:Name="lblFooter" Margin="0,6,0,0" FontSize="10.8" Foreground="#475569" HorizontalAlignment="Center"/>
+      <TextBlock Text="{Binding FooterText}" Margin="0,6,0,0" FontSize="10.8" Foreground="#475569" HorizontalAlignment="Center"/>
     </StackPanel>
   </Border>
 </Window>
