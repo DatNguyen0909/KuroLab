@@ -26,7 +26,7 @@ Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP
 | 2 | `saigon-coffee` | Bèo Dạt Mây Trôi ★ | Dân ca Việt Nam (Ngũ cung) | 128 bước (4/4 · 35.8s) | ✅ **Đợt 4** | 100% Acoustic không synth: Đàn Tranh vật lý (`guzhengAt` dây F2–D3 thanh thoát + vuốt khoảng nghỉ) & Sáo Trúc Quan Họ (`bambooFluteNoteAt` chuẩn phách) |
 | 3 | `code-cat` | Lo-Fi Đêm Khuya | Lo-Fi Hip-Hop Study | 128 bước (4/4 · 28.2s) | ✅ **Đợt 1** | 4 phần Micro-Swing: Vinyl & Jazz Intro → Boom-Bap Groove → Neo-Soul Guitar Solo → Drum-Drop Breathe khép vòng êm |
 | 4 | `matcha-panda` | Trà Chiều Rừng Trúc | Lo-Fi Tea-House | 32 bước (4/4) | ⏳ Chờ đợt | Piano + Guitar ấm, nhịp thư thái quán trà chiều |
-| 5 | `onsen-capybara` | Suối Nóng Yuzu | Zen / Koto Ambient | 32 bước (4/4) | ⏳ Chờ đợt | Koto ngũ cung Nhật, khoảng lặng hơi nước tĩnh tại |
+| 5 | `onsen-capybara` | Suối Nóng Yuzu | Chill Onsen Spa & Shinobue | 128 bước (4/4 · 30.1s) | ✅ **Đợt 6** | Chill-Spa Piano ấm + giọt nước suối (`waterDropAt`) + ống tre *Shishi-odoshi* (`shishiOdoshiAt`) + Koto + Sáo Trúc quãng cao trong trẻo (`shinobueNoteAt` ngân vắt sang đầu Hồi 4) |
 | 6 | `wise-owl` | Đêm Thư Viện Cổ | Acoustic Fingerstyle | 32 bước (4/4) | ⏳ Chờ đợt | Guitar dây nylon rải cổ điển + Piano trầm lắng |
 | 7 | `sakura-bunny` | Gió Hoa Anh Đào | Japanese Koto × Ghibli Hop | 128 bước (4/4 · 27.5s) | ✅ **Đợt 5** | Đàn Koto dây tơ (`kotoAt` nhấn *oshide*) + Hộp nhạc gỗ (`musicBoxAt`) + Piano nhảy nhịp staccato + rẽ chuyển điệu Ghibli `Gm6→Bbmaj7→C6` + chuông gió Furin (`suzuBellAt`) |
 | 8 | `ice-penguin` | Tuyết Rơi Bắc Cực | Winter Music-Box | 32 bước (4/4) | ⏳ Chờ đợt | Piano & Celesta trong trẻo như tuyết rơi |
@@ -42,7 +42,7 @@ Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP
 | 18 | `gangster-pawn` | Jazz Đêm Noir | Late-Night Jazz (12/8) | 96 bước (12/8 · 23.0s) | ✅ **Đợt 2** | Tam tấu Contrabass gỗ + Chổi sắt + Vibraphone rung motor giữ groove; Saxophone lưỡi gà `WaveShaper` lên sân điểm nhấn Phần 2 & 3 (kiểu TFT 10) |
 | 19 | `moon-witch` | Vũ Điệu Ánh Trăng | Fantasy Waltz (3/4) | 96 bước (3/4 · 23.0s) | ✅ **Đợt 1** | 4 chương Waltz 3/4: Hộp nhạc Celesta → Mở sáng Sol Trưởng + Piano → Sáo Ocarina sao băng → Harp rút Bass nối êm về `Em9` |
 | 20 | `cloud-whale` | Biển Mây Hoàng Hôn | Ghibli Sky Waltz (3/4) | 24 bước (3/4) | ⏳ Chờ đợt | Waltz 3/4 bay bổng trên biển mây |
-| 21 | `halloween-pumpkin` | Đêm Trăng Máu | Mysterious Waltz (3/4) | 24 bước (3/4) | ⏳ Chờ đợt | Waltz 3/4 huyền bí kiểu Coraline, hộp nhạc cổ |
+| 21 | `halloween-pumpkin` | Đêm Trăng Máu | Coraline Music-Box & Pizzicato Waltz (3/4) | 96 bước (3/4 · 21.9s) | ✅ **Đợt 6** | Hộp nhạc cổ hơi lệch dây (`musicBoxAt`) + dây Pizzicato nhón chân (`pizzAt`) + chuyển điệu `C#dim7→Bbmaj7` & Theremin ma mị (`thereminWhisperAt`), nối cầu mượt qua cả 4 đoạn |
 | 22 | `space-astronaut` | Tinh Vân Mơ Màng | Cosmic Sci-Fi Ambient | 128 bước (4/4 · 28.2s) | ✅ **Đợt 4** | Analog Space Pad mở lọc sáng dần (`spacePadAt`) + Deep Sub-Orbit + Chuông sao stereo 2 quãng tám (`spacePluckAt`) khép vòng vô tận |
 | 23 | `ai-robot` | Nhịp Đập Neon | Cyber-Chill Glitch & Zero-G | 128 bước (4/4 · 21.5s) | ✅ **Đợt 5** | Phá khuôn không đẩy ồn: Active Pulse (`cyberPluckAt`) → Bot Dialogue đối đáp `aiChirpAt` + data-packet → Zero-G Matrix rút Kick lơ lửng Dorian → Re-Sync nối vòng |
 | 24 | `pixel-knight` | Hành Trình 8-Bit | Retro NES Chiptune | 128 bước (4/4 · 18.6s) | ✅ **Đợt 3** | 1 mạch 16 ô liên hoàn `A1 (Hỏi) → A2 (Đáp) → B (Mở rộng) → A3 (Hồi quy)` giữ nguyên nhịp nền Nintendo xuyên suốt, kết D5→C5 mượt |

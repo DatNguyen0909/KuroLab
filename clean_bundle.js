@@ -2741,14 +2741,15 @@ function createAcousticInstruments(engine) {
         src.start(t0);
     }
 
-    // Wooden Music Box (Crystalline tine + fast metallic ping)
-    function musicBoxAt(midi, dur, vol, when, panVal) {
+    // Wooden Music Box (Crystalline tine + fast metallic ping + optional antique detune)
+    function musicBoxAt(midi, dur, vol, when, panVal, detuneCents) {
         if (!engine.ctx) return;
         const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
         const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
         const g1 = engine.ctx.createGain(), g2 = engine.ctx.createGain();
         o1.type = 'sine'; o1.frequency.setValueAtTime(f, t0);
         o2.type = 'sine'; o2.frequency.setValueAtTime(f * 2.756, t0);
+        if (detuneCents) { o1.detune.value = detuneCents; o2.detune.value = detuneCents * 1.4; }
 
         g1.gain.setValueAtTime(0.0001, t0);
         g1.gain.linearRampToValueAtTime(vol, t0 + 0.004);
@@ -2836,13 +2837,170 @@ function createAcousticInstruments(engine) {
         o.start(t0); o.stop(t0 + dur + 0.03);
     }
 
+    // Japanese Onsen Shishi-Odoshi (Hollow Bamboo Fountain Clack)
+    function shishiOdoshiAt(vol, when) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        [392, 625].forEach((hz, idx) => {
+            const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(hz * 1.06, t0);
+            o.frequency.exponentialRampToValueAtTime(hz, t0 + 0.025);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.linearRampToValueAtTime(vol * (idx === 0 ? 1.0 : 0.45), t0 + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + (idx === 0 ? 0.16 : 0.09));
+            o.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.75; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0); o.stop(t0 + 0.20);
+        });
+        const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+        const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 4.2;
+        const ng = engine.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, t0); ng.gain.linearRampToValueAtTime(vol * 0.52, t0 + 0.002);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.028);
+        src.connect(bp); bp.connect(ng); ng.connect(engine.bgmGain);
+        src.start(t0, Math.random() * 1.2, 0.04);
+    }
+
+    // Onsen Spring Water Droplet ("Plip!")
+    function waterDropAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f * 0.68, t0);
+        o.frequency.exponentialRampToValueAtTime(f * 1.28, t0 + 0.065);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+        o.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.22);
+    }
+
+    // Crystal-Clear High Shinobue / Dizi Bamboo Flute (Crisp articulation + 5.6 Hz singing vibrato)
+    function shinobueNoteAt(midi, dur, vol, when, graceMidi) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const f = engine.m2f(midi);
+
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine';
+        const g1 = engine.ctx.createGain(), g2 = engine.ctx.createGain();
+        g1.gain.value = 1.0;
+        g2.gain.setValueAtTime(0.08, t0);
+        g2.gain.linearRampToValueAtTime(0.18, t0 + Math.min(0.12, dur * 0.25));
+        g2.gain.exponentialRampToValueAtTime(0.05, t0 + dur);
+
+        if (graceMidi) {
+            const gf = engine.m2f(graceMidi);
+            [o1, o2].forEach((osc, idx) => {
+                const m = idx + 1;
+                osc.frequency.setValueAtTime(gf * m, t0);
+                osc.frequency.exponentialRampToValueAtTime(f * m, t0 + 0.042);
+            });
+        } else {
+            o1.frequency.setValueAtTime(f, t0);
+            o2.frequency.setValueAtTime(f * 2, t0);
+        }
+
+        let lfo = null;
+        if (dur > 0.42) {
+            lfo = engine.ctx.createOscillator();
+            const lfoG = engine.ctx.createGain();
+            lfo.type = 'sine'; lfo.frequency.setValueAtTime(5.6, t0);
+            lfoG.gain.setValueAtTime(0.0001, t0);
+            lfoG.gain.setValueAtTime(0.0001, t0 + 0.16);
+            lfoG.gain.linearRampToValueAtTime(f * 0.0095, t0 + Math.min(0.45, dur * 0.48));
+            lfoG.gain.setValueAtTime(f * 0.0095, Math.max(t0 + 0.46, t0 + dur - 0.25));
+            lfoG.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            lfo.connect(lfoG); lfoG.connect(o1.frequency);
+        }
+
+        const env = engine.ctx.createGain();
+        const att = Math.min(0.055, dur * 0.22);
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(vol, t0 + att);
+        if (dur > 0.50) env.gain.setValueAtTime(vol * 0.92, t0 + dur * 0.65);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        const airSrc = engine.ctx.createBufferSource(); airSrc.buffer = engine.noiseBuf; airSrc.loop = true;
+        const airBP = engine.ctx.createBiquadFilter();
+        airBP.type = 'bandpass';
+        airBP.frequency.setValueAtTime(Math.min(3400, f * 1.8), t0);
+        airBP.Q.setValueAtTime(2.6, t0);
+        const airG = engine.ctx.createGain();
+        airG.gain.setValueAtTime(0.0001, t0);
+        airG.gain.linearRampToValueAtTime(vol * 0.16, t0 + 0.025);
+        airG.gain.exponentialRampToValueAtTime(vol * 0.04, t0 + Math.min(0.14, dur * 0.45));
+        airG.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        const mix = engine.ctx.createGain();
+        o1.connect(g1); o2.connect(g2); g1.connect(env); g2.connect(env);
+        env.connect(mix);
+        airSrc.connect(airBP); airBP.connect(airG); airG.connect(mix);
+
+        mix.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.95; mix.connect(rg); rg.connect(engine.reverbSend); }
+
+        o1.start(t0); o2.start(t0); if (lfo) lfo.start(t0);
+        airSrc.start(t0, Math.random() * 1.4, dur + 0.06);
+        const stopT = t0 + dur + 0.04;
+        o1.stop(stopT); o2.stop(stopT); if (lfo) lfo.stop(stopT);
+    }
+
+    // Cheeky Orchestral Pizzicato Strings (Woody plucked violin/cello)
+    function pizzAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'triangle'; o2.type = 'sawtooth';
+        o1.frequency.setValueAtTime(f * 1.009, t0); o1.frequency.exponentialRampToValueAtTime(f, t0 + 0.022);
+        o2.frequency.setValueAtTime(f * 1.009, t0); o2.frequency.exponentialRampToValueAtTime(f, t0 + 0.022);
+        const g2 = engine.ctx.createGain(); g2.gain.value = 0.30;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(Math.min(2600, f * 5.2), t0);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(380, f * 1.5), t0 + 0.22);
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0); env.gain.linearRampToValueAtTime(vol, t0 + 0.006);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(env);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            env.connect(pan); pan.connect(engine.bgmGain);
+        } else { env.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.50; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); o1.stop(t0 + 0.32); o2.stop(t0 + 0.32);
+    }
+
+    // Silky Ghostly Theremin Whisper
+    function thereminWhisperAt(mFrom, mTo, dur, vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const o = engine.ctx.createOscillator(), lfo = engine.ctx.createOscillator(), lfoG = engine.ctx.createGain(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(engine.m2f(mFrom), t0);
+        o.frequency.exponentialRampToValueAtTime(engine.m2f(mTo), t0 + dur * 0.55);
+        lfo.type = 'sine'; lfo.frequency.value = 5.6;
+        lfoG.gain.value = engine.m2f(mTo) * 0.011;
+        lfo.connect(lfoG); lfoG.connect(o.frequency);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + dur * 0.28);
+        g.gain.setValueAtTime(vol * 0.82, t0 + dur * 0.68); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); lfo.start(t0); o.stop(t0 + dur + 0.04); lfo.stop(t0 + dur + 0.04);
+    }
 
     return {
         guzhengAt, guzhengGlissAt,
-        bambooXiaoPhrase, bambooFluteNoteAt,
+        bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
         uprightBassAt, vibesAt, jazzBrushAt, saxNoteAt,
         spacePadAt, spacePluckAt,
-        kotoAt, musicBoxAt, suzuBellAt,
+        kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
+        pizzAt, thereminWhisperAt,
         cyberPluckAt, aiChirpAt
     };
 }
@@ -4146,26 +4304,109 @@ SoundService.registerBgm('gangster-pawn', (a) => {
 
 
 // ---- [services/audio/bgm/halloween-pumpkin.js] ----
-// 18. Halloween Pumpkin: FIXED! Enchanting "Coraline" Moonlight Felt Piano & Music-Box Nocturne!
+// 18. Halloween Pumpkin: AUDIO v2 (Batch 6) — 96-Step Coraline 3/4 Antique Music-Box & Pizzicato Waltz (~21.9s)
+// 1. Antique Music-Box (0..23) -> 2. Tiptoeing Pizzicato (24..47) -> 3. Moonlight Detour & Theremin (48..71) -> 4. Seamless Coraline Reprise (72..95)
 SoundService.registerBgm('halloween-pumpkin', (a) => {
-    const { pianoAt, bassAt, warmPadAt, celestaAt } = a;
+    const { pianoAt, bassAt, warmPadAt, musicBoxAt, pizzAt, thereminWhisperAt } = a;
     return {
-        sec: 0.23, len: 24, // Smooth 3/4 Mysterious Fairy-Tale Waltz (Zero harsh buzz!)
+        sec: 0.228, len: 96,
         tick: (s, t) => {
-            const bars = [[45, 52, 57, 60], [41, 48, 53, 57], [50, 57, 62, 65], [40, 47, 52, 56]]; // Am - F - Dm - E
-            const c = bars[Math.floor(s / 6)];
+            const bars = [
+                { r: 45, c: [52, 57, 60, 64] }, { r: 41, c: [53, 57, 60, 64] },
+                { r: 50, c: [57, 62, 65, 69] }, { r: 40, c: [52, 56, 59, 62] },
+                { r: 45, c: [57, 60, 64, 69] }, { r: 50, c: [57, 62, 65, 69] },
+                { r: 47, c: [56, 59, 62, 65] }, { r: 40, c: [52, 56, 59, 64] },
+                { r: 41, c: [53, 57, 60, 64] }, { r: 49, c: [55, 58, 61, 64] },
+                { r: 50, c: [57, 60, 64, 65] }, { r: 46, c: [53, 58, 62, 65] },
+                { r: 45, c: [52, 57, 60, 64] }, { r: 41, c: [53, 57, 60, 64] },
+                { r: 50, c: [57, 62, 65, 69] }, { r: 40, c: [52, 56, 59, 62] }
+            ];
+            const bar = Math.floor(s / 6);
             const beat = s % 6;
-            if (beat === 0) {
-                bassAt(c[0] - 12, 1.3, 0.13, t);
-                warmPadAt([c[1], c[2]], 1.35, 0.048, t);
-            }
-            const waltzPat = [0, 1, 2, 3, 2, 1];
-            pianoAt(c[waltzPat[beat]], beat === 0 ? 0.12 : 0.075, t);
+            const mov = Math.floor(s / 24);
+            const b = bars[bar];
 
-            const magic = { 0: 76, 2: 77, 4: 76, 6: 81, 10: 76, 12: 77, 14: 76, 16: 74, 18: 76 };
-            if (magic[s]) {
-                pianoAt(magic[s], 0.15, t);
-                celestaAt(magic[s] + 12, 0.75, 0.042, t);
+            // Shared warm bass anchor across all sections
+            if (beat === 0 && bar !== 15) {
+                bassAt(b.r - 12, 1.25, mov === 2 ? 0.088 : (bar === 0 ? 0.095 : 0.108), t);
+            }
+
+            // 1. Coraline Antique Music-Box (0..23) + Pizzicato Bridge into Section 2
+            if (mov === 0) {
+                const wp = [0, 1, 2, 3, 2, 1];
+                pianoAt(b.c[wp[beat]], beat === 0 ? 0.105 : 0.068, t);
+
+                const m1 = { 0: 76, 2: 77, 4: 76, 6: 81, 10: 76, 12: 77, 14: 76, 16: 74, 18: 76, 22: 75 };
+                if (m1[s]) {
+                    musicBoxAt(m1[s], 0.95, 0.068, t, (s % 4 === 0 ? -0.20 : 0.20), -8);
+                    pianoAt(m1[s] - 12, 0.092, t + 0.008);
+                }
+                if (s === 20) pizzAt(52, 0.085, t, 0.20);
+                if (s === 22) pizzAt(56, 0.098, t, 0.12);
+                if (s === 23) pizzAt(59, 0.112, t, -0.05);
+            }
+
+            // 2. Sneaky Pizzicato Pumpkin Dance (24..47) + Soft Piano Thread & Bridge into Section 3
+            if (mov === 1) {
+                if (beat === 0) {
+                    pizzAt(b.r, 0.148, t, -0.25);
+                    pianoAt(b.c[0], 0.064, t + 0.012);
+                }
+                if (beat === 2 || beat === 4) {
+                    pizzAt(b.c[0], 0.102, t, 0.15);
+                    pizzAt(b.c[1], 0.092, t + 0.006, 0.28);
+                }
+                const pizMel = {
+                    24: 76, 26: 77, 27: 76, 28: 72,
+                    30: 74, 32: 77, 34: 81,
+                    36: 80, 38: 77, 40: 74,
+                    42: 76, 44: 80, 46: 83
+                };
+                if (pizMel[s]) {
+                    pizzAt(pizMel[s], 0.140, t, -0.10);
+                    if (beat === 0 || s === 46) musicBoxAt(pizMel[s] + 12, 0.78, 0.044, t + 0.01, 0.30, -8);
+                }
+                if (s === 42) warmPadAt([56, 59, 64], 1.55, 0.032, t, 0.50);
+                if (s === 46) pianoAt(64, 0.088, t);
+                if (s === 47) musicBoxAt(80, 0.72, 0.052, t, -0.20, -8);
+            }
+
+            // 3. Ghostly Moonlight Detour & Theremin (48..71) + Subtle Pizzicato Pulse & Bridge into Section 4
+            if (mov === 2) {
+                if (bar === 11 && beat === 3) {
+                    pianoAt(40, 0.110, t); pianoAt(56, 0.088, t + 0.02); pianoAt(59, 0.085, t + 0.04); pianoAt(62, 0.090, t + 0.06);
+                } else if (beat === 0) {
+                    pianoAt(b.r, 0.110, t);
+                    b.c.forEach((m, i) => pianoAt(m, 0.074, t + 0.024 * (i + 1)));
+                    warmPadAt([b.c[0], b.c[2]], 1.45, 0.035, t, 0.35);
+                    pizzAt(b.r, 0.088, t, -0.22);
+                }
+                if (bar < 11 && beat === 4) pizzAt(b.c[1], 0.065, t, 0.24);
+
+                const moonBox = {
+                    48: 81, 50: 79, 52: 76, 54: 79, 56: 76, 58: 73,
+                    60: 74, 62: 77, 64: 81, 66: 82, 68: 81, 69: 80, 70: 77, 71: 76
+                };
+                if (moonBox[s]) musicBoxAt(moonBox[s], 1.05, 0.064, t + 0.008, (s % 4 === 0 ? -0.30 : 0.30), -8);
+
+                if (s === 52) thereminWhisperAt(76, 79, 0.95, 0.036, t);
+                if (s === 64) thereminWhisperAt(81, 80, 1.05, 0.035, t);
+            }
+
+            // 4. Coraline Reprise -> Seamless Loop to Am (72..95)
+            if (mov === 3) {
+                const isLast = (bar === 15);
+                const wp = [0, 1, 2, 3, 2, 1];
+                if (!isLast || beat <= 4) {
+                    pianoAt(b.c[wp[beat]], isLast ? 0.072 : (beat === 0 ? 0.102 : 0.066), t);
+                }
+                if (bar < 14 && beat === 4) pizzAt(b.c[2], 0.078, t, 0.24);
+
+                const m4 = { 72: 76, 74: 77, 76: 76, 78: 81, 82: 76, 84: 77, 86: 76, 88: 74, 90: 76, 93: 75, 95: 76 };
+                if (m4[s]) {
+                    musicBoxAt(m4[s], 0.98, isLast ? 0.056 : 0.066, t, (s % 4 === 0 ? -0.18 : 0.18), -8);
+                    if (!isLast) pianoAt(m4[s] - 12, 0.088, t + 0.008);
+                }
             }
         }
     };
@@ -4475,19 +4716,84 @@ SoundService.registerBgm('ocean-shark', (a) => {
 
 
 // ---- [services/audio/bgm/onsen-capybara.js] ----
-// 22. Onsen Capybara: Tranquil Japanese Koto, Warm Felt Piano & Steam Mist
+// 22. Onsen Capybara: AUDIO v2 (Batch 6) — 128-Step Chill Onsen Spa, Water Droplets, Shishi-Odoshi & High Shinobue Flute (~30.1s)
+// 1. Warm Onsen & Water Drops (0..31) -> 2. Cozy Chill-Spa Sway + Koto (32..63) -> 3. Crystal Shinobue Flute overhanging to s=96 (64..95) -> 4. Tranquil Drift & Shishi-Odoshi Loop (96..127)
 SoundService.registerBgm('onsen-capybara', (a) => {
-    const { pianoAt, stringAt, bassAt } = a;
+    const { pianoAt, pianoChordAt, bassAt, kotoAt, shishiOdoshiAt, waterDropAt, shinobueNoteAt, softKickAt, noiseAt } = a;
     return {
-        sec: 0.26, len: 32,
+        sec: 0.235, len: 128,
         tick: (s, t) => {
-            const bars = [[50, 57, 62, 64], [48, 55, 60, 64], [45, 52, 57, 62], [43, 50, 55, 62]];
-            const c = bars[Math.floor(s / 8)];
+            const bars = [
+                { r: 46, c: [58, 62, 65, 69] }, { r: 48, c: [60, 64, 67, 69] },
+                { r: 45, c: [57, 60, 64, 67] }, { r: 50, c: [57, 60, 62, 64] },
+                { r: 46, c: [58, 62, 65, 69] }, { r: 48, c: [60, 64, 67, 69] },
+                { r: 45, c: [57, 60, 64, 67] }, { r: 50, c: [57, 60, 62, 64] },
+                { r: 43, c: [55, 58, 62, 65] }, { r: 48, c: [58, 60, 62, 67] },
+                { r: 41, c: [57, 60, 64, 69] }, { r: 50, c: [57, 60, 62, 64] },
+                { r: 43, c: [55, 58, 62, 65] }, { r: 48, c: [60, 64, 67, 69] },
+                { r: 45, c: [57, 60, 64, 67] }, { r: 50, c: [57, 60, 62, 64] }
+            ];
+            const bar = Math.floor(s / 8);
             const sub = s % 8;
-            if (sub === 0) bassAt(c[0] - 12, 1.9, 0.11, t);
-            if (sub % 2 === 0) stringAt('zither', c[(sub / 2) % 4] + 12, 0.09, t);
-            const zen = { 2: 74, 6: 76, 10: 72, 14: 74, 18: 76, 22: 79, 26: 74, 30: 72 };
-            if (zen[s]) pianoAt(zen[s], 0.14, t);
+            const mov = Math.floor(s / 32);
+            const b = bars[bar];
+            const isEdge = (bar === 0 || bar >= 14);
+
+            // Warm Felt Piano chord cushion + Koto ripples
+            if (sub === 0) {
+                pianoChordAt(b.c, isEdge ? 0.118 : 0.132, t, 0.032);
+                bassAt(b.r - 12, 1.65, isEdge ? 0.088 : 0.112, t);
+            }
+            if (sub === 3) kotoAt(b.c[1] + 12, 0.072, t, 0, -0.20);
+            if (sub === 5) kotoAt(b.c[2] + 12, 0.068, t, 0, 0.22);
+            if (sub === 7 && bar % 2 === 1) kotoAt(b.c[3] + 12, 0.060, t, 0, 0.30);
+
+            // Ultra-soft Chill-Spa heartbeat (Parts 2, 3, and Bars 12-13; exits cleanly at Bar 14)
+            if (mov === 1 || mov === 2 || bar === 12 || bar === 13) {
+                if (sub === 0) softKickAt(0.088, t);
+                if (sub === 5 && bar % 2 === 1) softKickAt(0.058, t);
+                if (sub === 4) noiseAt('bandpass', 1500, 950, 1.4, 0.055, 0.022, t, null);
+                if (sub % 2 === 0) noiseAt('highpass', 5800, 4800, 0.8, 0.020, 0.012, t, null);
+            }
+
+            // Signature Onsen Spring Water Droplets & Shishi-Odoshi Bamboo Fountain Clacks
+            if (s === 6 || s === 38 || s === 70 || s === 102) waterDropAt(81, 0.054, t, -0.36);
+            if (s === 22 || s === 54 || s === 86 || s === 118) waterDropAt(86, 0.048, t, 0.38);
+            if (s === 30 || s === 62 || s === 126) shishiOdoshiAt(0.095, t);
+
+            // 1. Warm Onsen Main Theme (0..31)
+            const m1 = {
+                0: 74, 2: 77, 4: 79, 6: 81, 8: 79, 11: 77, 12: 74,
+                16: 72, 18: 74, 20: 77, 22: 79, 24: 77, 28: 74, 30: 72
+            };
+            if (m1[s]) pianoAt(m1[s], s === 0 ? 0.132 : 0.148, t + 0.008);
+
+            // 2. Cozy Chill Sway + Koto Answer (32..63)
+            const m2 = {
+                32: 74, 34: 77, 36: 79, 38: 81, 40: 84, 42: 81, 44: 79, 46: 77,
+                48: 79, 50: 77, 52: 74, 54: 72, 56: 74, 58: 77, 60: 79
+            };
+            if (m2[s]) {
+                pianoAt(m2[s], 0.148, t + 0.008);
+                if (sub === 0 || sub === 4) kotoAt(m2[s], 0.092, t + 0.018, 25, 0.25);
+            }
+
+            // 3. Crystal-Clear High Shinobue Bamboo Flute (64..95 -> overhangs smoothly onto s=96!)
+            const flute = {
+                64: [81, 0.24, 79], 65: [84, 0.24, 0], 66: [86, 0.45, 0], 68: [84, 0.24, 86], 69: [81, 0.24, 0], 70: [79, 1.35, 81],
+                80: [79, 0.24, 0],  81: [81, 0.24, 0], 82: [84, 0.45, 81], 84: [86, 0.45, 0], 86: [84, 0.45, 86], 88: [81, 1.30, 84],
+                94: [84, 0.24, 0],  95: [86, 0.24, 0], 96: [81, 1.45, 84]
+            };
+            if (flute[s]) {
+                shinobueNoteAt(flute[s][0], flute[s][1], s === 96 ? 0.084 : 0.095, t, flute[s][2]);
+            }
+
+            // 4. Tranquil Return (96..127) -> Piano resumes gently at s=100 as flute fades into reverb
+            const m4 = { 100: 79, 102: 81, 104: 79, 108: 77, 112: 74, 115: 72, 116: 74, 120: 77, 124: 74 };
+            if (m4[s]) {
+                pianoAt(m4[s], bar >= 14 ? 0.125 : 0.142, t + 0.008);
+                if (s === 100 || s === 112) kotoAt(m4[s], 0.085, t + 0.015, 0, 0.20);
+            }
         }
     };
 });

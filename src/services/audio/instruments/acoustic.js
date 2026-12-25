@@ -499,14 +499,15 @@ function createAcousticInstruments(engine) {
         src.start(t0);
     }
 
-    // Wooden Music Box (Crystalline tine + fast metallic ping)
-    function musicBoxAt(midi, dur, vol, when, panVal) {
+    // Wooden Music Box (Crystalline tine + fast metallic ping + optional antique detune)
+    function musicBoxAt(midi, dur, vol, when, panVal, detuneCents) {
         if (!engine.ctx) return;
         const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
         const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
         const g1 = engine.ctx.createGain(), g2 = engine.ctx.createGain();
         o1.type = 'sine'; o1.frequency.setValueAtTime(f, t0);
         o2.type = 'sine'; o2.frequency.setValueAtTime(f * 2.756, t0);
+        if (detuneCents) { o1.detune.value = detuneCents; o2.detune.value = detuneCents * 1.4; }
 
         g1.gain.setValueAtTime(0.0001, t0);
         g1.gain.linearRampToValueAtTime(vol, t0 + 0.004);
@@ -594,13 +595,170 @@ function createAcousticInstruments(engine) {
         o.start(t0); o.stop(t0 + dur + 0.03);
     }
 
+    // Japanese Onsen Shishi-Odoshi (Hollow Bamboo Fountain Clack)
+    function shishiOdoshiAt(vol, when) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        [392, 625].forEach((hz, idx) => {
+            const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(hz * 1.06, t0);
+            o.frequency.exponentialRampToValueAtTime(hz, t0 + 0.025);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.linearRampToValueAtTime(vol * (idx === 0 ? 1.0 : 0.45), t0 + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + (idx === 0 ? 0.16 : 0.09));
+            o.connect(g); g.connect(engine.bgmGain);
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.75; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0); o.stop(t0 + 0.20);
+        });
+        const src = engine.ctx.createBufferSource(); src.buffer = engine.noiseBuf; src.loop = true;
+        const bp = engine.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 4.2;
+        const ng = engine.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, t0); ng.gain.linearRampToValueAtTime(vol * 0.52, t0 + 0.002);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.028);
+        src.connect(bp); bp.connect(ng); ng.connect(engine.bgmGain);
+        src.start(t0, Math.random() * 1.2, 0.04);
+    }
+
+    // Onsen Spring Water Droplet ("Plip!")
+    function waterDropAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f * 0.68, t0);
+        o.frequency.exponentialRampToValueAtTime(f * 1.28, t0 + 0.065);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+        o.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 0.22);
+    }
+
+    // Crystal-Clear High Shinobue / Dizi Bamboo Flute (Crisp articulation + 5.6 Hz singing vibrato)
+    function shinobueNoteAt(midi, dur, vol, when, graceMidi) {
+        if (!engine.ctx || !engine.noiseBuf) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const f = engine.m2f(midi);
+
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine';
+        const g1 = engine.ctx.createGain(), g2 = engine.ctx.createGain();
+        g1.gain.value = 1.0;
+        g2.gain.setValueAtTime(0.08, t0);
+        g2.gain.linearRampToValueAtTime(0.18, t0 + Math.min(0.12, dur * 0.25));
+        g2.gain.exponentialRampToValueAtTime(0.05, t0 + dur);
+
+        if (graceMidi) {
+            const gf = engine.m2f(graceMidi);
+            [o1, o2].forEach((osc, idx) => {
+                const m = idx + 1;
+                osc.frequency.setValueAtTime(gf * m, t0);
+                osc.frequency.exponentialRampToValueAtTime(f * m, t0 + 0.042);
+            });
+        } else {
+            o1.frequency.setValueAtTime(f, t0);
+            o2.frequency.setValueAtTime(f * 2, t0);
+        }
+
+        let lfo = null;
+        if (dur > 0.42) {
+            lfo = engine.ctx.createOscillator();
+            const lfoG = engine.ctx.createGain();
+            lfo.type = 'sine'; lfo.frequency.setValueAtTime(5.6, t0);
+            lfoG.gain.setValueAtTime(0.0001, t0);
+            lfoG.gain.setValueAtTime(0.0001, t0 + 0.16);
+            lfoG.gain.linearRampToValueAtTime(f * 0.0095, t0 + Math.min(0.45, dur * 0.48));
+            lfoG.gain.setValueAtTime(f * 0.0095, Math.max(t0 + 0.46, t0 + dur - 0.25));
+            lfoG.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            lfo.connect(lfoG); lfoG.connect(o1.frequency);
+        }
+
+        const env = engine.ctx.createGain();
+        const att = Math.min(0.055, dur * 0.22);
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(vol, t0 + att);
+        if (dur > 0.50) env.gain.setValueAtTime(vol * 0.92, t0 + dur * 0.65);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        const airSrc = engine.ctx.createBufferSource(); airSrc.buffer = engine.noiseBuf; airSrc.loop = true;
+        const airBP = engine.ctx.createBiquadFilter();
+        airBP.type = 'bandpass';
+        airBP.frequency.setValueAtTime(Math.min(3400, f * 1.8), t0);
+        airBP.Q.setValueAtTime(2.6, t0);
+        const airG = engine.ctx.createGain();
+        airG.gain.setValueAtTime(0.0001, t0);
+        airG.gain.linearRampToValueAtTime(vol * 0.16, t0 + 0.025);
+        airG.gain.exponentialRampToValueAtTime(vol * 0.04, t0 + Math.min(0.14, dur * 0.45));
+        airG.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        const mix = engine.ctx.createGain();
+        o1.connect(g1); o2.connect(g2); g1.connect(env); g2.connect(env);
+        env.connect(mix);
+        airSrc.connect(airBP); airBP.connect(airG); airG.connect(mix);
+
+        mix.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.95; mix.connect(rg); rg.connect(engine.reverbSend); }
+
+        o1.start(t0); o2.start(t0); if (lfo) lfo.start(t0);
+        airSrc.start(t0, Math.random() * 1.4, dur + 0.06);
+        const stopT = t0 + dur + 0.04;
+        o1.stop(stopT); o2.stop(stopT); if (lfo) lfo.stop(stopT);
+    }
+
+    // Cheeky Orchestral Pizzicato Strings (Woody plucked violin/cello)
+    function pizzAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'triangle'; o2.type = 'sawtooth';
+        o1.frequency.setValueAtTime(f * 1.009, t0); o1.frequency.exponentialRampToValueAtTime(f, t0 + 0.022);
+        o2.frequency.setValueAtTime(f * 1.009, t0); o2.frequency.exponentialRampToValueAtTime(f, t0 + 0.022);
+        const g2 = engine.ctx.createGain(); g2.gain.value = 0.30;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(Math.min(2600, f * 5.2), t0);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(380, f * 1.5), t0 + 0.22);
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0); env.gain.linearRampToValueAtTime(vol, t0 + 0.006);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(env);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            env.connect(pan); pan.connect(engine.bgmGain);
+        } else { env.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.50; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); o1.stop(t0 + 0.32); o2.stop(t0 + 0.32);
+    }
+
+    // Silky Ghostly Theremin Whisper
+    function thereminWhisperAt(mFrom, mTo, dur, vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        const o = engine.ctx.createOscillator(), lfo = engine.ctx.createOscillator(), lfoG = engine.ctx.createGain(), g = engine.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(engine.m2f(mFrom), t0);
+        o.frequency.exponentialRampToValueAtTime(engine.m2f(mTo), t0 + dur * 0.55);
+        lfo.type = 'sine'; lfo.frequency.value = 5.6;
+        lfoG.gain.value = engine.m2f(mTo) * 0.011;
+        lfo.connect(lfoG); lfoG.connect(o.frequency);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + dur * 0.28);
+        g.gain.setValueAtTime(vol * 0.82, t0 + dur * 0.68); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); lfo.start(t0); o.stop(t0 + dur + 0.04); lfo.stop(t0 + dur + 0.04);
+    }
 
     return {
         guzhengAt, guzhengGlissAt,
-        bambooXiaoPhrase, bambooFluteNoteAt,
+        bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
         uprightBassAt, vibesAt, jazzBrushAt, saxNoteAt,
         spacePadAt, spacePluckAt,
-        kotoAt, musicBoxAt, suzuBellAt,
+        kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
+        pizzAt, thereminWhisperAt,
         cyberPluckAt, aiChirpAt
     };
 }
