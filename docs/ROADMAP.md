@@ -27,8 +27,9 @@ Tài liệu theo dõi các giai đoạn đã hoàn thành, đợt nâng cấp m�
 - [x] **4.2.1 — Đợt 1 (`code-cat` & `moon-witch`):** Nâng cấp `code-cat` lên 128 bước (4/4 Lo-Fi Micro-Swing · 28.2s) và `moon-witch` lên 96 bước (3/4 Fantasy Waltz · 23.0s).
 - [x] **4.2.2 — Đợt 2 (`jade-dragon` & `gangster-pawn`):** Nâng cấp `jade-dragon` lên 128 bước (100% Acoustic Cổ Tranh + Sáo Tre trầm ấm · 34.6s) và `gangster-pawn` lên 96 bước (12/8 Noir Jazz Quartet + Saxophone lưỡi gà `WaveShaper` điểm nhấn · 23.0s).
 - [x] **4.2.3 — Đợt 3 (`pixel-knight` & `summer-corgi`):** Nâng cấp `pixel-knight` lên 128 bước (16 ô Nintendo 8-bit liền mạch `A1–A2–B–A3` · 18.6s) và `summer-corgi` lên 128 bước (Tropical Acoustic Ukulele + Guitar + Rosewood Marimba · 27.5s).
-- [x] **4.2.4 — Đợt 4 (`saigon-coffee` & `space-astronaut`):** Nâng cấp `saigon-coffee` (*Bèo Dạt Mây Trôi ★* 128 bước 100% Acoustic Đàn Tranh + Sáo Trúc · 35.8s) và `space-astronaut` (*Tinh Vân Mơ Màng* 128 bước Cosmic Sci-Fi Ambient · 28.2s), tổng hoàn thành **9/24** bản BGM v2.
-- [ ] **4.2.5 — Nâng cấp 15 bản nhạc BGM còn lại theo từng đợt nhỏ (2–3 chủ đề/lượt):** Thiết kế riêng theo từng nhóm style trong `docs/AUDIO_AUDIT.md`, dựng bản nghe thử tương tác duyệt trước khi gộp vào `src/services/soundService.js`.
+- [x] **4.2.4 — Đợt 4 (`saigon-coffee` & `space-astronaut`):** Nâng cấp `saigon-coffee` (*Bèo Dạt Mây Trôi ★* 128 bước 100% Acoustic Đàn Tranh + Sáo Trúc · 35.8s) và `space-astronaut` (*Tinh Vân Mơ Màng* 128 bước Cosmic Sci-Fi Ambient · 28.2s).
+- [x] **4.2.5 — Đợt 5 (`sakura-bunny` & `ai-robot`):** Nâng cấp `sakura-bunny` (*Gió Hoa Anh Đào* 128 bước Japanese Koto × Hộp Nhạc × Ghibli Bunny-Hop · 27.5s) và `ai-robot` (*Nhịp Đập Neon* 128 bước Cyber-Chill Dialogue & Zero-G Matrix · 21.5s), tổng hoàn thành **11/24** bản BGM v2.
+- [ ] **4.2.6 — Nâng cấp 13 bản nhạc BGM còn lại theo từng đợt nhỏ (2 chủ đề/lượt):** Thiết kế riêng theo từng nhóm style trong `docs/AUDIO_AUDIT.md` (giữ âm lượng cân bằng, tạo bản sắc bằng cú rẽ hòa âm/nhịp điệu/chất âm), dựng bản nghe thử tương tác duyệt trước khi gộp vào `src/services/soundService.js`.
 
 ## Backlog 📋 *(Dự kiến)*
 - [ ] Hoàn thiện nâng cấp 5 trạng thái SVG v2 còn lại (`idle`, `typing`, `thinking`, `done`, `pet`) cho 21 linh vật còn lại (sau nhóm Pilot 3 linh vật).

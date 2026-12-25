@@ -19,7 +19,7 @@ Bộ tài liệu là nền tảng kiến trúc và chuẩn mỹ thuật của d�
 
 - **Kiến trúc MVVM (`src/`):**
   - `src/models/`: Dữ liệu thuần (Single Source of Truth — `themes.js`, `backgrounds.js`, `decor.js`). Không chứa logic DOM.
-  - `src/services/`: Lưu trữ (`storageService.js`), nhận diện môi trường (`environmentService.js`), tổng hợp Web Audio `0 KB MP3` (`soundService.js`).
+  - `src/services/`: Lưu trữ (`storageService.js`), nhận diện môi trường (`environmentService.js`), điều phối lõi Web Audio (`soundService.js` ~396 dòng) và thư mục phân hệ `src/services/audio/` (`instruments/core.js`, `instruments/acoustic.js`, `keystrokes.js`, `ambientMixer.js`, và 24 tệp `bgm/<theme-id>.js`).
   - `src/viewmodels/`: Quản lý trạng thái & phản ứng (`themeViewModel.js`).
   - `src/views/`: Render DOM & CSS tách biệt (`backgroundView.js`, `chatView.js`, `settingsView.js`, `styles/*.css`).
   - `src/app.js`: Điểm khởi chạy và điều phối vòng lặp.
@@ -47,7 +47,7 @@ Bộ tài liệu là nền tảng kiến trúc và chuẩn mỹ thuật của d�
 - **Cổng kiểm duyệt trực quan trước khi bàn giao:** Mọi thay đổi SVG phải được kiểm tra XML hợp lệ, không bị vỡ `viewBox` (`120×120` cho 5 trạng thái chính, `260×95` cho `action.svg`), không lỗi `transform-origin` gây lệch tâm xoay, và kiểm tra hiển thị trực tiếp qua trình duyệt / `index.html`.
 - **Chuẩn Âm thanh BGM v2 (chi tiết tại `docs/AUDIO_AUDIT.md`):**
   - Bản `black-cat` (144 bước, *Ebb & Flow*, 2 ô lắng đọng khép vòng không giật) là **Pilot #1** cho chất lượng chuyển đoạn & vòng lặp, nhưng **KHÔNG sao chép logic hòa âm/cấu trúc của Mèo Than sang các thể loại khác** — mỗi chủ đề phải giữ đúng bản sắc style riêng (Lo-Fi, Jazz, 8-Bit, Dân ca, Waltz, Sci-Fi, v.v.).
-  - Triển khai theo **từng đợt nhỏ 2–3 chủ đề/lượt**, dựng bản nghe thử tương tác duyệt trực tiếp trước khi gộp vào `src/services/soundService.js`.
+  - Triển khai theo **từng đợt nhỏ 2–3 chủ đề/lượt**, dựng bản nghe thử tương tác duyệt trực tiếp trước khi cập nhật vào từng tệp `src/services/audio/bgm/<theme-id>.js` (và bổ sung nhạc cụ mới vào `src/services/audio/instruments/acoustic.js` nếu cần).
 - **Git Commit:** Viết commit message bằng **tiếng Việt**, phân loại rõ ràng (`feat:`, `fix:`, `style:`, `refactor:`, `docs:`, `chore:`).
 
 ---

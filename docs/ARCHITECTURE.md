@@ -15,7 +15,11 @@ Mã nguồn giao diện và logic được tách thành 4 tầng rõ ràng và g
 2. **`src/services/` (Services):**
    - `storageService.js`: Đồng bộ cấu hình người dùng giữa `localStorage` và tệp `storage.json` của Electron trên ổ đĩa.
    - `environmentService.js`: Nhận diện Dark/Light mode của Antigravity, lọc bỏ portal/tooltip để tránh gắn nhầm sticker, và reset vòng lặp SVG khi cần.
-   - `soundService.js`: Bộ tổng hợp Web Audio API (`0 KB MP3`) tái tạo nhạc cụ thực tế (Piano, Guitar, Đàn Tranh, Đàn Hạc, Sáo, Chiptune...) cho 24 bộ tiếng gõ phím, nhạc nền Studio BGM (đang nâng cấp lên chuẩn **Audio v2** theo `docs/AUDIO_AUDIT.md` — đa phong cách, vòng lặp vô tận không giật) và chuông báo AI hoàn thành.
+   - `soundService.js` (~396 dòng): Bộ điều phối lõi Web Audio API (`0 KB MP3`) — khởi tạo `AudioContext`, reverb hội trường, lookahead scheduler, chuông báo AI hoàn thành, `SoundService.registerBgm()` và Public API.
+   - `audio/instruments/core.js` & `audio/instruments/acoustic.js`: Tách riêng bộ tổng hợp nhạc cụ cơ bản (Piano, Guitar/Harp/Ukulele, Marimba, Bass, Pad, Ocarina, Celesta, Percussion) và bộ nhạc cụ vật lý/điện tử Audio v2 (Đàn Tranh, Sáo Trúc/Tiêu, Koto, Hộp nhạc, Furin, Saxophone lưỡi gà, Contrabass, Vibraphone, Space/Cyber Synth).
+   - `audio/keystrokes.js`: 24 bộ tiếng gõ phím đặc trưng theo chủ đề (`KEY_SYNTHS`).
+   - `audio/ambientMixer.js`: Bộ trộn âm thanh môi trường không dùng MP3 (Mưa, Lửa trại, Sóng biển, Velvet Noise).
+   - `audio/bgm/<theme-id>.js`: 24 tệp nhạc nền BGM tách riêng từng chủ đề (tự đăng ký qua `SoundService.registerBgm` và được `build_bundle.js` tự động quét).
 3. **`src/viewmodels/` (ViewModel):**
    - `themeViewModel.js`: Quản lý trạng thái chủ đề đang chọn, ngôn ngữ EN/VI, chế độ Auto-Season, độ tối nền, trạng thái gõ phím (`typing` / `typing-fast` / `pause`), trạng thái AI (`thinking` / `done`) và tương tác xoa đầu (`pet`).
 4. **`src/views/` (View & Styles):**
@@ -46,7 +50,7 @@ Mỗi chủ đề gồm đúng **6 tệp SVG hoạt ảnh tự chạy bằng CSS
 
 1. **`node build_bundle.js`:**
    - Tự động quét toàn bộ thư mục con trong `stickers/`, mã hóa từng tệp `.svg` sang `data:image/svg+xml;base64,...` (tự động xử lý ký tự `&` trần nếu có).
-   - Gộp 3 tệp CSS (`base.css`, `mascots.css`, `settings.css`) và 11 module JS theo đúng thứ tự phụ thuộc.
+   - Gộp 3 tệp CSS (`base.css`, `mascots.css`, `settings.css`) và 39 module JS (11 module lõi MVVM + 4 module phân hệ âm thanh + 24 module BGM tự động quét từ `src/services/audio/bgm/*.js`) theo đúng thứ tự phụ thuộc.
    - Xuất ra tệp tự chứa **`clean_bundle.js`**.
 2. **`repack_asar.js` / `install.bat`:**
    - Sao lưu an toàn `app.asar` gốc sang `app.asar.bak`.

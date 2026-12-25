@@ -28,7 +28,7 @@ Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP
 | 4 | `matcha-panda` | Trà Chiều Rừng Trúc | Lo-Fi Tea-House | 32 bước (4/4) | ⏳ Chờ đợt | Piano + Guitar ấm, nhịp thư thái quán trà chiều |
 | 5 | `onsen-capybara` | Suối Nóng Yuzu | Zen / Koto Ambient | 32 bước (4/4) | ⏳ Chờ đợt | Koto ngũ cung Nhật, khoảng lặng hơi nước tĩnh tại |
 | 6 | `wise-owl` | Đêm Thư Viện Cổ | Acoustic Fingerstyle | 32 bước (4/4) | ⏳ Chờ đợt | Guitar dây nylon rải cổ điển + Piano trầm lắng |
-| 7 | `sakura-bunny` | Gió Hoa Anh Đào | Spring Piano Ballad | 32 bước (4/4) | ⏳ Chờ đợt | Piano phong cách Yiruma nhẹ nhàng, câu A–B–A' bay bổng |
+| 7 | `sakura-bunny` | Gió Hoa Anh Đào | Japanese Koto × Ghibli Hop | 128 bước (4/4 · 27.5s) | ✅ **Đợt 5** | Đàn Koto dây tơ (`kotoAt` nhấn *oshide*) + Hộp nhạc gỗ (`musicBoxAt`) + Piano nhảy nhịp staccato + rẽ chuyển điệu Ghibli `Gm6→Bbmaj7→C6` + chuông gió Furin (`suzuBellAt`) |
 | 8 | `ice-penguin` | Tuyết Rơi Bắc Cực | Winter Music-Box | 32 bước (4/4) | ⏳ Chờ đợt | Piano & Celesta trong trẻo như tuyết rơi |
 | 9 | `noel-snowman` | Đêm Noel Ấm Áp | Fireside Ballad | 32 bước (4/4) | ⏳ Chờ đợt | Hợp âm ấm áp bên lò sưởi, chuông Celesta dịu |
 | 10 | `valentine-cupid` | Bản Tình Ca Ngọt | Romantic Acoustic | 32 bước (4/4) | ⏳ Chờ đợt | Guitar fingerstyle lãng mạn + Jazz Piano ballad |
@@ -44,5 +44,5 @@ Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP
 | 20 | `cloud-whale` | Biển Mây Hoàng Hôn | Ghibli Sky Waltz (3/4) | 24 bước (3/4) | ⏳ Chờ đợt | Waltz 3/4 bay bổng trên biển mây |
 | 21 | `halloween-pumpkin` | Đêm Trăng Máu | Mysterious Waltz (3/4) | 24 bước (3/4) | ⏳ Chờ đợt | Waltz 3/4 huyền bí kiểu Coraline, hộp nhạc cổ |
 | 22 | `space-astronaut` | Tinh Vân Mơ Màng | Cosmic Sci-Fi Ambient | 128 bước (4/4 · 28.2s) | ✅ **Đợt 4** | Analog Space Pad mở lọc sáng dần (`spacePadAt`) + Deep Sub-Orbit + Chuông sao stereo 2 quãng tám (`spacePluckAt`) khép vòng vô tận |
-| 23 | `ai-robot` | Nhịp Đập Neon | Clean Futuristic Electro | 32 bước (4/4) | ⏳ Chờ đợt | Synth pluck sạch, groove điện tử tối giản có khoảng nghỉ |
+| 23 | `ai-robot` | Nhịp Đập Neon | Cyber-Chill Glitch & Zero-G | 128 bước (4/4 · 21.5s) | ✅ **Đợt 5** | Phá khuôn không đẩy ồn: Active Pulse (`cyberPluckAt`) → Bot Dialogue đối đáp `aiChirpAt` + data-packet → Zero-G Matrix rút Kick lơ lửng Dorian → Re-Sync nối vòng |
 | 24 | `pixel-knight` | Hành Trình 8-Bit | Retro NES Chiptune | 128 bước (4/4 · 18.6s) | ✅ **Đợt 3** | 1 mạch 16 ô liên hoàn `A1 (Hỏi) → A2 (Đáp) → B (Mở rộng) → A3 (Hồi quy)` giữ nguyên nhịp nền Nintendo xuyên suốt, kết D5→C5 mượt |

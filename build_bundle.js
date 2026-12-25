@@ -45,14 +45,27 @@ const masterCss = cssFiles
     .map(rel => fs.readFileSync(path.join(srcDir, rel), 'utf8'))
     .join('\n\n');
 
-// 3. Concatenate MVVM JavaScript modules in dependency order
+// 3. Concatenate MVVM JavaScript modules in dependency order (auto-discovering modular BGM tracks)
+const bgmDir = path.join(srcDir, 'services', 'audio', 'bgm');
+const bgmModules = fs.existsSync(bgmDir)
+    ? fs.readdirSync(bgmDir)
+        .filter(name => name.endsWith('.js'))
+        .sort()
+        .map(name => `services/audio/bgm/${name}`)
+    : [];
+
 const jsModules = [
     'models/themes.js',
     'models/backgrounds.js',
     'models/decor.js',
     'services/storageService.js',
     'services/environmentService.js',
+    'services/audio/instruments/core.js',
+    'services/audio/instruments/acoustic.js',
+    'services/audio/keystrokes.js',
+    'services/audio/ambientMixer.js',
     'services/soundService.js',
+    ...bgmModules,
     'viewmodels/themeViewModel.js',
     'views/backgroundView.js',
     'views/chatView.js',
