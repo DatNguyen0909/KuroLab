@@ -52,9 +52,10 @@ namespace KuroLabSetup
         private Window win;
         private TextBlock lblSubtitle, lblAgTitle, lblAgVal, lblKlTitle, lblKlVal, lblGuardTitle, lblGuardVal;
         private Ellipse dotAg, dotKl, dotGuard;
-        private TextBlock lblOptGuard, lblOptGuardSub, lblOptLaunch, lblStatus, lblFooter;
+        private TextBlock lblOptGuard, lblOptGuardSub, lblOptLaunch, lblConsent, lblPercent, lblStatus, lblFooter;
         private ToggleButton chkAutoGuard, chkRelaunch;
-        private Button btnLang, btnInstall, btnUninstall, btnToggleLog;
+        private CheckBox chkConsent;
+        private Button btnLang, btnInstall, btnUninstall, btnToggleLog, btnViewTerms;
         private Border progressTrack, progressFill, logPanel;
         private TextBox txtLog;
 
@@ -71,7 +72,7 @@ namespace KuroLabSetup
         Title='KuroLab Setup' Width='580' SizeToContent='Height'
         WindowStartupLocation='CenterScreen' WindowStyle='None'
         AllowsTransparency='True' Background='Transparent'
-        ResizeMode='NoResize' FontFamily='Segoe UI' UseLayoutRounding='True'
+        ResizeMode='NoResize' FontFamily='Montserrat, Segoe UI' UseLayoutRounding='True'
         TextOptions.TextFormattingMode='Display'>
   <Window.Resources>
     <Style x:Key='WinCtrlBtn' TargetType='Button'>
@@ -384,6 +385,20 @@ namespace KuroLabSetup
         </StackPanel>
       </Border>
 
+      <!-- Consent / Permission Agreement Row -->
+      <Border CornerRadius='11' Background='#0D1321' BorderBrush='#1E2942' BorderThickness='1' Padding='12,10' Margin='0,0,0,14'>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width='Auto'/>
+            <ColumnDefinition Width='*'/>
+            <ColumnDefinition Width='Auto'/>
+          </Grid.ColumnDefinitions>
+          <CheckBox x:Name='chkConsent' Grid.Column='0' IsChecked='False' VerticalAlignment='Center' Margin='0,0,10,0' Cursor='Hand'/>
+          <TextBlock x:Name='lblConsent' Grid.Column='1' FontSize='11.5' Foreground='#CBD5E1' TextWrapping='Wrap' VerticalAlignment='Center' Cursor='Hand'/>
+          <Button x:Name='btnViewTerms' Grid.Column='2' Background='Transparent' BorderThickness='0' Foreground='#38BDF8' FontSize='11' FontWeight='SemiBold' Cursor='Hand' Padding='8,2' VerticalAlignment='Center'/>
+        </Grid>
+      </Border>
+
       <!-- Primary & Secondary Action Buttons -->
       <Grid Margin='0,0,0,14'>
         <Grid.ColumnDefinitions>
@@ -395,18 +410,26 @@ namespace KuroLabSetup
         <Button x:Name='btnUninstall' Grid.Column='2' Style='{StaticResource SecondaryBtn}'/>
       </Grid>
 
-      <!-- Sleek Gradient Progress Track -->
-      <Border x:Name='progressTrack' Height='6' CornerRadius='3' Background='#172033' Margin='0,0,0,8' ClipToBounds='True'>
-        <Border x:Name='progressFill' Width='0' HorizontalAlignment='Left' CornerRadius='3'>
-          <Border.Background>
-            <LinearGradientBrush StartPoint='0,0' EndPoint='1,0'>
-              <GradientStop Color='#38BDF8' Offset='0'/>
-              <GradientStop Color='#8B5CF6' Offset='0.6'/>
-              <GradientStop Color='#FBBF24' Offset='1'/>
-            </LinearGradientBrush>
-          </Border.Background>
+      <!-- Sleek Gradient Progress Track with Live Percentage -->
+      <Grid Margin='0,0,0,8'>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width='*'/>
+          <ColumnDefinition Width='Auto'/>
+        </Grid.ColumnDefinitions>
+        <Border x:Name='progressTrack' Grid.Column='0' Height='6' CornerRadius='3' Background='#172033' VerticalAlignment='Center' ClipToBounds='True'>
+          <Border x:Name='progressFill' Width='0' HorizontalAlignment='Left' CornerRadius='3'>
+            <Border.Background>
+              <LinearGradientBrush StartPoint='0,0' EndPoint='1,0'>
+                <GradientStop Color='#38BDF8' Offset='0'/>
+                <GradientStop Color='#8B5CF6' Offset='0.6'/>
+                <GradientStop Color='#FBBF24' Offset='1'/>
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
         </Border>
-      </Border>
+        <TextBlock x:Name='lblPercent' Grid.Column='1' Text='0%' Margin='10,0,0,0' MinWidth='36' TextAlignment='Right'
+                   FontSize='11.5' FontWeight='Bold' Foreground='#38BDF8' VerticalAlignment='Center'/>
+      </Grid>
 
       <!-- Status Line + Expandable Log Toggle -->
       <Grid Margin='0,0,0,6'>
@@ -451,13 +474,17 @@ namespace KuroLabSetup
             lblOptGuard = (TextBlock)win.FindName("lblOptGuard");
             lblOptGuardSub = (TextBlock)win.FindName("lblOptGuardSub");
             lblOptLaunch = (TextBlock)win.FindName("lblOptLaunch");
+            lblConsent = (TextBlock)win.FindName("lblConsent");
+            lblPercent = (TextBlock)win.FindName("lblPercent");
             chkAutoGuard = (ToggleButton)win.FindName("chkAutoGuard");
             chkRelaunch = (ToggleButton)win.FindName("chkRelaunch");
+            chkConsent = (CheckBox)win.FindName("chkConsent");
 
             btnLang = (Button)win.FindName("btnLang");
             btnInstall = (Button)win.FindName("btnInstall");
             btnUninstall = (Button)win.FindName("btnUninstall");
             btnToggleLog = (Button)win.FindName("btnToggleLog");
+            btnViewTerms = (Button)win.FindName("btnViewTerms");
             progressTrack = (Border)win.FindName("progressTrack");
             progressFill = (Border)win.FindName("progressFill");
             lblStatus = (TextBlock)win.FindName("lblStatus");
@@ -468,6 +495,23 @@ namespace KuroLabSetup
             ((Button)win.FindName("btnMin")).Click += (s, e) => win.WindowState = WindowState.Minimized;
             ((Button)win.FindName("btnClose")).Click += (s, e) => { if (!isBusy) win.Close(); };
             btnLang.Click += (s, e) => { isVi = !isVi; ApplyLanguage(); };
+            chkConsent.Checked += (s, e) => UpdateStatusLabels();
+            chkConsent.Unchecked += (s, e) => UpdateStatusLabels();
+            lblConsent.MouseLeftButtonUp += (s, e) => { if (!isBusy) chkConsent.IsChecked = chkConsent.IsChecked != true; };
+            btnViewTerms.Click += (s, e) =>
+            {
+                string title = isVi ? "Điều khoản & Quyền cài đặt — KuroLab v1.0" : "License & Permissions — KuroLab v1.0";
+                string msg = isVi
+                    ? "KuroLab v1.0 (Giấy phép mã nguồn mở MIT):\n\n" +
+                      "1. Tự động sao lưu tệp app.asar gốc sang app.asar.bak trước khi tích hợp Custom Theme.\n" +
+                      "2. Lưu tệp lõi tại %LOCALAPPDATA%\\KuroLab và (nếu bật Auto-Guard) tạo tác vụ nhẹ giữ Theme sau khi Antigravity cập nhật (0% RAM chạy ngầm).\n" +
+                      "3. Không thu thập dữ liệu cá nhân, không kết nối mạng ngầm. Bạn có thể bấm 'Khôi phục gốc' bất cứ lúc nào để gỡ sạch 100%."
+                    : "KuroLab v1.0 (Open-Source MIT License):\n\n" +
+                      "1. Automatically backs up the original app.asar to app.asar.bak before integrating Custom Theme.\n" +
+                      "2. Stores core files in %LOCALAPPDATA%\\KuroLab and (if Auto-Guard is enabled) registers a lightweight task to preserve Theme after Antigravity updates (0% background RAM).\n" +
+                      "3. Zero telemetry, zero hidden network calls. Click 'Restore Original' anytime for a 100% clean revert.";
+                MessageBox.Show(win, msg, title, MessageBoxButton.OK, MessageBoxImage.Information);
+            };
             btnToggleLog.Click += (s, e) =>
             {
                 bool show = logPanel.Visibility != Visibility.Visible;
@@ -509,6 +553,10 @@ namespace KuroLabSetup
             lblOptLaunch.Text = isVi
                 ? "Tự động mở lại Antigravity sau khi hoàn tất"
                 : "Relaunch Antigravity automatically when finished";
+            lblConsent.Text = isVi
+                ? "Tôi đồng ý điều khoản MIT & cho phép KuroLab sao lưu, tích hợp vào Antigravity."
+                : "I agree to the MIT License & authorize KuroLab to back up and patch Antigravity.";
+            btnViewTerms.Content = isVi ? "Chi tiết" : "Details";
             btnInstall.Content = isVi
                 ? (klInstalled ? "Cập nhật / Cài lại KuroLab" : "Cài đặt KuroLab ngay")
                 : (klInstalled ? "Update / Reinstall KuroLab" : "Install KuroLab Now");
@@ -568,7 +616,7 @@ namespace KuroLabSetup
                 dotGuard.Fill = BrushHex("#64748B");
             }
 
-            btnInstall.IsEnabled = agFound && !isBusy;
+            btnInstall.IsEnabled = agFound && !isBusy && (chkConsent.IsChecked == true);
             btnUninstall.IsEnabled = agFound && !isBusy;
         }
 
@@ -591,8 +639,10 @@ namespace KuroLabSetup
         {
             UI(() =>
             {
-                double maxW = progressTrack.ActualWidth > 0 ? progressTrack.ActualWidth : 504;
-                progressFill.Width = maxW * Math.Max(0, Math.Min(100, pct)) / 100.0;
+                int clamped = Math.Max(0, Math.Min(100, pct));
+                double maxW = progressTrack.ActualWidth > 0 ? progressTrack.ActualWidth : 464;
+                progressFill.Width = maxW * clamped / 100.0;
+                lblPercent.Text = clamped + "%";
                 lblStatus.Text = status;
             });
         }
@@ -602,10 +652,11 @@ namespace KuroLabSetup
             UI(() =>
             {
                 isBusy = busy;
-                btnInstall.IsEnabled = !busy && agFound;
+                btnInstall.IsEnabled = !busy && agFound && (chkConsent.IsChecked == true);
                 btnUninstall.IsEnabled = !busy && agFound;
                 chkAutoGuard.IsEnabled = !busy;
                 chkRelaunch.IsEnabled = !busy;
+                chkConsent.IsEnabled = !busy;
             });
         }
 

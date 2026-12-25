@@ -125,7 +125,29 @@ $bw.Write($pngBytes)
 $bw.Dispose()
 $icoFs.Dispose()
 
-# 3. Compile standalone WPF EXE with embedded resources via Windows built-in csc.exe
+# 3. Create asInvoker + DPI-aware Windows app manifest
+$manifestPath = Join-Path $tmpDir 'app.manifest'
+$manifestXml = @"
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity version="1.0.0.0" name="KuroLab.Setup"/>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+    </windowsSettings>
+  </application>
+</assembly>
+"@
+[System.IO.File]::WriteAllText($manifestPath, $manifestXml, [System.Text.Encoding]::UTF8)
+
+# 4. Compile standalone WPF EXE with embedded resources via Windows built-in csc.exe
 $fwDir = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 if (!(Test-Path "$fwDir\csc.exe")) { $fwDir = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319" }
 $csc = "$fwDir\csc.exe"
@@ -136,6 +158,7 @@ Write-Host "Compiling WPF $outExe..."
 & $csc /nologo /target:winexe /optimize+ `
     /out:"$outExe" `
     /win32icon:"$icoPath" `
+    /win32manifest:"$manifestPath" `
     /resource:"$gzPath,clean_bundle.js.gz" `
     /resource:"$repackSrc,repack_asar.js" `
     /reference:System.dll `
