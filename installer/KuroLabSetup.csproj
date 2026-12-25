@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>KuroLab-Setup</AssemblyName>
+    <RootNamespace>KuroLabSetup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>.build_tmp\KuroLab.ico</ApplicationIcon>
+    <AssemblyTitle>KuroLab Setup</AssemblyTitle>
+    <Description>KuroLab — Chibi Coding Companions Installer for Antigravity Desktop</Description>
+    <Company>KuroLab Studio</Company>
+    <Product>KuroLab</Product>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include=".build_tmp\clean_bundle.js.gz" LogicalName="clean_bundle.js.gz" />
+    <EmbeddedResource Include="..\repack_asar.js" LogicalName="repack_asar.js" />
+  </ItemGroup>
+</Project>

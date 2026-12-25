@@ -1,4 +1,4 @@
-# Build single-file WPF KuroLab-Setup.exe (native .NET Framework 4.x WPF, zero external deps)
+# Build standard WPF project installer/KuroLabSetup.csproj -> dist/KuroLab-Setup.exe
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $distDir = Join-Path $root 'dist'
@@ -9,7 +9,7 @@ New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
 
 $bundleSrc = Join-Path $root 'clean_bundle.js'
 $repackSrc = Join-Path $root 'repack_asar.js'
-$csSrc = Join-Path $PSScriptRoot 'KuroLabSetup.cs'
+$csproj = Join-Path $PSScriptRoot 'KuroLabSetup.csproj'
 $gzPath = Join-Path $tmpDir 'clean_bundle.js.gz'
 $icoPath = Join-Path $tmpDir 'KuroLab.ico'
 $outExe = Join-Path $distDir 'KuroLab-Setup.exe'
@@ -27,7 +27,7 @@ $gzip.Dispose()
 $outStream.Dispose()
 $inStream.Dispose()
 
-# 2. Render exact assets/kurolab-icon.svg vector into 256x256 PNG-backed ICO using native WPF
+# 2. Render exact assets/kurolab-icon.svg vector into 256x256 PNG-backed ICO using WPF
 Write-Host "Rendering exact KuroLab.ico from assets/kurolab-icon.svg..."
 Add-Type -AssemblyName PresentationCore, PresentationFramework, WindowsBase
 
@@ -107,7 +107,6 @@ $enc.Save($pngMs)
 $pngBytes = $pngMs.ToArray()
 $pngMs.Dispose()
 
-# Write standard 256x256 PNG-in-ICO (width/height byte 0 means 256px)
 $icoFs = [System.IO.File]::Create($icoPath)
 $bw = New-Object System.IO.BinaryWriter($icoFs)
 $bw.Write([UInt16]0)
@@ -125,55 +124,14 @@ $bw.Write($pngBytes)
 $bw.Dispose()
 $icoFs.Dispose()
 
-# 3. Create asInvoker + DPI-aware Windows app manifest
-$manifestPath = Join-Path $tmpDir 'app.manifest'
-$manifestXml = @"
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="1.0.0.0" name="KuroLab.Setup"/>
-  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
-    <security>
-      <requestedPrivileges>
-        <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
-      </requestedPrivileges>
-    </security>
-  </trustInfo>
-  <application xmlns="urn:schemas-microsoft-com:asm.v3">
-    <windowsSettings>
-      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
-    </windowsSettings>
-  </application>
-</assembly>
-"@
-[System.IO.File]::WriteAllText($manifestPath, $manifestXml, [System.Text.Encoding]::UTF8)
+# 3. Build standard WPF project with dotnet build (BAML compiled XAML, Release, net48)
+Write-Host "Building WPF project $csproj..."
+& dotnet build "$csproj" -c Release --nologo
+if ($LASTEXITCODE -ne 0) { throw "dotnet build failed with exit code $LASTEXITCODE" }
 
-# 4. Compile standalone WPF EXE with embedded resources via Windows built-in csc.exe
-$fwDir = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
-if (!(Test-Path "$fwDir\csc.exe")) { $fwDir = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319" }
-$csc = "$fwDir\csc.exe"
-$wpfDir = "$fwDir\WPF"
-if (!(Test-Path $csc)) { throw "csc.exe (.NET Framework 4.x) not found." }
-
-Write-Host "Compiling WPF $outExe..."
-& $csc /nologo /target:winexe /optimize+ `
-    /out:"$outExe" `
-    /win32icon:"$icoPath" `
-    /win32manifest:"$manifestPath" `
-    /resource:"$gzPath,clean_bundle.js.gz" `
-    /resource:"$repackSrc,repack_asar.js" `
-    /reference:System.dll `
-    /reference:System.Core.dll `
-    /reference:System.Xml.dll `
-    /reference:System.Xaml.dll `
-    /reference:Microsoft.CSharp.dll `
-    /reference:"$wpfDir\WindowsBase.dll" `
-    /reference:"$wpfDir\PresentationCore.dll" `
-    /reference:"$wpfDir\PresentationFramework.dll" `
-    "$csSrc"
-
-if ($LASTEXITCODE -ne 0) { throw "Compilation failed with exit code $LASTEXITCODE" }
-
-Remove-Item -Recurse -Force $tmpDir
+$builtExe = Join-Path $PSScriptRoot 'bin\Release\net48\KuroLab-Setup.exe'
+if (!(Test-Path $builtExe)) { throw "Expected built executable not found: $builtExe" }
+Copy-Item -Force "$builtExe" "$outExe"
 
 $sizeKb = [Math]::Round((Get-Item $outExe).Length / 1KB, 1)
-Write-Host "SUCCESS! Built WPF $outExe ($sizeKb KB)"
+Write-Host "SUCCESS! Built standard WPF $outExe ($sizeKb KB)"
