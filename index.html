@@ -17,8 +17,14 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
-      overflow: hidden;
+      background: #080b14;
+      overflow-x: hidden;
+      overflow-y: auto;
       color: #f1f5f9;
+      user-select: text;
+    }
+    body.site-mode-product {
+      overflow: hidden;
       user-select: none;
     }
     body.ag-light-mode { color: #0f172a; }
@@ -29,8 +35,23 @@
       pointer-events: none;
       z-index: 0;
       contain: strict;
-      transition: background 0.35s ease, background-color 0.2s ease;
+      opacity: 0;
+      transition: opacity 0.35s ease, background 0.35s ease, background-color 0.2s ease;
     }
+    body.site-mode-product #ag-custom-bg,
+    body.site-mode-product #ag-custom-overlay,
+    body.site-mode-product #ag-custom-decor { opacity: 1; }
+    body.site-mode-product #ag-ambient-glow { opacity: 0.22; }
+
+    .kl-site-ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 56% 36% at 50% 0%, rgba(168, 85, 247, 0.17), transparent 70%),
+        radial-gradient(ellipse 40% 34% at 15% 65%, rgba(56, 189, 248, 0.11), transparent 72%),
+        radial-gradient(ellipse 40% 34% at 85% 75%, rgba(251, 191, 36, 0.10), transparent 72%);
+      transition: opacity 0.35s ease;
+    }
+    body.site-mode-product .kl-site-ambient { opacity: 0; }
     #ag-custom-bg { transform: scale(1.04); transition: background 0.35s ease, transform 0.24s ease-out; }
     #ag-ambient-glow {
       background:
@@ -86,14 +107,14 @@
     @keyframes agArtFloat { 0%,100% { transform: translate(0,0); } 50% { transform: translate(12px,-16px); } }
     @keyframes agArtGlow { 0%,100% { opacity: var(--o,0.5); transform: scale(1); } 50% { opacity: calc(var(--o,0.5)*0.65); transform: scale(1.05); } }
 
-    /* App Shell */
+    /* App Shell (Lives inside #page-product) */
     .shell {
       position: relative;
       z-index: 2;
       display: grid;
       grid-template-columns: 350px minmax(0, 1fr);
-      grid-template-rows: 60px minmax(0, 1fr);
-      height: 100vh;
+      grid-template-rows: 52px minmax(0, 1fr);
+      height: 100%;
       transition: grid-template-columns 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .shell.sidebar-collapsed {
@@ -1019,10 +1040,9 @@
     }
 
     @media (max-width: 860px) {
-      html, body { width: 100%; height: 100%; max-width: 100vw; overflow: hidden; }
+      body.site-mode-product { width: 100%; height: 100%; max-width: 100vw; overflow: hidden; }
       .shell {
-        position: fixed;
-        inset: 0;
+        position: relative;
         grid-template-columns: 124px minmax(0, 1fr);
         grid-template-rows: auto minmax(0, 1fr);
         height: 100%;
@@ -1134,6 +1154,374 @@
       .gal-box { min-height: 78px; padding: 6px 4px; }
       .gal-box img.sq { width: 46px; height: 46px; }
     }
+
+    /* =================================================================
+       KUROLAB SITE HEADER (CURVED-NOTCH) & 4-TAB PRODUCT LANDING PAGES
+       ================================================================= */
+    .kl-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(8, 11, 20, 0.88) 0%, rgba(8, 11, 20, 0) 100%);
+      pointer-events: none;
+    }
+    .kl-notch-wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 12px;
+      pointer-events: auto;
+    }
+    .kl-notch-bar {
+      position: relative;
+      height: 62px;
+      display: grid;
+      grid-template-columns: 1fr 164px 1fr;
+      align-items: center;
+      padding: 0 92px;
+    }
+    .kl-notch-svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 110px;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.48));
+    }
+    .kl-notch-fill { fill: rgba(14, 19, 33, 0.94); }
+    .kl-rim-pulse {
+      stroke-dasharray: 180 1200;
+      stroke-dashoffset: 1380;
+      opacity: 0;
+    }
+    .kl-rim-pulse.fire { animation: klRimSweep 0.72s var(--ease-smooth) forwards; }
+    @keyframes klRimSweep {
+      0%   { stroke-dashoffset: 1380; opacity: 0; }
+      20%  { opacity: 1; }
+      85%  { opacity: 0.9; }
+      100% { stroke-dashoffset: -180; opacity: 0; }
+    }
+
+    /* Bespoke Cockpit Glass Active Pod — dead-centered on every tab */
+    .kl-pill-slider {
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(168, 85, 247, 0.14) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.56);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        left 0.42s var(--ease-spring),
+        top 0.42s var(--ease-spring),
+        width 0.42s var(--ease-spring),
+        height 0.42s var(--ease-spring),
+        opacity 0.2s ease;
+    }
+    .kl-pill-slider::after {
+      content: '';
+      position: absolute;
+      left: 18%; right: 18%; bottom: -1px; height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24, #c084fc);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+    }
+
+    .kl-nav-side {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 8px;
+    }
+    .kl-nav-tab {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: transparent;
+      border: none;
+      outline: none !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.22s ease;
+    }
+    .kl-nav-tab:hover { color: #f8fafc; }
+    .kl-nav-tab.active {
+      color: #fde68a;
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+    }
+    .kl-soon-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.36);
+    }
+
+    .kl-notch-center {
+      position: absolute;
+      left: 50%; top: 15px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.34s var(--ease-spring);
+    }
+    .kl-notch-center:hover { transform: translateX(-50%) translateY(-2px) scale(1.07); }
+    .kl-notch-center:active { transform: translateX(-50%) scale(0.96); }
+    .kl-icon-medallion {
+      width: 56px; height: 56px;
+      border-radius: 17px;
+      padding: 2px;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 50%, #fbbf24 100%);
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.44), 0 0 22px rgba(56, 189, 248, 0.22);
+    }
+    .kl-icon-medallion svg { width: 100%; height: 100%; border-radius: 15px; display: block; }
+    .kl-icon-label {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+    .kl-hdr-pupils { animation: klHdrGlance 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .kl-hdr-spark { transform-origin: 396px 116px; animation: klHdrSparkPop 2.2s ease-in-out infinite alternate; }
+    @keyframes klHdrGlance { 0%, 62%, 100% { transform: translate(0px, 0px); } 70%, 86% { transform: translate(-18px, -2px); } }
+    @keyframes klHdrSparkPop { 0% { transform: scale(0.86) rotate(-8deg); opacity: 0.82; } 100% { transform: scale(1.12) rotate(8deg); opacity: 1; } }
+
+    .kl-header-lang {
+      position: absolute;
+      right: 26px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+    }
+
+    /* Site Pages Container */
+    .kl-page { display: none; position: relative; z-index: 2; }
+    .kl-page.active { display: block; animation: klPageIn 0.34s var(--ease-smooth) forwards; }
+    @keyframes klPageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    #page-product.active { height: calc(100vh - 62px); overflow: hidden; animation: none; }
+
+    .kl-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 58px 20px 80px;
+    }
+    .kl-stack-xl { display: flex; flex-direction: column; gap: 76px; }
+    .kl-stack-lg { display: flex; flex-direction: column; gap: 28px; }
+
+    /* Hero */
+    .kl-hero { text-align: center; max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .kl-hero h1 { font-size: clamp(28px, 4.5vw, 48px); font-weight: 900; line-height: 1.16; letter-spacing: -0.025em; color: #f8fafc; }
+    .kl-grad-text {
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .kl-hero p { font-size: 15.5px; line-height: 1.65; color: #94a3b8; max-width: 660px; }
+    .kl-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 6px; }
+    .kl-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 800; color: #090d16; text-decoration: none;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      box-shadow: 0 8px 26px rgba(245, 158, 11, 0.36);
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+    }
+    .kl-btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 30px rgba(245, 158, 11, 0.48); }
+    .kl-btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; cursor: pointer;
+      font-size: 14px; font-weight: 700; color: #f1f5f9; text-decoration: none;
+      background: rgba(19, 25, 42, 0.82); border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, background 0.2s ease;
+    }
+    .kl-btn-ghost:hover { transform: translateY(-2px); border-color: rgba(251, 191, 36, 0.55); background: rgba(30, 39, 62, 0.92); }
+
+    /* Real Before / After Swipe Comparison */
+    .kl-compare-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; padding: 0 4px;
+    }
+    .kl-chip-muted {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      color: #94a3b8; background: rgba(19, 25, 42, 0.84); border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .kl-chip-gold {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      color: #fcd34d; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .kl-compare-hint { font-size: 12.5px; font-weight: 600; color: #94a3b8; }
+    .kl-compare-wrap {
+      position: relative; width: 100%; aspect-ratio: 1280 / 687;
+      border-radius: 22px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      user-select: none; touch-action: none; cursor: ew-resize;
+      background: #0b0f19;
+    }
+    .kl-compare-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .kl-compare-layer img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .kl-compare-before { clip-path: inset(0 calc(100% - var(--split, 42%)) 0 0); }
+    .kl-compare-divider {
+      position: absolute; top: 0; bottom: 0; left: var(--split, 42%);
+      width: 2px; background: linear-gradient(180deg, #38bdf8, #fbbf24, #a855f7);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.72);
+      transform: translateX(-1px); pointer-events: none; z-index: 10;
+    }
+    .kl-compare-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #090d16; font-weight: 900; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.52), 0 0 0 3px rgba(255, 255, 255, 0.24);
+    }
+
+    /* Zig-Zag Feature Blocks */
+    .kl-zigzag {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 36px;
+      align-items: center;
+    }
+    .kl-col-5 { grid-column: span 5; display: flex; flex-direction: column; gap: 14px; }
+    .kl-col-7 { grid-column: span 7; }
+    .kl-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .kl-eyebrow.sky { color: #38bdf8; }
+    .kl-eyebrow.amber { color: #fbbf24; }
+    .kl-zigzag h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; line-height: 1.26; color: #f8fafc; }
+    .kl-zigzag p { font-size: 14.5px; line-height: 1.68; color: #94a3b8; }
+    .kl-media-card {
+      border-radius: 22px; overflow: hidden; padding: 8px;
+      background: rgba(19, 25, 42, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
+    }
+    .kl-media-card img { width: 100%; height: auto; border-radius: 15px; display: block; }
+
+    /* Mood Audio Card */
+    .kl-audio-card {
+      border-radius: 24px; padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(145deg, rgba(22, 18, 44, 0.92), rgba(11, 16, 30, 0.96));
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .kl-audio-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .kl-audio-sub { font-size: 11px; font-family: monospace; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.08em; }
+    .kl-audio-title { font-size: 18px; font-weight: 800; color: #ffffff; margin-top: 4px; }
+    .kl-eq { display: flex; align-items: flex-end; gap: 4px; height: 32px; }
+    .kl-eq span { width: 6px; border-radius: 999px; transform-origin: bottom; animation: klEqBounce 1.1s ease-in-out infinite; }
+    @keyframes klEqBounce { 0%,100% { transform: scaleY(0.28); } 50% { transform: scaleY(1); } }
+    .kl-mood-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kl-mood-tag {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kl-ambient-grid {
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+      font-size: 12px; font-weight: 700; text-align: center;
+    }
+    .kl-amb-pill { padding: 8px 6px; border-radius: 12px; border: 1px solid; }
+    .kl-amb-pill.sky { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.32); color: #7dd3fc; }
+    .kl-amb-pill.amber { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.32); color: #fcd34d; }
+    .kl-amb-pill.teal { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); color: #5eead4; }
+    .kl-amb-pill.purple { background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.32); color: #d8b4fe; }
+
+    /* Cards for Community & Install */
+    .kl-card {
+      border-radius: 24px; padding: 28px;
+      background: rgba(19, 25, 42, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
+    }
+    .kl-center-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .kl-center-card h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 900; color: #f8fafc; }
+    .kl-center-card p { font-size: 14.5px; color: #94a3b8; max-width: 560px; line-height: 1.6; }
+    .kl-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .kl-step-card {
+      border-radius: 18px; padding: 20px;
+      background: rgba(19, 25, 42, 0.84); border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .kl-step-num { font-size: 11px; font-family: monospace; font-weight: 800; letter-spacing: 0.08em; }
+    .kl-step-title { font-size: 14.5px; font-weight: 800; color: #f8fafc; }
+    .kl-step-desc { font-size: 12.5px; line-height: 1.6; color: #94a3b8; }
+
+    .kl-spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .kl-spec-item {
+      border-radius: 14px; padding: 14px 16px;
+      background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .kl-spec-head { font-size: 13px; font-weight: 800; }
+    .kl-spec-body { font-size: 12.5px; line-height: 1.55; color: #94a3b8; }
+    .kl-spec-body code { background: rgba(255, 255, 255, 0.08); padding: 1px 5px; border-radius: 5px; color: #e2e8f0; font-size: 11.5px; }
+
+    .kl-donate-banner {
+      border-radius: 24px; padding: 26px 28px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(168, 85, 247, 0.11));
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .kl-btn-donate {
+      padding: 12px 24px; border-radius: 999px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 800; color: #ffffff;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.36);
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+      white-space: nowrap;
+    }
+    .kl-btn-donate:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px rgba(99, 102, 241, 0.5); }
+
+    /* Responsive adjustments for Curved-Notch Header & Landing Pages */
+    @media (max-width: 960px) {
+      .kl-notch-bar { padding: 0 74px; grid-template-columns: 1fr 126px 1fr; }
+      .kl-nav-tab { padding: 0 11px; font-size: 12px; }
+      .kl-header-lang { right: 14px; }
+      .kl-zigzag { grid-template-columns: 1fr; gap: 24px; }
+      .kl-col-5, .kl-col-7 { grid-column: span 1; }
+      .kl-steps-grid { grid-template-columns: 1fr; }
+      .kl-spec-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .kl-notch-bar { height: 56px; padding: 0 6px; grid-template-columns: 1fr 78px 1fr; }
+      .kl-notch-svg { height: 92px; }
+      .kl-icon-medallion { width: 42px; height: 42px; border-radius: 13px; }
+      .kl-notch-center { top: 10px; }
+      .kl-icon-label { font-size: 8px; }
+      .kl-nav-tab { padding: 0 8px; font-size: 11px; gap: 4px; height: 32px; }
+      .kl-soon-pill { display: none; }
+      .kl-header-lang { display: none; }
+      .kl-ambient-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #page-product.active { height: calc(100vh - 56px); }
+    }
   </style>
 </head>
 <body class="ag-theme-active" data-ag-theme="saigon-coffee">
@@ -1187,17 +1575,220 @@
     })();
   </script>
 
+  <div class="kl-site-ambient"></div>
   <div id="ag-custom-bg"></div>
   <div id="ag-ambient-glow"></div>
   <div id="ag-custom-overlay"></div>
   <div id="ag-custom-decor"></div>
 
+  <!-- ======================================================================= -->
+  <!-- DEAD-CENTERED SCULPTED CURVED-NOTCH SITE HEADER                         -->
+  <!-- ======================================================================= -->
+  <header class="kl-site-header">
+    <div class="kl-notch-wrap">
+      <nav class="kl-notch-bar" id="notchBar">
+        <svg class="kl-notch-svg" viewBox="0 0 1140 110" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="klRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+              <stop offset="35%" stop-color="#a855f7" stop-opacity="0.62"/>
+              <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.95"/>
+              <stop offset="65%" stop-color="#a855f7" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.38"/>
+            </linearGradient>
+          </defs>
+          <path class="kl-notch-fill"
+            d="M 0,0 L 1140,0 L 1108,50 Q 1098,62 1080,62 L 656,62 Q 638,62 628,80 Q 612,107 570,107 Q 528,107 512,80 Q 502,62 484,62 L 60,62 Q 42,62 32,50 Z" />
+          <path fill="none" stroke="url(#klRimGrad)" stroke-width="1.8"
+            d="M 1,0 L 32,50 Q 42,62 60,62 L 484,62 Q 502,62 512,80 Q 528,107 570,107 Q 612,107 628,80 Q 638,62 656,62 L 1080,62 Q 1098,62 1108,50 L 1139,0" />
+          <path id="rimPulse" class="kl-rim-pulse" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"
+            d="M 1,0 L 32,50 Q 42,62 60,62 L 484,62 Q 502,62 512,80 Q 528,107 570,107 Q 612,107 628,80 Q 638,62 656,62 L 1080,62 Q 1098,62 1108,50 L 1139,0" />
+        </svg>
+
+        <!-- Bespoke Cockpit Glass Active Pod -->
+        <div class="kl-pill-slider" id="pillSlider"></div>
+
+        <!-- LEFT 2 TABS (Symmetrically centered) -->
+        <div class="kl-nav-side">
+          <button type="button" class="kl-nav-tab active" data-site-tab="overview"><span>✨</span><span data-i18n="navOverview">Tổng quan</span></button>
+          <button type="button" class="kl-nav-tab" data-site-tab="product"><span>🎮</span><span data-i18n="navProduct">Sản phẩm</span></button>
+        </div>
+
+        <!-- Middle column reserves exact 164px space for absolute center medallion -->
+        <div></div>
+
+        <!-- RIGHT 2 TABS (Symmetrically centered) -->
+        <div class="kl-nav-side">
+          <button type="button" class="kl-nav-tab" data-site-tab="community"><span>🌐</span><span data-i18n="navCommunity">Cộng đồng</span><span class="kl-soon-pill">Soon</span></button>
+          <button type="button" class="kl-nav-tab" data-site-tab="install"><span>⬇️</span><span data-i18n="navInstall">Cài đặt</span></button>
+        </div>
+
+        <!-- CENTER KUROLAB MEDALLION -->
+        <div class="kl-notch-center" id="brandHome" title="KuroLab">
+          <div class="kl-icon-medallion">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <defs>
+                <linearGradient id="klHdrBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="52%" stop-color="#0f172a"/><stop offset="100%" stop-color="#090d16"/></linearGradient>
+                <linearGradient id="klHdrCat" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#18181b"/><stop offset="100%" stop-color="#050507"/></linearGradient>
+                <linearGradient id="klHdrSpark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+              </defs>
+              <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#klHdrBg)"/>
+              <g class="kl-hdr-spark"><path d="M396,76 L406,106 L436,116 L406,126 L396,156 L386,126 L356,116 L386,106 Z" fill="url(#klHdrSpark)"/></g>
+              <path d="M188,340 C172,388 182,428 248,428 C314,428 326,388 308,340 Z" fill="url(#klHdrCat)"/>
+              <g stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" opacity="0.9">
+                <line x1="128" y1="278" x2="72" y2="270"/><line x1="132" y1="302" x2="80" y2="320"/>
+                <line x1="384" y1="278" x2="440" y2="270"/><line x1="380" y1="302" x2="432" y2="320"/>
+              </g>
+              <path d="M150,186 C140,126 154,94 180,104 C202,112 218,134 228,150 C246,146 266,146 284,150 C294,134 310,112 332,104 C358,94 372,126 362,186 C392,216 400,256 388,298 C374,344 324,366 256,366 C188,366 138,344 124,298 C112,256 120,216 150,186 Z" fill="url(#klHdrCat)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="5"/>
+              <ellipse cx="196" cy="252" rx="50" ry="58" fill="#ffffff"/><ellipse cx="316" cy="252" rx="50" ry="58" fill="#ffffff"/>
+              <g class="kl-hdr-pupils">
+                <ellipse cx="218" cy="258" rx="25" ry="33" fill="#09090b"/><circle cx="209" cy="244" r="10" fill="#ffffff"/><circle cx="226" cy="272" r="4.5" fill="#fbbf24"/>
+                <ellipse cx="338" cy="258" rx="25" ry="33" fill="#09090b"/><circle cx="329" cy="244" r="10" fill="#ffffff"/><circle cx="346" cy="272" r="4.5" fill="#fbbf24"/>
+              </g>
+              <circle cx="256" cy="370" r="13" fill="url(#klHdrSpark)" stroke="#09090b" stroke-width="4"/>
+            </svg>
+          </div>
+          <span class="kl-icon-label">KuroLab</span>
+        </div>
+
+        <!-- Compact Language Switcher (VI / EN) -->
+        <div class="kl-header-lang">
+          <div class="kl-combo" id="lang-combo">
+            <button type="button" class="kl-combo-trigger" id="lang-combo-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+              <img class="kl-combo-flag" id="lang-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
+              <span id="lang-combo-code">EN</span>
+              <svg class="kl-combo-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
+            </button>
+            <div class="kl-combo-menu hidden" id="lang-combo-menu" role="listbox">
+              <button type="button" class="kl-combo-opt active" data-lang="en" role="option">
+                <img class="kl-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
+                <span>English (EN)</span>
+                <span class="kl-combo-check">✓</span>
+              </button>
+              <button type="button" class="kl-combo-opt" data-lang="vi" role="option">
+                <img class="kl-combo-flag" src="./assets/icons/FlagVI.png" alt="VI" />
+                <span>Tiếng Việt (VI)</span>
+                <span class="kl-combo-check">✓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- PAGE 1: TỔNG QUAN & GIỚI THIỆU (OVERVIEW)                               -->
+  <!-- ======================================================================= -->
+  <section id="page-overview" class="kl-page active">
+    <div class="kl-container kl-stack-xl">
+      <!-- Clean Hero (no cheesy badge pill) -->
+      <div class="kl-hero">
+        <h1>
+          <span data-i18n="heroLead">Biến góc code Antigravity thành </span><span class="kl-grad-text" data-i18n="heroAccent">Phòng Studio Chibi sống động</span>
+        </h1>
+        <p data-i18n="heroDesc">
+          Thêm linh vật Chibi tương tác, giai điệu thư giãn và tiếng gõ phím theo tâm trạng mỗi ngày — tích hợp gọn gàng ngay trong Settings gốc của Antigravity.
+        </p>
+        <div class="kl-cta-row">
+          <button type="button" class="kl-btn-primary" data-go-tab="install" data-i18n="ctaInstall">⬇️ Tải xuống &amp; Cài đặt 1-Click</button>
+          <button type="button" class="kl-btn-ghost" data-go-tab="product" data-i18n="ctaStudio">🎮 Mở Live Studio thử ngay</button>
+        </div>
+      </div>
+
+      <!-- Real Before / After Swipe Comparison -->
+      <div>
+        <div class="kl-compare-head">
+          <span class="kl-chip-muted" data-i18n="cmpBefore">◀ Antigravity mặc định (Chưa cài)</span>
+          <span class="kl-compare-hint" data-i18n="cmpHint">↔️ Kéo thanh trượt giữa ảnh để so sánh thực tế</span>
+          <span class="kl-chip-gold" data-i18n="cmpAfter">✨ Sau khi cài KuroLab ▶</span>
+        </div>
+        <div class="kl-compare-wrap" id="compareWrap" style="--split: 42%;">
+          <div class="kl-compare-layer">
+            <img src="./assets/showcase/after-kurolab.jpg" alt="After installing KuroLab" />
+          </div>
+          <div class="kl-compare-layer kl-compare-before">
+            <img src="./assets/showcase/before-antigravity.jpg" alt="Default Antigravity before KuroLab" />
+          </div>
+          <div class="kl-compare-divider">
+            <div class="kl-compare-knob">↔</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zig-Zag Block 1: Native Settings Add-in -->
+      <div class="kl-zigzag">
+        <div class="kl-col-5">
+          <div class="kl-eyebrow sky" data-i18n="zz1Tag">Tích hợp trực tiếp vào Settings</div>
+          <h2 data-i18n="zz1Title">Mở Cài đặt gốc của Antigravity — chọn chủ đề chỉ trong 1 chạm</h2>
+          <p data-i18n="zz1P1">
+            KuroLab được gắn trực tiếp thành mục <b>Custom theme</b> ngay trong thanh <b>Settings</b> quen thuộc của Antigravity Desktop — không cần mở thêm phần mềm thứ ba, không chạy ngầm nặng máy.
+          </p>
+          <p data-i18n="zz1P2">
+            Bạn có thể chuyển đổi nhanh giữa 24 linh vật, bật tự động theo mùa (Auto-Season), chỉnh độ mờ nền (Dim), kính mờ Sidebar hoặc âm lượng ngay tại một nơi duy nhất.
+          </p>
+        </div>
+        <div class="kl-col-7">
+          <div class="kl-media-card">
+            <img src="./assets/showcase/settings-addin.jpg" alt="KuroLab Custom Theme inside Antigravity Settings" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Zig-Zag Block 2: Mood Audio & Keystroke Engine -->
+      <div class="kl-zigzag">
+        <div class="kl-col-7">
+          <div class="kl-audio-card">
+            <div class="kl-audio-head">
+              <div>
+                <div class="kl-audio-sub">Mood Audio &amp; Keystroke Engine · 0 KB MP3</div>
+                <div class="kl-audio-title" data-i18n="audioCardTitle">24 Nhạc Nền · 24 Nhịp Gõ · 4 Âm Thiên Nhiên</div>
+              </div>
+              <div class="kl-eq" aria-hidden="true">
+                <span style="height:24px; background:#38bdf8; animation-delay:0s"></span>
+                <span style="height:32px; background:#c084fc; animation-delay:0.18s"></span>
+                <span style="height:20px; background:#fbbf24; animation-delay:0.35s"></span>
+                <span style="height:28px; background:#34d399; animation-delay:0.5s"></span>
+                <span style="height:16px; background:#f472b6; animation-delay:0.65s"></span>
+              </div>
+            </div>
+            <div class="kl-mood-tags">
+              <span class="kl-mood-tag" data-i18n="mood1">☕ Cà phê sáng · Đàn Tranh &amp; Sáo</span>
+              <span class="kl-mood-tag" data-i18n="mood2">🐱 Đêm tập trung · Lo-Fi &amp; Phím PBT</span>
+              <span class="kl-mood-tag" data-i18n="mood3">💘 Nhẹ nhàng · Accordion Pháp</span>
+              <span class="kl-mood-tag" data-i18n="mood4">🦊 Cảm hứng · Shamisen Naruto</span>
+              <span class="kl-mood-tag" data-i18n="mood5">⛄ Ấm cúng · Piano Lò Sưởi</span>
+            </div>
+            <div class="kl-ambient-grid">
+              <div class="kl-amb-pill sky" data-i18n="amb1">🌧️ Mưa rơi</div>
+              <div class="kl-amb-pill amber" data-i18n="amb2">🔥 Lửa trại</div>
+              <div class="kl-amb-pill teal" data-i18n="amb3">🌊 Sóng biển</div>
+              <div class="kl-amb-pill purple" data-i18n="amb4">☁️ Tiếng ồn êm</div>
+            </div>
+          </div>
+        </div>
+        <div class="kl-col-5">
+          <div class="kl-eyebrow amber" data-i18n="zz2Tag">Âm Nhạc &amp; Nhịp Gõ Theo Tâm Trạng</div>
+          <h2 data-i18n="zz2Title">Chọn đúng giai điệu &amp; tiếng phím cho tâm trạng làm việc mỗi ngày</h2>
+          <p data-i18n="zz2P1">
+            Buổi sáng tỉnh táo cùng tiếng đá lách cách ly cà phê phin và Đàn Tranh dịu dàng. Buổi tối tập trung sâu với tiếng phím cơ PBT trầm êm hòa cùng mưa rơi ngoài cửa sổ. Cuối tuần thư giãn bên sóng biển và điệu Ukulele vui tươi.
+          </p>
+          <p data-i18n="zz2P2">
+            Tất cả được tổng hợp trực tiếp bằng Web Audio API (<b>0 KB MP3</b>), giúp mỗi giờ làm việc của bạn nhẹ nhàng, thoải mái và đầy cảm hứng hơn mỗi ngày.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- PAGE 2: SẢN PHẨM (LIVE STUDIO — 24 THEMES, 144 SVG, 24 BGM & SFX)       -->
+  <!-- ======================================================================= -->
+  <section id="page-product" class="kl-page">
   <div class="shell" id="app-shell">
     <header class="topbar">
       <div class="brand">
         <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="Thu gọn / Mở rộng danh sách chủ đề">☰</button>
-        <img src="./assets/kurolab-icon.svg" alt="KuroLab" style="width:28px; height:28px; border-radius:7px; flex-shrink:0;" />
-        <span>KuroLab</span>
         <span class="badge" id="active-badge">Jade Dragon</span>
       </div>
       <div class="nav-pills">
@@ -1212,33 +1803,11 @@
           <span>🔊</span>
           <input type="range" id="vol-range" min="0" max="100" value="65" style="width:58px;" />
         </label>
-        <button class="seg-btn" id="mode-btn">🌙 Dark</button>
         <label class="dim-ctrl">
           <span id="dim-title">Dim</span>
           <input type="range" id="dim-range" min="0" max="100" value="65" />
           <span id="dim-label">65%</span>
         </label>
-        <div class="kl-combo" id="lang-combo">
-          <button type="button" class="kl-combo-trigger" id="lang-combo-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
-            <img class="kl-combo-flag" id="lang-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
-            <span id="lang-combo-code">EN</span>
-            <svg class="kl-combo-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
-          </button>
-          <div class="kl-combo-menu hidden" id="lang-combo-menu" role="listbox">
-            <button type="button" class="kl-combo-opt active" data-lang="en" role="option">
-              <img class="kl-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
-              <span>English (EN)</span>
-              <span class="kl-combo-check">✓</span>
-            </button>
-            <button type="button" class="kl-combo-opt" data-lang="vi" role="option">
-              <img class="kl-combo-flag" src="./assets/icons/FlagVI.png" alt="VI" />
-              <span>Tiếng Việt (VI)</span>
-              <span class="kl-combo-check">✓</span>
-            </button>
-          </div>
-        </div>
-        <button type="button" class="donate-btn" id="donate-btn">☕ Donate</button>
-        <a class="gh-link" href="https://github.com/DatNguyen0909/KuroLab" target="_blank" rel="noopener">⭐ GitHub</a>
       </div>
     </header>
 
@@ -1311,6 +1880,97 @@
       </section>
     </main>
   </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- PAGE 3: CỘNG ĐỒNG (COMING SOON)                                         -->
+  <!-- ======================================================================= -->
+  <section id="page-community" class="kl-page">
+    <div class="kl-container">
+      <div class="kl-card kl-center-card" style="padding:56px 28px;">
+        <span class="kl-soon-pill" style="font-size:12px; padding:4px 12px;">🌐 Coming Soon</span>
+        <h2 data-i18n="commTitle">Cộng đồng KuroLab</h2>
+        <p data-i18n="commDesc">Sắp ra mắt: Thư viện Theme cộng đồng, bình chọn linh vật mới và không gian chia sẻ góc setup Antigravity cùng anh em dev.</p>
+        <div class="kl-cta-row">
+          <button type="button" class="kl-btn-ghost" data-go-tab="product" data-i18n="ctaStudio">🎮 Mở Live Studio thử ngay</button>
+          <a class="kl-btn-primary" href="https://github.com/DatNguyen0909/KuroLab" target="_blank" rel="noopener" data-i18n="commGh">⭐ Theo dõi trên GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- PAGE 4: CÀI ĐẶT, CẤU HÌNH YÊU CẦU & ỦNG HỘ                              -->
+  <!-- ======================================================================= -->
+  <section id="page-install" class="kl-page">
+    <div class="kl-container kl-stack-lg" style="max-width:940px;">
+      <!-- Centered Download Hero -->
+      <div class="kl-card kl-center-card" style="padding:38px 28px;">
+        <h2 data-i18n="instTitle">Tải xuống &amp; Cài đặt KuroLab</h2>
+        <p data-i18n="instDesc">Cài đặt 1-Click trực tiếp vào Antigravity Desktop — miễn phí, mã nguồn mở, có sẵn sao lưu khôi phục nguyên bản.</p>
+        <div class="kl-cta-row">
+          <a class="kl-btn-primary" href="https://github.com/DatNguyen0909/KuroLab/archive/refs/heads/main.zip" target="_blank" rel="noopener" data-i18n="instZip">⬇️ Tải gói cài đặt KuroLab (.ZIP)</a>
+          <a class="kl-btn-ghost" href="https://github.com/DatNguyen0909/KuroLab" target="_blank" rel="noopener" data-i18n="instGh">⭐ Xem trên GitHub</a>
+        </div>
+      </div>
+
+      <!-- 3-Step Install Guide -->
+      <div class="kl-steps-grid">
+        <div class="kl-step-card">
+          <div class="kl-step-num" style="color:#38bdf8;" data-i18n="step1Num">BƯỚC 01</div>
+          <div class="kl-step-title" data-i18n="step1Title">Giải nén gói tải về</div>
+          <div class="kl-step-desc" data-i18n="step1Desc">Giải nén tệp <b>KuroLab-main.zip</b> vào một thư mục bất kỳ trên máy tính Windows của bạn.</div>
+        </div>
+        <div class="kl-step-card">
+          <div class="kl-step-num" style="color:#c084fc;" data-i18n="step2Num">BƯỚC 02</div>
+          <div class="kl-step-title" data-i18n="step2Title">Chạy install.bat</div>
+          <div class="kl-step-desc" data-i18n="step2Desc">Chuột phải vào <b>install.bat</b> chọn <i>Run as Administrator</i> (gỡ sạch bất cứ lúc nào bằng <b>uninstall.bat</b>).</div>
+        </div>
+        <div class="kl-step-card">
+          <div class="kl-step-num" style="color:#fbbf24;" data-i18n="step3Num">BƯỚC 03</div>
+          <div class="kl-step-title" data-i18n="step3Title">Tùy chỉnh trong Settings</div>
+          <div class="kl-step-desc" data-i18n="step3Desc">Mở lại Antigravity → <b>Settings → Custom theme</b> để chọn linh vật, nhạc nền, tiếng gõ &amp; độ tối nền.</div>
+        </div>
+      </div>
+
+      <!-- System Requirements & Configuration -->
+      <div class="kl-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:16.5px; font-weight:800; color:#f8fafc;" data-i18n="cfgTitle">⚙️ Cấu hình &amp; Yêu cầu hệ thống</h3>
+          <span class="kl-chip-muted" style="color:#38bdf8; font-family:monospace;" data-i18n="cfgBadge">Siêu nhẹ · 0 KB MP3</span>
+        </div>
+        <div class="kl-spec-grid">
+          <div class="kl-spec-item">
+            <div class="kl-spec-head" style="color:#fbbf24;" data-i18n="spec1H">💻 Hệ điều hành &amp; Ứng dụng</div>
+            <div class="kl-spec-body" data-i18n="spec1B">Windows 10 / 11 (64-bit) · Đã cài đặt <b>Google Antigravity Desktop</b>.</div>
+          </div>
+          <div class="kl-spec-item">
+            <div class="kl-spec-head" style="color:#38bdf8;" data-i18n="spec2H">⚡ Hiệu năng &amp; Dung lượng</div>
+            <div class="kl-spec-body" data-i18n="spec2B">Tổng gói ~2.2 MB · Âm thanh Web Audio API thuần thuật toán (<b>0 KB MP3</b>, &lt;1% CPU, không ngốn RAM).</div>
+          </div>
+          <div class="kl-spec-item">
+            <div class="kl-spec-head" style="color:#34d399;" data-i18n="spec3H">🛡️ An toàn &amp; Sao lưu tự động</div>
+            <div class="kl-spec-body" data-i18n="spec3B">Tự động tạo bản sao lưu <code>app.asar.bak</code> trước khi đóng gói. Chạy <code>uninstall.bat</code> để về nguyên bản 100%.</div>
+          </div>
+          <div class="kl-spec-item">
+            <div class="kl-spec-head" style="color:#c084fc;" data-i18n="spec4H">🎛️ Tùy biến trong Settings</div>
+            <div class="kl-spec-body" data-i18n="spec4B">24 chủ đề · 144 SVG · Auto-Season 9 mùa · Dark/Light · Độ mờ nền (Dim) · Sidebar kính mờ · Trộn 4 âm thiên nhiên.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donate & Support Card (Wired directly to #donate-modal!) -->
+      <div class="kl-donate-banner">
+        <div style="display:flex; flex-direction:column; gap:6px; max-width:560px;">
+          <div style="font-size:18px; font-weight:800; color:#f8fafc;" data-i18n="donCardTitle">💙 Mời tác giả một ly cà phê phin!</div>
+          <div style="font-size:13.5px; line-height:1.6; color:#94a3b8;" data-i18n="donCardDesc">
+            KuroLab là dự án tâm huyết hoàn toàn miễn phí. Nếu những chú linh vật và giai điệu này giúp bạn làm việc vui hơn mỗi ngày, bạn có thể ủng hộ để mình tiếp tục ra thêm nhiều chủ đề mới!
+          </div>
+        </div>
+        <button type="button" class="kl-btn-donate" id="donate-btn">☕ Donate</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Donate Modal (2 Tabs: Vietnam VietQR Techcombank + International PayPal.Me) -->
   <div class="donate-backdrop" id="donate-modal" role="dialog" aria-modal="true">
@@ -1985,6 +2645,127 @@
         syncSeasonBtn();
         syncAudioControls();
         buildCards();
+        applySiteI18n();
+      }
+
+      const SITE_I18N = {
+        vi: {
+          navOverview: 'Tổng quan',
+          navProduct: 'Sản phẩm',
+          navCommunity: 'Cộng đồng',
+          navInstall: 'Cài đặt',
+          heroLead: 'Biến góc code Antigravity thành ',
+          heroAccent: 'Phòng Studio Chibi sống động',
+          heroDesc: 'Thêm linh vật Chibi tương tác, giai điệu thư giãn và tiếng gõ phím theo tâm trạng mỗi ngày — tích hợp gọn gàng ngay trong Settings gốc của Antigravity.',
+          ctaInstall: '⬇️ Tải xuống & Cài đặt 1-Click',
+          ctaStudio: '🎮 Mở Live Studio thử ngay',
+          cmpBefore: '◀ Antigravity mặc định (Chưa cài)',
+          cmpHint: '↔️ Kéo thanh trượt giữa ảnh để so sánh thực tế',
+          cmpAfter: '✨ Sau khi cài KuroLab ▶',
+          zz1Tag: 'Tích hợp trực tiếp vào Settings',
+          zz1Title: 'Mở Cài đặt gốc của Antigravity — chọn chủ đề chỉ trong 1 chạm',
+          zz1P1: 'KuroLab được gắn trực tiếp thành mục <b>Custom theme</b> ngay trong thanh <b>Settings</b> quen thuộc của Antigravity Desktop — không cần mở thêm phần mềm thứ ba, không chạy ngầm nặng máy.',
+          zz1P2: 'Bạn có thể chuyển đổi nhanh giữa 24 linh vật, bật tự động theo mùa (Auto-Season), chỉnh độ mờ nền (Dim), kính mờ Sidebar hoặc âm lượng ngay tại một nơi duy nhất.',
+          audioCardTitle: '24 Nhạc Nền · 24 Nhịp Gõ · 4 Âm Thiên Nhiên',
+          mood1: '☕ Cà phê sáng · Đàn Tranh & Sáo',
+          mood2: '🐱 Đêm tập trung · Lo-Fi & Phím PBT',
+          mood3: '💘 Nhẹ nhàng · Accordion Pháp',
+          mood4: '🦊 Cảm hứng · Shamisen Naruto',
+          mood5: '⛄ Ấm cúng · Piano Lò Sưởi',
+          amb1: '🌧️ Mưa rơi', amb2: '🔥 Lửa trại', amb3: '🌊 Sóng biển', amb4: '☁️ Tiếng ồn êm',
+          zz2Tag: 'Âm Nhạc & Nhịp Gõ Theo Tâm Trạng',
+          zz2Title: 'Chọn đúng giai điệu & tiếng phím cho tâm trạng làm việc mỗi ngày',
+          zz2P1: 'Buổi sáng tỉnh táo cùng tiếng đá lách cách ly cà phê phin và Đàn Tranh dịu dàng. Buổi tối tập trung sâu với tiếng phím cơ PBT trầm êm hòa cùng mưa rơi ngoài cửa sổ. Cuối tuần thư giãn bên sóng biển và điệu Ukulele vui tươi.',
+          zz2P2: 'Tất cả được tổng hợp trực tiếp bằng Web Audio API (<b>0 KB MP3</b>), giúp mỗi giờ làm việc của bạn nhẹ nhàng, thoải mái và đầy cảm hứng hơn mỗi ngày.',
+          commTitle: 'Cộng đồng KuroLab',
+          commDesc: 'Sắp ra mắt: Thư viện Theme cộng đồng, bình chọn linh vật mới và không gian chia sẻ góc setup Antigravity cùng anh em dev.',
+          commGh: '⭐ Theo dõi trên GitHub',
+          instTitle: 'Tải xuống & Cài đặt KuroLab',
+          instDesc: 'Cài đặt 1-Click trực tiếp vào Antigravity Desktop — miễn phí, mã nguồn mở, có sẵn sao lưu khôi phục nguyên bản.',
+          instZip: '⬇️ Tải gói cài đặt KuroLab (.ZIP)',
+          instGh: '⭐ Xem trên GitHub',
+          step1Num: 'BƯỚC 01', step1Title: 'Giải nén gói tải về',
+          step1Desc: 'Giải nén tệp <b>KuroLab-main.zip</b> vào một thư mục bất kỳ trên máy tính Windows của bạn.',
+          step2Num: 'BƯỚC 02', step2Title: 'Chạy install.bat',
+          step2Desc: 'Chuột phải vào <b>install.bat</b> chọn <i>Run as Administrator</i> (gỡ sạch bất cứ lúc nào bằng <b>uninstall.bat</b>).',
+          step3Num: 'BƯỚC 03', step3Title: 'Tùy chỉnh trong Settings',
+          step3Desc: 'Mở lại Antigravity → <b>Settings → Custom theme</b> để chọn linh vật, nhạc nền, tiếng gõ & độ tối nền.',
+          cfgTitle: '⚙️ Cấu hình & Yêu cầu hệ thống',
+          cfgBadge: 'Siêu nhẹ · 0 KB MP3',
+          spec1H: '💻 Hệ điều hành & Ứng dụng',
+          spec1B: 'Windows 10 / 11 (64-bit) · Đã cài đặt <b>Google Antigravity Desktop</b>.',
+          spec2H: '⚡ Hiệu năng & Dung lượng',
+          spec2B: 'Tổng gói ~2.2 MB · Âm thanh Web Audio API thuần thuật toán (<b>0 KB MP3</b>, &lt;1% CPU, không ngốn RAM).',
+          spec3H: '🛡️ An toàn & Sao lưu tự động',
+          spec3B: 'Tự động tạo bản sao lưu <code>app.asar.bak</code> trước khi đóng gói. Chạy <code>uninstall.bat</code> để về nguyên bản 100%.',
+          spec4H: '🎛️ Tùy biến trong Settings',
+          spec4B: '24 chủ đề · 144 SVG · Auto-Season 9 mùa · Dark/Light · Độ mờ nền (Dim) · Sidebar kính mờ · Trộn 4 âm thiên nhiên.',
+          donCardTitle: '💙 Mời tác giả một ly cà phê phin!',
+          donCardDesc: 'KuroLab là dự án tâm huyết hoàn toàn miễn phí. Nếu những chú linh vật và giai điệu này giúp bạn làm việc vui hơn mỗi ngày, bạn có thể ủng hộ để mình tiếp tục ra thêm nhiều chủ đề mới!'
+        },
+        en: {
+          navOverview: 'Overview',
+          navProduct: 'Product',
+          navCommunity: 'Community',
+          navInstall: 'Install',
+          heroLead: 'Turn your Antigravity workspace into a ',
+          heroAccent: 'Living Chibi Studio',
+          heroDesc: 'Add interactive Chibi companions, soothing background melodies, and mood-matching keystroke sounds — built cleanly into Antigravity’s native Settings.',
+          ctaInstall: '⬇️ Download & 1-Click Install',
+          ctaStudio: '🎮 Launch Live Studio',
+          cmpBefore: '◀ Default Antigravity (Before)',
+          cmpHint: '↔️ Drag the center slider to compare live',
+          cmpAfter: '✨ With KuroLab Installed ▶',
+          zz1Tag: 'Native Settings Integration',
+          zz1Title: 'Open Antigravity Settings — switch themes in a single click',
+          zz1P1: 'KuroLab attaches directly as a <b>Custom theme</b> tab right inside Antigravity Desktop’s native <b>Settings</b> — no extra background apps, zero bloat.',
+          zz1P2: 'Instantly switch between 24 companions, toggle Auto-Season sync, adjust background Dim, translucent Sidebar glass, or audio levels all in one place.',
+          audioCardTitle: '24 BGM Tracks · 24 Keystrokes · 4 Ambient Sounds',
+          mood1: '☕ Morning Focus · Guzheng & Flute',
+          mood2: '🐱 Deep Night · Lo-Fi & PBT Thock',
+          mood3: '💘 Warm Romance · French Accordion',
+          mood4: '🦊 High Energy · Shamisen & Taiko',
+          mood5: '⛄ Cozy Winter · Fireside Piano',
+          amb1: '🌧️ Rain', amb2: '🔥 Fireplace', amb3: '🌊 Ocean Waves', amb4: '☁️ Soft Noise',
+          zz2Tag: 'Mood Audio & Keystroke Engine',
+          zz2Title: 'Match melodies & keystroke feel to your daily coding mood',
+          zz2P1: 'Start your morning with crisp ice clinks and gentle Guzheng plucks. Focus deep at night with warm PBT mechanical thocks and rain outside. Unwind on weekends with ocean waves and bright Ukulele.',
+          zz2P2: 'Synthesized 100% live via Web Audio API (<b>0 KB MP3</b>), keeping every coding session lighter, calmer, and more inspiring.',
+          commTitle: 'KuroLab Community',
+          commDesc: 'Coming soon: Community theme showcase, new mascot voting, and a space to share your Antigravity desk setups.',
+          commGh: '⭐ Follow on GitHub',
+          instTitle: 'Download & Install KuroLab',
+          instDesc: '1-Click installation directly into Antigravity Desktop — free, open-source, with automatic backup & full clean uninstall.',
+          instZip: '⬇️ Download KuroLab (.ZIP)',
+          instGh: '⭐ View on GitHub',
+          step1Num: 'STEP 01', step1Title: 'Extract the archive',
+          step1Desc: 'Unzip <b>KuroLab-main.zip</b> into any folder on your Windows PC.',
+          step2Num: 'STEP 02', step2Title: 'Run install.bat',
+          step2Desc: 'Right-click <b>install.bat</b> and choose <i>Run as Administrator</i> (restore anytime via <b>uninstall.bat</b>).',
+          step3Num: 'STEP 03', step3Title: 'Customize in Settings',
+          step3Desc: 'Reopen Antigravity → <b>Settings → Custom theme</b> to pick your mascot, BGM, keystrokes & backdrop dim.',
+          cfgTitle: '⚙️ System Requirements & Configuration',
+          cfgBadge: 'Ultra-Light · 0 KB MP3',
+          spec1H: '💻 OS & Application',
+          spec1B: 'Windows 10 / 11 (64-bit) · <b>Google Antigravity Desktop</b> installed.',
+          spec2H: '⚡ Performance & Footprint',
+          spec2B: '~2.2 MB total · Pure procedural Web Audio API (<b>0 KB MP3</b>, &lt;1% CPU, minimal RAM).',
+          spec3H: '🛡️ Safe Auto-Backup',
+          spec3B: 'Automatically backs up <code>app.asar.bak</code> before patching. Run <code>uninstall.bat</code> to restore 100% original state.',
+          spec4H: '🎛️ Built-in Settings Controls',
+          spec4B: '24 themes · 144 SVGs · 9-Season Auto-Sync · Dark/Light · Backdrop Dim · Glass Sidebar · 4-Layer Ambient Mixer.',
+          donCardTitle: '💙 Buy the creator a Vietnamese iced coffee!',
+          donCardDesc: 'KuroLab is a free passion project. If these little companions and melodies brighten your coding days, your support helps fuel more new themes!'
+        }
+      };
+
+      function applySiteI18n() {
+        const dict = SITE_I18N[lang] || SITE_I18N.en;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        requestAnimationFrame(() => moveSiteSlider(document.querySelector('.kl-nav-tab.active'), false));
       }
 
       function syncBubbleFrame(b, themeId) {
@@ -2466,11 +3247,14 @@
         syncAudioControls();
       });
 
-      document.getElementById('mode-btn').addEventListener('click', (e) => {
-        isLight = !isLight;
-        e.target.textContent = isLight ? '☀️ Light' : '🌙 Dark';
-        applyAll();
-      });
+      const modeBtnEl = document.getElementById('mode-btn');
+      if (modeBtnEl) {
+        modeBtnEl.addEventListener('click', (e) => {
+          isLight = !isLight;
+          e.target.textContent = isLight ? '☀️ Light' : '🌙 Dark';
+          applyAll();
+        });
+      }
 
       document.getElementById('dim-range').addEventListener('input', (e) => {
         bgDim = parseInt(e.target.value, 10);
@@ -2532,9 +3316,90 @@
       tabSim.addEventListener('click', () => switchStageView('sim'));
       tabGal.addEventListener('click', () => switchStageView('gal'));
 
+      // =====================================================================
+      // SITE CURVED-NOTCH HEADER TABS, COCKPIT POD & BEFORE/AFTER SWIPE SLIDER
+      // =====================================================================
+      const notchBar = document.getElementById('notchBar');
+      const pillSlider = document.getElementById('pillSlider');
+      const rimPulse = document.getElementById('rimPulse');
+      const siteTabBtns = document.querySelectorAll('.kl-nav-tab[data-site-tab]');
+      const sitePages = document.querySelectorAll('.kl-page');
+
+      function moveSiteSlider(el, firePulse) {
+        if (!el || !notchBar || !pillSlider) return;
+        const barRect = notchBar.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        pillSlider.style.left = Math.round(elRect.left - barRect.left) + 'px';
+        pillSlider.style.top = Math.round(elRect.top - barRect.top) + 'px';
+        pillSlider.style.width = Math.round(elRect.width) + 'px';
+        pillSlider.style.height = Math.round(elRect.height) + 'px';
+        pillSlider.style.opacity = '1';
+        if (firePulse && rimPulse) {
+          rimPulse.classList.remove('fire');
+          void rimPulse.getBoundingClientRect();
+          rimPulse.classList.add('fire');
+        }
+      }
+
+      function switchSiteTab(tabId, firePulse) {
+        let activeEl = null;
+        siteTabBtns.forEach(btn => {
+          const isAct = btn.getAttribute('data-site-tab') === tabId;
+          btn.classList.toggle('active', isAct);
+          if (isAct) activeEl = btn;
+        });
+        document.body.classList.toggle('site-mode-product', tabId === 'product');
+        sitePages.forEach(p => {
+          p.classList.toggle('active', p.id === 'page-' + tabId);
+        });
+        moveSiteSlider(activeEl, firePulse !== false);
+        if (tabId === 'product') {
+          requestAnimationFrame(() => syncAllElastic(false));
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      siteTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchSiteTab(btn.getAttribute('data-site-tab'), true));
+      });
+      document.querySelectorAll('[data-go-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchSiteTab(btn.getAttribute('data-go-tab'), true));
+      });
+      const brandHome = document.getElementById('brandHome');
+      if (brandHome) brandHome.addEventListener('click', () => switchSiteTab('overview', true));
+
+      // Interactive Real Before / After Swipe Comparison
+      const compareWrap = document.getElementById('compareWrap');
+      if (compareWrap) {
+        let dragging = false;
+        const setSplit = (clientX) => {
+          const r = compareWrap.getBoundingClientRect();
+          const pct = Math.max(3, Math.min(97, ((clientX - r.left) / r.width) * 100));
+          compareWrap.style.setProperty('--split', pct.toFixed(1) + '%');
+        };
+        compareWrap.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          compareWrap.setPointerCapture(e.pointerId);
+          setSplit(e.clientX);
+        });
+        compareWrap.addEventListener('pointermove', (e) => { if (dragging) setSplit(e.clientX); });
+        compareWrap.addEventListener('pointerup', () => { dragging = false; });
+        compareWrap.addEventListener('pointercancel', () => { dragging = false; });
+      }
+
+      window.addEventListener('resize', () => moveSiteSlider(document.querySelector('.kl-nav-tab.active'), false));
+      window.addEventListener('load', () => moveSiteSlider(document.querySelector('.kl-nav-tab.active'), false));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => moveSiteSlider(document.querySelector('.kl-nav-tab.active'), false));
+      }
+
       applyLanguageText();
       applyAll();
-      requestAnimationFrame(() => syncAllElastic(false));
+      requestAnimationFrame(() => {
+        syncAllElastic(false);
+        moveSiteSlider(document.querySelector('.kl-nav-tab.active'), false);
+      });
     })();
   </script>
 </body>
