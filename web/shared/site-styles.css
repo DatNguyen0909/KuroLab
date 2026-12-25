@@ -11,7 +11,7 @@
 }
 .kl-notch-wrap {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1060px;
   margin: 0 auto;
   padding: 0 12px;
   pointer-events: auto;
@@ -22,7 +22,7 @@
   display: grid;
   grid-template-columns: 1fr 164px 1fr;
   align-items: center;
-  padding: 0 92px;
+  padding: 0 54px;
 }
 .kl-notch-svg {
   position: absolute;
@@ -155,11 +155,23 @@
 @keyframes klHdrSparkPop { 0% { transform: scale(0.86) rotate(-8deg); opacity: 0.82; } 100% { transform: scale(1.12) rotate(8deg); opacity: 1; } }
 
 .kl-header-lang {
-  position: absolute;
-  right: 26px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
+  position: fixed;
+  right: 18px;
+  top: 15px;
+  z-index: 130;
+  pointer-events: auto;
+}
+.kl-header-lang .kl-combo-trigger {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(14, 19, 33, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.kl-header-lang .kl-combo-trigger:hover {
+  border-color: rgba(251, 191, 36, 0.55);
 }
 
 /* Site Pages Container */
@@ -257,6 +269,7 @@
 .kl-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .kl-eyebrow.sky { color: #38bdf8; }
 .kl-eyebrow.amber { color: #fbbf24; }
+.kl-eyebrow.purple { color: #c084fc; }
 .kl-zigzag h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; line-height: 1.26; color: #f8fafc; }
 .kl-zigzag p { font-size: 14.5px; line-height: 1.68; color: #94a3b8; }
 .kl-media-card {
@@ -344,10 +357,14 @@
 .kl-btn-donate:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px rgba(99, 102, 241, 0.5); }
 
 /* Responsive adjustments for Curved-Notch Header & Landing Pages */
+@media (max-width: 1220px) {
+  .kl-notch-wrap { max-width: calc(100% - 170px); }
+}
 @media (max-width: 960px) {
-  .kl-notch-bar { padding: 0 74px; grid-template-columns: 1fr 126px 1fr; }
+  .kl-notch-wrap { max-width: 100%; }
+  .kl-notch-bar { padding: 0 36px; grid-template-columns: 1fr 126px 1fr; }
   .kl-nav-tab { padding: 0 11px; font-size: 12px; }
-  .kl-header-lang { right: 14px; }
+  .kl-header-lang { top: auto; bottom: 16px; right: 16px; }
   .kl-zigzag { grid-template-columns: 1fr; gap: 24px; }
   .kl-col-5, .kl-col-7 { grid-column: span 1; }
   .kl-steps-grid { grid-template-columns: 1fr; }

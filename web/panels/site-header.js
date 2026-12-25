@@ -65,29 +65,30 @@
           </div>
           <span class="kl-icon-label">KuroLab</span>
         </div>
-
-        <div class="kl-header-lang">
-          <div class="kl-combo" id="lang-combo">
-            <button type="button" class="kl-combo-trigger" id="lang-combo-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
-              <img class="kl-combo-flag" id="lang-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
-              <span id="lang-combo-code">EN</span>
-              <svg class="kl-combo-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
-            </button>
-            <div class="kl-combo-menu hidden" id="lang-combo-menu" role="listbox">
-              <button type="button" class="kl-combo-opt active" data-lang="en" role="option">
-                <img class="kl-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
-                <span>English (EN)</span>
-                <span class="kl-combo-check">✓</span>
-              </button>
-              <button type="button" class="kl-combo-opt" data-lang="vi" role="option">
-                <img class="kl-combo-flag" src="./assets/icons/FlagVI.png" alt="VI" />
-                <span>Tiếng Việt (VI)</span>
-                <span class="kl-combo-check">✓</span>
-              </button>
-            </div>
-          </div>
-        </div>
       </nav>
+    </div>
+
+    <!-- Floating Language Switcher cleanly outside the curved-notch silhouette -->
+    <div class="kl-header-lang">
+      <div class="kl-combo" id="lang-combo">
+        <button type="button" class="kl-combo-trigger" id="lang-combo-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <img class="kl-combo-flag" id="lang-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
+          <span id="lang-combo-code">EN</span>
+          <svg class="kl-combo-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg>
+        </button>
+        <div class="kl-combo-menu hidden" id="lang-combo-menu" role="listbox">
+          <button type="button" class="kl-combo-opt active" data-lang="en" role="option">
+            <img class="kl-combo-flag" src="./assets/icons/FlagEN.png" alt="EN" />
+            <span>English (EN)</span>
+            <span class="kl-combo-check">✓</span>
+          </button>
+          <button type="button" class="kl-combo-opt" data-lang="vi" role="option">
+            <img class="kl-combo-flag" src="./assets/icons/FlagVI.png" alt="VI" />
+            <span>Tiếng Việt (VI)</span>
+            <span class="kl-combo-check">✓</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>`;
   }

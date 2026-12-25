@@ -86,6 +86,28 @@
           </p>
         </div>
       </div>
+
+      <!-- Zig-Zag Block 3: 24 Handcrafted Mascot & Theme Presets -->
+      <div class="kl-zigzag">
+        <div class="kl-col-5">
+          <div class="kl-eyebrow purple" data-i18n="zz3Tag">Bộ sưu tập 24 Chủ đề &amp; Linh vật</div>
+          <h2 data-i18n="zz3Title">Tùy chọn 24 phong cách riêng biệt — mỗi ngày một cảm hứng mới</h2>
+          <p data-i18n="zz3P1">
+            Từ <b>Cà Phê Sài Gòn</b>, <b>Mèo Than Lo-Fi</b>, <b>Thanh Long Ngọc Bích</b> đến <b>Phi Hành Gia</b>, <b>Hồ Ly Chibi</b> hay <b>Capybara Onsen</b> — mỗi chủ đề đều đi kèm bảng màu, khung bong bóng chat, 6 trạng thái SVG sống động và bản nhạc nền riêng.
+          </p>
+          <p data-i18n="zz3P2">
+            Hỗ trợ thêm chế độ <b>Tự động theo mùa (Auto-Season)</b> tự đổi giao diện theo 9 dịp lễ trong năm (Tết, Valentine, Hạ, Trung Thu, Halloween, Noel...).
+          </p>
+          <div style="padding-top:6px;">
+            <button type="button" class="kl-btn-ghost" data-go-tab="product" data-i18n="zz3Cta">🎮 Dùng thử ngay cả 24 chủ đề →</button>
+          </div>
+        </div>
+        <div class="kl-col-7">
+          <div class="kl-media-card">
+            <img src="./assets/showcase/themes-24-presets.jpg" alt="24 KuroLab Chat Bubbles and Mascot Theme Presets" />
+          </div>
+        </div>
+      </div>
     </div>
   </section>`;
   }
