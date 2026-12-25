@@ -6,8 +6,8 @@
     return `
   <section id="page-product" class="kl-page">
   <button type="button" class="sidebar-reopen-btn" id="sidebar-reopen-btn" title="Mở danh sách chủ đề">☰</button>
-  <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop"></div>
   <div class="shell" id="app-shell">
+    <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop"></div>
     <header class="topbar">
       <div class="topbar-left">
         <button type="button" class="seg-btn mobile-drawer-btn" id="mobile-drawer-btn" title="Chọn chủ đề">☰ <span id="mobile-drawer-lbl">Themes</span></button>

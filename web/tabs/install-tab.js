@@ -11,7 +11,7 @@
         <h2 data-i18n="instTitle">Tải xuống &amp; Cài đặt KuroLab</h2>
         <p data-i18n="instDesc">Cài đặt 1-Click trực tiếp vào Antigravity Desktop — miễn phí, mã nguồn mở, có sẵn sao lưu khôi phục nguyên bản.</p>
         <div class="kl-cta-row">
-          <a class="kl-btn-primary" href="https://github.com/DatNguyen0909/KuroLab/archive/refs/heads/main.zip" target="_blank" rel="noopener" data-i18n="instZip">⬇️ Tải gói cài đặt KuroLab (.ZIP)</a>
+          <a class="kl-btn-primary" href="https://github.com/DatNguyen0909/KuroLab/raw/main/dist/KuroLab-Setup.exe" download="KuroLab-Setup.exe" data-i18n="instZip">⬇️ Tải bộ cài KuroLab-Setup.exe</a>
           <a class="kl-btn-ghost" href="https://github.com/DatNguyen0909/KuroLab" target="_blank" rel="noopener" data-i18n="instGh">⭐ Xem trên GitHub</a>
         </div>
       </div>

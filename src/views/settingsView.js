@@ -5,6 +5,9 @@
 const SettingsView = (function () {
     const SETTINGS_I18N = {
         vi: {
+            releaseBadge: 'v1.0 · Bản phát hành đầu tiên',
+            releaseTitle: 'KuroLab — Chibi Coding Companions',
+            releaseDesc: '24 chủ đề Chibi (144 SVG động) · 24 bộ nhạc nền & tiếng gõ phím 0 KB MP3 · Đồng bộ 9 mùa lễ hội & tự giữ Theme khi cập nhật.',
             toggleTitle: 'Giao diện tùy chỉnh (Custom Theme)',
             toggleDesc: 'Gạt tắt (OFF) để quay về giao diện mặc định gốc (Default) ngay lập tức.',
             seasonTitle: '🗓️ Đồng bộ theo Mùa & Lễ hội',
@@ -50,6 +53,9 @@ const SettingsView = (function () {
             bgCustomBtn: '📁 Ảnh / GIF của tôi...'
         },
         en: {
+            releaseBadge: 'v1.0 · First Release',
+            releaseTitle: 'KuroLab — Chibi Coding Companions',
+            releaseDesc: '24 Chibi themes (144 animated SVGs) · 24 bespoke BGM & keystroke profiles (0 KB MP3) · 9-season Auto-Sync & Update Auto-Guard.',
             toggleTitle: 'Enable Custom Theme',
             toggleDesc: 'Switch OFF to instantly restore the native default Antigravity interface.',
             seasonTitle: '🗓️ Seasonal & Holiday Sync',
@@ -57,7 +63,7 @@ const SettingsView = (function () {
             seasonTodayLabel: 'Today’s Theme:',
             seasonActiveTag: 'ACTIVE',
             seasonReadyTag: 'SCHEDULED',
-            soundTitle: '🎧 Interactive Sound FX & Ambient BGM (21 Bespoke Profiles)',
+            soundTitle: '🎧 Interactive Sound FX & Ambient BGM (24 Bespoke Profiles)',
             soundDesc: 'Real-time Web Audio synthesizer (0 KB MP3) — every mascot has its own signature keystroke sound and ambient melody.',
             soundProfileLabel: 'Active Sound:',
             soundTestBtn: '▶️ Test Sound',
@@ -185,6 +191,14 @@ const SettingsView = (function () {
                     </select>
                     <button id="ag-close-settings-btn" title="Close" style="background: rgba(255,255,255,0.08); border: none; color: #bbb; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;">✕</button>
                 </div>
+            </div>
+
+            <div class="ag-release-card">
+                <div class="ag-release-head">
+                    <span class="ag-release-title">${txt.releaseTitle}</span>
+                    <span class="ag-release-badge">${txt.releaseBadge}</span>
+                </div>
+                <div class="ag-release-desc">${txt.releaseDesc}</div>
             </div>
 
             <div class="ag-toggle-card">
@@ -618,9 +632,12 @@ const SettingsView = (function () {
             Array.from(parentList.children).forEach(c => {
                 c.classList.remove('active', 'selected');
                 c.style.outline = 'none';
+                c.style.background = '';
             });
             newTab.classList.add('active');
-            newTab.style.outline = '2px solid var(--ag-theme-accent, #e06030)';
+            newTab.style.outline = 'none';
+            newTab.style.background = 'rgba(255, 255, 255, 0.09)';
+            newTab.style.borderRadius = '8px';
 
             renderOverlay(modal, vm);
         });
@@ -629,6 +646,7 @@ const SettingsView = (function () {
             if (e.target && !e.target.closest('#ag-custom-theme-tab-btn')) {
                 newTab.classList.remove('active');
                 newTab.style.outline = 'none';
+                newTab.style.background = '';
                 const panel = document.getElementById('ag-custom-theme-panel');
                 if (panel) panel.style.display = 'none';
             }
