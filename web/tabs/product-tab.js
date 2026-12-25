@@ -5,13 +5,10 @@
   function render() {
     return `
   <section id="page-product" class="kl-page">
+  <button type="button" class="sidebar-reopen-btn" id="sidebar-reopen-btn" title="Mở danh sách chủ đề">☰</button>
   <div class="shell" id="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="brand">
-          <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="Thu gọn / Mở rộng danh sách chủ đề">☰</button>
-          <span class="badge" id="active-badge">Jade Dragon</span>
-        </div>
         <div class="nav-pills">
           <button class="seg-btn active" id="tab-sim">💬 Chat Simulator</button>
           <button class="seg-btn" id="tab-gal">🎨 144-SVG Showcase</button>
@@ -20,22 +17,41 @@
       <!-- Open center cradle reserved for the curved-notch KuroLab medallion -->
       <div></div>
       <div class="controls">
-        <button class="seg-btn" id="season-btn" title="Auto-switch mascot by current season / holiday">🗓️ Auto-Season</button>
-        <button class="seg-btn active" id="sfx-btn" title="Toggle mascot keystroke sound FX">🎹 SFX: ON</button>
-        <button class="seg-btn" id="bgm-btn" title="Toggle theme studio background music">🎶 BGM: OFF</button>
-        <label class="dim-ctrl" title="Audio Volume">
-          <span>🔊</span>
-          <input type="range" id="vol-range" min="0" max="100" value="65" style="width:58px;" />
-        </label>
-        <label class="dim-ctrl">
-          <span id="dim-title">Dim</span>
-          <input type="range" id="dim-range" min="0" max="100" value="65" />
-          <span id="dim-label">65%</span>
-        </label>
+        <div class="studio-settings-wrap" id="studio-settings-wrap">
+          <button type="button" class="seg-btn studio-settings-trigger" id="studio-settings-btn" aria-haspopup="true" aria-expanded="false">
+            <span>⚙️</span>
+            <span id="studio-settings-label">Studio Settings</span>
+            <span class="studio-settings-dot" id="studio-settings-dot"></span>
+          </button>
+          <div class="studio-settings-popover hidden" id="studio-settings-menu">
+            <div class="ss-title" id="studio-settings-title">🎛️ Studio Audio &amp; Display</div>
+            <div class="ss-toggles">
+              <button type="button" class="seg-btn" id="season-btn" title="Auto-switch mascot by current season / holiday">🗓️ Auto-Season</button>
+              <button type="button" class="seg-btn active" id="sfx-btn" title="Toggle mascot keystroke sound FX">🎹 SFX: ON</button>
+              <button type="button" class="seg-btn" id="bgm-btn" title="Toggle theme studio background music">🎶 BGM: OFF</button>
+            </div>
+            <div class="ss-divider"></div>
+            <label class="ss-slider-row" title="Audio Volume">
+              <span class="ss-lbl" id="vol-title">🔊 Volume</span>
+              <input type="range" id="vol-range" min="0" max="100" value="65" />
+              <span class="ss-val" id="vol-label">65%</span>
+            </label>
+            <label class="ss-slider-row">
+              <span class="ss-lbl" id="dim-title">🌓 Dim</span>
+              <input type="range" id="dim-range" min="0" max="100" value="65" />
+              <span class="ss-val" id="dim-label">65%</span>
+            </label>
+          </div>
+        </div>
       </div>
     </header>
 
     <aside class="sidebar">
+      <div class="sidebar-head">
+        <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="Thu gọn / Mở rộng danh sách chủ đề">◀</button>
+        <span class="badge" id="active-badge">Jade Dragon</span>
+      </div>
+      <div class="sidebar-body">
       <div class="season-sync-card" id="season-sync-card">
         <div class="season-head">
           <div class="season-title" id="season-card-title">🗓️ Seasonal &amp; Holiday Sync</div>
@@ -61,6 +77,7 @@
       </div>
       <div class="side-title" id="side-title">Choose Theme (24 presets)</div>
       <div class="theme-list" id="theme-list"></div>
+      </div>
     </aside>
 
     <main class="stage">
@@ -329,7 +346,7 @@
               <div class="card-swatch" style="background: ${THEME_BG[t.id]};"></div>
               <img class="ag-card-sticker-action" src="${t.actionSticker}" alt="" />
               <div class="card-row">
-                <div style="min-width: 0;">
+                <div style="flex: 1; min-width: 0;">
                   <div class="card-quote" style="background: ${t.bubbleBg}; border: 1px solid ${t.bubbleBorder}; color: ${t.bubbleText};">${loc.previewText}</div>
                   <div class="card-name">${loc.name}${newBadge}</div>
                   <div class="card-desc" style="opacity:0.9; color:${t.accent}; font-weight:600;">🎧 ${SoundService.getMeta(t.id, lang)}</div>
@@ -463,7 +480,13 @@
         if (thinkEl) thinkEl.textContent = ui.aiThinkBtn;
         if (doneEl) doneEl.textContent = ui.aiDoneBtn;
         const dimTitle = document.getElementById('dim-title');
-        if (dimTitle) dimTitle.textContent = ui.dim;
+        if (dimTitle) dimTitle.textContent = lang === 'vi' ? '🌓 Độ tối' : '🌓 Dim';
+        const volTitle = document.getElementById('vol-title');
+        if (volTitle) volTitle.textContent = lang === 'vi' ? '🔊 Âm lượng' : '🔊 Volume';
+        const ssLbl = document.getElementById('studio-settings-label');
+        if (ssLbl) ssLbl.textContent = lang === 'vi' ? 'Cài đặt' : 'Settings';
+        const ssTitle = document.getElementById('studio-settings-title');
+        if (ssTitle) ssTitle.textContent = lang === 'vi' ? '🎛️ Cài đặt Studio & Âm thanh' : '🎛️ Studio Audio & Display';
         const sideTitle = document.getElementById('side-title');
         if (sideTitle) sideTitle.textContent = ui.sideTitle(THEMES.length);
         const searchEl = document.getElementById('side-search');
@@ -882,30 +905,69 @@
       document.getElementById('season-switch').addEventListener('change', (e) => toggleAutoSeason(e.target.checked));
       document.getElementById('season-callout').addEventListener('click', () => toggleAutoSeason());
 
-      // Collapsible Left Theme Sidebar (PC & Mobile)
+      // Collapsible Full-Height Left Theme Sidebar (PC & Mobile)
       const appShell = document.getElementById('app-shell');
       const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
-      if (appShell && sidebarToggleBtn) {
-        sidebarToggleBtn.addEventListener('click', () => {
-          const collapsed = appShell.classList.toggle('sidebar-collapsed');
-          sidebarToggleBtn.textContent = collapsed ? '☰' : '◀';
+      const sidebarReopenBtn = document.getElementById('sidebar-reopen-btn');
+      const syncSidebarCollapse = (collapsed) => {
+        if (!appShell) return;
+        appShell.classList.toggle('sidebar-collapsed', collapsed);
+        document.body.classList.toggle('studio-sidebar-collapsed', collapsed);
+        if (sidebarToggleBtn) sidebarToggleBtn.textContent = collapsed ? '☰' : '◀';
+        requestAnimationFrame(() => {
+          if (KuroWeb.SiteHeader) KuroWeb.SiteHeader.moveSlider(document.querySelector('.kl-nav-tab.active'), false);
         });
+      };
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.addEventListener('click', () => syncSidebarCollapse(!appShell.classList.contains('sidebar-collapsed')));
         sidebarToggleBtn.textContent = '◀';
+      }
+      if (sidebarReopenBtn) {
+        sidebarReopenBtn.addEventListener('click', () => syncSidebarCollapse(false));
+      }
+
+      // Studio Settings Popover (grouped Season + SFX + BGM + Volume + Dim)
+      const ssWrap = document.getElementById('studio-settings-wrap');
+      const ssBtn = document.getElementById('studio-settings-btn');
+      const ssMenu = document.getElementById('studio-settings-menu');
+      const ssDot = document.getElementById('studio-settings-dot');
+      const syncSettingsDot = () => {
+        if (ssDot) ssDot.classList.toggle('on', bgmEnabled || autoSeason);
+      };
+      if (ssWrap && ssBtn && ssMenu) {
+        const closeSS = () => {
+          ssMenu.classList.add('hidden');
+          ssBtn.classList.remove('active');
+          ssBtn.setAttribute('aria-expanded', 'false');
+        };
+        ssBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = ssMenu.classList.contains('hidden');
+          ssMenu.classList.toggle('hidden', !willOpen);
+          ssBtn.classList.toggle('active', willOpen);
+          ssBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.addEventListener('click', (e) => { if (!ssWrap.contains(e.target)) closeSS(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSS(); });
       }
 
       document.getElementById('sfx-btn').addEventListener('click', () => {
         sfxEnabled = !sfxEnabled;
         syncAudioControls();
+        syncSettingsDot();
         if (sfxEnabled) SoundService.playSample(activeId);
       });
 
       document.getElementById('bgm-btn').addEventListener('click', () => {
         bgmEnabled = !bgmEnabled;
         syncAudioControls();
+        syncSettingsDot();
       });
 
       document.getElementById('vol-range').addEventListener('input', (e) => {
         soundVol = parseInt(e.target.value, 10) || 0;
+        const vl = document.getElementById('vol-label');
+        if (vl) vl.textContent = soundVol + '%';
         syncAudioControls();
       });
 

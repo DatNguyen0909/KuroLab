@@ -32,10 +32,17 @@
     if (KuroWeb.SiteHeader) KuroWeb.SiteHeader.setActiveTab(tabId, firePulse !== false);
     if (tabId === 'product') {
       requestAnimationFrame(() => {
+        if (KuroWeb.SiteHeader) KuroWeb.SiteHeader.moveSlider(document.querySelector('.kl-nav-tab.active'), false);
         if (KuroWeb.ProductTab) KuroWeb.ProductTab.syncAllElastic(false);
       });
+      setTimeout(() => {
+        if (KuroWeb.SiteHeader) KuroWeb.SiteHeader.moveSlider(document.querySelector('.kl-nav-tab.active'), false);
+      }, 310);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        if (KuroWeb.SiteHeader) KuroWeb.SiteHeader.moveSlider(document.querySelector('.kl-nav-tab.active'), false);
+      }, 310);
     }
   }
 
