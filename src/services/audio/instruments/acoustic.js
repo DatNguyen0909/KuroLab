@@ -922,6 +922,94 @@ function createAcousticInstruments(engine) {
         o.start(t0); o.stop(t0 + 0.82);
     }
 
+    // Abyssal Predator Sub-Brass Pressure Swell (Subnautica / Hans Zimmer deep-sea dread)
+    function abyssalSwellAt(midi, dur, vol, when, brightHz) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator(), oSub = engine.ctx.createOscillator();
+        o1.type = 'sawtooth'; o2.type = 'sawtooth'; oSub.type = 'sine';
+        o1.frequency.setValueAtTime(f * 0.996, t0);
+        o2.frequency.setValueAtTime(f * 1.004, t0);
+        oSub.frequency.setValueAtTime(f * 0.5, t0);
+        const g1 = engine.ctx.createGain(), g2 = engine.ctx.createGain(), gSub = engine.ctx.createGain();
+        g1.gain.value = 0.42; g2.gain.value = 0.42; gSub.gain.value = 0.65;
+
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(140, t0);
+        lp.frequency.exponentialRampToValueAtTime(brightHz || 460, t0 + dur * 0.48);
+        lp.frequency.exponentialRampToValueAtTime(125, t0 + dur);
+        lp.Q.value = 1.8;
+
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(vol, t0 + dur * 0.40);
+        env.gain.setValueAtTime(vol * 0.88, t0 + dur * 0.68);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        o1.connect(g1); o2.connect(g2); oSub.connect(gSub);
+        g1.connect(lp); g2.connect(lp); gSub.connect(lp);
+        lp.connect(env); env.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); oSub.start(t0);
+        const stopT = t0 + dur + 0.06; o1.stop(stopT); o2.stop(stopT); oSub.stop(stopT);
+    }
+
+    // Jaws-Inspired Creeping Low Contrabass Shark Pulse
+    function sharkBassAt(midi, dur, vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'triangle'; o2.type = 'sawtooth';
+        o1.frequency.setValueAtTime(f, t0); o2.frequency.setValueAtTime(f * 1.003, t0);
+        const g2 = engine.ctx.createGain(); g2.gain.value = 0.35;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(340, t0); lp.frequency.exponentialRampToValueAtTime(145, t0 + dur);
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0); env.gain.linearRampToValueAtTime(vol, t0 + 0.045);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(env); env.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.55; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.04); o2.stop(t0 + dur + 0.04);
+    }
+
+    // Lone Submarine Sonar Ping
+    function sonarPingAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t0);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+        o.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 1.25; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 2.5);
+    }
+
+    // Underwater Rising Air-Bubble Cluster
+    function bubbleClusterAt(vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        [[72, 0, -0.35], [75, 0.10, 0.08], [79, 0.21, 0.36]].forEach(([m, dt, p]) => {
+            const f = engine.m2f(m), o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(f * 0.62, t0 + dt);
+            o.frequency.exponentialRampToValueAtTime(f * 1.30, t0 + dt + 0.065);
+            g.gain.setValueAtTime(0.0001, t0 + dt); g.gain.linearRampToValueAtTime(vol, t0 + dt + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.14);
+            o.connect(g);
+            if (engine.ctx.createStereoPanner) {
+                const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(p, t0 + dt);
+                g.connect(pan); pan.connect(engine.bgmGain);
+            } else { g.connect(engine.bgmGain); }
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0 + dt); o.stop(t0 + dt + 0.17);
+        });
+    }
+
     return {
         guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
@@ -929,6 +1017,7 @@ function createAcousticInstruments(engine) {
         spacePadAt, spacePluckAt,
         kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
         pizzAt, thereminWhisperAt, whaleSongAt,
+        abyssalSwellAt, sharkBassAt, sonarPingAt, bubbleClusterAt,
         cyberPluckAt, aiChirpAt
     };
 }

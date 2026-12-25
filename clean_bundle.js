@@ -3164,6 +3164,94 @@ function createAcousticInstruments(engine) {
         o.start(t0); o.stop(t0 + 0.82);
     }
 
+    // Abyssal Predator Sub-Brass Pressure Swell (Subnautica / Hans Zimmer deep-sea dread)
+    function abyssalSwellAt(midi, dur, vol, when, brightHz) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator(), oSub = engine.ctx.createOscillator();
+        o1.type = 'sawtooth'; o2.type = 'sawtooth'; oSub.type = 'sine';
+        o1.frequency.setValueAtTime(f * 0.996, t0);
+        o2.frequency.setValueAtTime(f * 1.004, t0);
+        oSub.frequency.setValueAtTime(f * 0.5, t0);
+        const g1 = engine.ctx.createGain(), g2 = engine.ctx.createGain(), gSub = engine.ctx.createGain();
+        g1.gain.value = 0.42; g2.gain.value = 0.42; gSub.gain.value = 0.65;
+
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(140, t0);
+        lp.frequency.exponentialRampToValueAtTime(brightHz || 460, t0 + dur * 0.48);
+        lp.frequency.exponentialRampToValueAtTime(125, t0 + dur);
+        lp.Q.value = 1.8;
+
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(vol, t0 + dur * 0.40);
+        env.gain.setValueAtTime(vol * 0.88, t0 + dur * 0.68);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        o1.connect(g1); o2.connect(g2); oSub.connect(gSub);
+        g1.connect(lp); g2.connect(lp); gSub.connect(lp);
+        lp.connect(env); env.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); oSub.start(t0);
+        const stopT = t0 + dur + 0.06; o1.stop(stopT); o2.stop(stopT); oSub.stop(stopT);
+    }
+
+    // Jaws-Inspired Creeping Low Contrabass Shark Pulse
+    function sharkBassAt(midi, dur, vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o1 = engine.ctx.createOscillator(), o2 = engine.ctx.createOscillator();
+        o1.type = 'triangle'; o2.type = 'sawtooth';
+        o1.frequency.setValueAtTime(f, t0); o2.frequency.setValueAtTime(f * 1.003, t0);
+        const g2 = engine.ctx.createGain(); g2.gain.value = 0.35;
+        const lp = engine.ctx.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(340, t0); lp.frequency.exponentialRampToValueAtTime(145, t0 + dur);
+        const env = engine.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t0); env.gain.linearRampToValueAtTime(vol, t0 + 0.045);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(env); env.connect(engine.bgmGain);
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.55; env.connect(rg); rg.connect(engine.reverbSend); }
+        o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.04); o2.stop(t0 + dur + 0.04);
+    }
+
+    // Lone Submarine Sonar Ping
+    function sonarPingAt(midi, vol, when, panVal) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime), f = engine.m2f(midi);
+        const o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t0);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+        o.connect(g);
+        if (engine.ctx.createStereoPanner) {
+            const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(panVal || 0, t0);
+            g.connect(pan); pan.connect(engine.bgmGain);
+        } else { g.connect(engine.bgmGain); }
+        if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 1.25; g.connect(rg); rg.connect(engine.reverbSend); }
+        o.start(t0); o.stop(t0 + 2.5);
+    }
+
+    // Underwater Rising Air-Bubble Cluster
+    function bubbleClusterAt(vol, when) {
+        if (!engine.ctx) return;
+        const t0 = Math.max(engine.ctx.currentTime, when || engine.ctx.currentTime);
+        [[72, 0, -0.35], [75, 0.10, 0.08], [79, 0.21, 0.36]].forEach(([m, dt, p]) => {
+            const f = engine.m2f(m), o = engine.ctx.createOscillator(), g = engine.ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(f * 0.62, t0 + dt);
+            o.frequency.exponentialRampToValueAtTime(f * 1.30, t0 + dt + 0.065);
+            g.gain.setValueAtTime(0.0001, t0 + dt); g.gain.linearRampToValueAtTime(vol, t0 + dt + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.14);
+            o.connect(g);
+            if (engine.ctx.createStereoPanner) {
+                const pan = engine.ctx.createStereoPanner(); pan.pan.setValueAtTime(p, t0 + dt);
+                g.connect(pan); pan.connect(engine.bgmGain);
+            } else { g.connect(engine.bgmGain); }
+            if (engine.reverbSend) { const rg = engine.ctx.createGain(); rg.gain.value = 0.85; g.connect(rg); rg.connect(engine.reverbSend); }
+            o.start(t0 + dt); o.stop(t0 + dt + 0.17);
+        });
+    }
+
     return {
         guzhengAt, guzhengGlissAt, guqinAt, softTangguAt, pipaAt, pipaRollAt, muyuAt, teaClinkAt,
         bambooXiaoPhrase, bambooFluteNoteAt, shinobueNoteAt,
@@ -3171,6 +3259,7 @@ function createAcousticInstruments(engine) {
         spacePadAt, spacePluckAt,
         kotoAt, musicBoxAt, suzuBellAt, shishiOdoshiAt, waterDropAt,
         pizzAt, thereminWhisperAt, whaleSongAt,
+        abyssalSwellAt, sharkBassAt, sonarPingAt, bubbleClusterAt,
         cyberPluckAt, aiChirpAt
     };
 }
@@ -4698,20 +4787,89 @@ SoundService.registerBgm('halloween-pumpkin', (a) => {
 
 
 // ---- [services/audio/bgm/ice-penguin.js] ----
-// 10. Ice Penguin: Cozy Arctic Winter Felt Piano & Crystal Music-Box
+// 10. Ice Penguin: AUDIO v2 (Batch 9) — 128-Step Cozy Arctic Snowfall, Penguin Waddle & Northern Lights (~27.5s)
+// 1. First Snowfall (0..31) -> 2. Playful Penguin Waddle Pizzicato (32..63) -> 3. Aurora Borealis Music-Box (64..95) -> 4. Igloo Hearth Return (96..127)
 SoundService.registerBgm('ice-penguin', (a) => {
-    const { pianoAt, celestaAt } = a;
+    const { pianoAt, warmPadAt, musicBoxAt, pizzAt } = a;
     return {
-        sec: 0.23, len: 32,
+        sec: 0.215, len: 128,
         tick: (s, t) => {
-            const bars = [[48, 55, 60, 64], [45, 52, 57, 60], [53, 60, 65, 69], [43, 50, 55, 59]];
-            const c = bars[Math.floor(s / 8)];
-            const pat = [0, 1, 2, 3, 2, 1, 2, 3];
-            pianoAt(c[pat[s % 8]], 0.085, t);
-            const snow = { 0: 76, 3: 79, 6: 84, 8: 81, 12: 76, 16: 77, 19: 81, 22: 79, 24: 74 };
-            if (snow[s]) {
-                pianoAt(snow[s], 0.14, t);
-                celestaAt(snow[s], 0.7, 0.045, t);
+            const bars = [
+                { r: 48, c: [48, 55, 60, 64] }, { r: 45, c: [45, 52, 57, 60] },
+                { r: 53, c: [53, 60, 65, 69] }, { r: 43, c: [43, 50, 55, 59] },
+                { r: 48, c: [48, 55, 60, 64] }, { r: 52, c: [52, 59, 64, 67] },
+                { r: 53, c: [53, 60, 65, 69] }, { r: 43, c: [50, 55, 60, 62] },
+                { r: 53, c: [53, 60, 64, 69] }, { r: 43, c: [55, 59, 62, 67] },
+                { r: 52, c: [52, 59, 62, 67] }, { r: 45, c: [45, 52, 57, 64] },
+                { r: 50, c: [50, 57, 60, 64] }, { r: 43, c: [43, 50, 55, 59] },
+                { r: 48, c: [48, 55, 60, 64] }, { r: 43, c: [43, 50, 55, 59] }
+            ];
+            const bar = Math.floor(s / 8);
+            const sub = s % 8;
+            const mov = Math.floor(s / 32);
+            const b = bars[bar];
+            const isEdge = (bar === 0 || bar >= 14);
+
+            // 1. First Snowfall (0..31)
+            if (mov === 0) {
+                const pat = [0, 1, 2, 3, 2, 1, 2, 3];
+                pianoAt(b.c[pat[sub]], isEdge ? 0.075 : 0.085, t);
+                const m1 = { 0: 76, 3: 79, 6: 84, 8: 81, 12: 76, 16: 77, 19: 81, 22: 79, 24: 74, 28: 79, 30: 76 };
+                if (m1[s]) {
+                    pianoAt(m1[s], s === 0 ? 0.125 : 0.138, t + 0.006);
+                    musicBoxAt(m1[s], 0.85, 0.048, t + 0.01, (s % 4 === 0 ? -0.22 : 0.22));
+                }
+                if (s === 28) pizzAt(55, 0.085, t, -0.15);
+                if (s === 30) pizzAt(59, 0.095, t, 0.15);
+            }
+
+            // 2. Playful Penguin Waddle (32..63)
+            if (mov === 1) {
+                if (sub === 0) { pizzAt(b.r, 0.135, t, -0.24); pianoAt(b.r, 0.085, t, null, 0.20); }
+                if (sub === 4) { pizzAt(b.r + 7, 0.115, t, 0.24); }
+                if (sub === 2 || sub === 6) {
+                    pianoAt(b.c[2], 0.075, t, null, 0.15);
+                    pizzAt(b.c[3], 0.082, t, (sub === 2 ? 0.18 : -0.18));
+                }
+                const wad = {
+                    32: 76, 34: 79, 36: 84, 38: 83, 40: 79, 42: 76, 44: 79, 46: 83,
+                    48: 81, 50: 79, 52: 77, 54: 76, 56: 74, 58: 76, 60: 79, 62: 81
+                };
+                if (wad[s]) {
+                    pianoAt(wad[s], 0.132, t, null, 0.22);
+                    musicBoxAt(wad[s] + 12, 0.72, 0.038, t + 0.01, (s % 4 === 0 ? -0.26 : 0.26));
+                }
+                if (s === 60) warmPadAt([53, 60, 64], 1.5, 0.032, t, 0.55);
+            }
+
+            // 3. Northern Lights Aurora (64..95)
+            if (mov === 2) {
+                if (sub === 0) {
+                    warmPadAt([b.c[0], b.c[2], b.c[3]], 2.1, 0.048, t, 0.55);
+                    pianoAt(b.r, 0.105, t);
+                    pizzAt(b.r, 0.075, t, -0.20);
+                }
+                if (sub === 2 || sub === 5) pianoAt(b.c[sub === 2 ? 2 : 3], 0.072, t);
+                const aur = {
+                    64: 81, 66: 84, 68: 88, 70: 84, 72: 83, 75: 79, 76: 79,
+                    80: 79, 82: 83, 84: 86, 86: 83, 88: 84, 90: 81, 92: 79, 94: 77
+                };
+                if (aur[s]) {
+                    musicBoxAt(aur[s], 1.35, 0.062, t + 0.008, (s % 4 === 0 ? -0.32 : 0.32));
+                    if (sub === 0 || sub === 4) pianoAt(aur[s] - 12, 0.095, t + 0.01);
+                }
+            }
+
+            // 4. Igloo Hearth Return (96..127)
+            if (mov === 3) {
+                const pat = [0, 1, 2, 3, 2, 1, 2, 3];
+                pianoAt(b.c[pat[sub]], isEdge ? 0.075 : 0.085, t);
+                if (bar < 14 && sub === 0) warmPadAt([b.c[0], b.c[2]], 1.8, 0.032, t, 0.5);
+                const m4 = { 96: 77, 99: 81, 102: 79, 104: 74, 108: 79, 112: 76, 115: 79, 118: 84, 120: 79, 124: 74 };
+                if (m4[s]) {
+                    pianoAt(m4[s], bar >= 14 ? 0.122 : 0.136, t + 0.006);
+                    musicBoxAt(m4[s], 0.90, bar >= 14 ? 0.042 : 0.048, t + 0.01, (s % 4 === 0 ? -0.20 : 0.20));
+                }
             }
         }
     };
@@ -5041,24 +5199,68 @@ SoundService.registerBgm('noel-snowman', (a) => {
 
 
 // ---- [services/audio/bgm/ocean-shark.js] ----
-// 8. Ocean Shark: FIXED! Deep Bioluminescent Ocean (Felt Piano + Harp + Warm Sub-Pad + Tide)
+// 8. Ocean Shark: AUDIO v2 (Batch 9) — 128-Step Deep Abyssal Predator (Subnautica x Jaws Phrygian C-Db, Abyssal Swell & Sonar, ~30.7s)
+// 1. Dark Water C-Db Pulse (0..31) -> 2. Predator Circling + Abyssal Swell (32..63) -> 3. Bottomless Trench Tritone F#dim7 (64..95) -> 4. Vanishing into Darkness (96..127)
 SoundService.registerBgm('ocean-shark', (a) => {
-    const { pianoAt, stringAt, bassAt, warmPadAt, noiseAt } = a;
+    const { pianoAt, stringAt, abyssalSwellAt, sharkBassAt, sonarPingAt, bubbleClusterAt, noiseAt } = a;
     return {
-        sec: 0.26, len: 32,
+        sec: 0.24, len: 128,
         tick: (s, t) => {
-            if (s === 0) noiseAt('lowpass', 380, 200, 0.7, 3.4, 0.032, t, null);
-            const bars = [[48, 55, 60, 63], [44, 51, 56, 60], [51, 58, 63, 67], [46, 53, 58, 62]]; // Cm9 - Abmaj7 - Ebmaj7 - Bb6
-            const c = bars[Math.floor(s / 8)];
+            const bars = [
+                { r: 36, r2: 37, c: [48, 55, 60, 61] }, { r: 37, r2: 36, c: [49, 56, 60, 63] },
+                { r: 36, r2: 37, c: [48, 55, 60, 63] }, { r: 43, r2: 37, c: [47, 55, 60, 61] },
+                { r: 36, r2: 37, c: [48, 55, 60, 61] }, { r: 37, r2: 36, c: [49, 56, 60, 63] },
+                { r: 34, r2: 37, c: [46, 53, 56, 61] }, { r: 43, r2: 37, c: [47, 55, 59, 61] },
+                { r: 41, r2: 42, c: [53, 56, 60, 67] }, { r: 37, r2: 36, c: [49, 56, 60, 63] },
+                { r: 42, r2: 43, c: [54, 57, 60, 63] }, { r: 43, r2: 37, c: [47, 55, 59, 61] },
+                { r: 36, r2: 37, c: [48, 55, 60, 61] }, { r: 37, r2: 36, c: [49, 56, 60, 63] },
+                { r: 36, r2: 37, c: [48, 55, 60, 63] }, { r: 43, r2: 37, c: [47, 55, 60, 61] }
+            ];
+            const bar = Math.floor(s / 8);
             const sub = s % 8;
-            if (sub === 0) {
-                bassAt(c[0] - 12, 2.0, 0.14, t);
-                warmPadAt([c[0], c[1], c[2]], 2.1, 0.062, t);
+            const mov = Math.floor(s / 32);
+            const b = bars[bar];
+            const isEdge = (bar === 0 || bar >= 14);
+
+            // Deep underwater pressure rumble every 4 bars
+            if (s % 32 === 0) noiseAt('lowpass', 240, 110, 0.8, 4.2, 0.036, t, null);
+
+            // Creeping Jaws-inspired C <-> Db shark pulse
+            if (sub === 0) sharkBassAt(b.r, 0.85, isEdge ? 0.140 : 0.162, t);
+            if (sub === 2 && mov !== 2) sharkBassAt(b.r2, 0.42, isEdge ? 0.105 : 0.128, t);
+            if (sub === 4 && (mov === 1 || bar === 12 || bar === 13)) sharkBassAt(b.r, 0.72, 0.148, t);
+            if (sub === 6 && mov === 1) sharkBassAt(b.r2, 0.38, 0.118, t);
+
+            // Abyssal pressure brass swell
+            if (sub === 0 && (mov === 1 || mov === 2 || bar === 12)) {
+                abyssalSwellAt(b.r + 12, 2.05, mov === 2 ? 0.118 : 0.095, t, mov === 2 ? 520 : 400);
             }
-            const wave = [0, 1, 2, 3, 2, 1, 2, 3];
-            stringAt('harp', c[wave[sub]] + 12, 0.075, t);
-            const deep = { 0: 72, 4: 74, 8: 75, 12: 72, 16: 79, 20: 77, 24: 74, 28: 70 };
-            if (deep[s]) pianoAt(deep[s], 0.15, t);
+
+            // Dark underwater harp currents
+            if (sub === 1 || sub === 5) stringAt('harp', b.c[1] + 12, 0.058, t);
+            if (sub === 3 || sub === 7) stringAt('harp', b.c[3] + 12, 0.052, t);
+
+            // Lone submarine sonar pings & rising bubbles
+            if (s === 0 || s === 48 || s === 96) sonarPingAt(79, 0.044, t, -0.35);
+            if (s === 64) sonarPingAt(85, 0.042, t, 0.35);
+            if (s === 67) sonarPingAt(84, 0.032, t, -0.25);
+            if (s === 30 || s === 62 || s === 126) bubbleClusterAt(0.036, t);
+
+            // Haunting Phrygian Piano melody
+            const p1 = { 4: 72, 6: 73, 8: 72, 12: 67, 16: 75, 20: 73, 24: 71, 28: 67 };
+            if (p1[s]) pianoAt(p1[s], 0.132, t + 0.01);
+
+            const p2 = {
+                32: [72, 60], 35: [73, 61], 36: [72, 60], 40: [75, 63], 44: [73, 61],
+                48: [77, 65], 52: [73, 61], 56: [71, 59], 60: [73, 61], 62: [72, 60]
+            };
+            if (p2[s]) { pianoAt(p2[s][1], 0.095, t); pianoAt(p2[s][0], 0.142, t + 0.012); }
+
+            const p3 = { 66: 80, 70: 79, 74: 73, 78: 72, 82: 78, 86: 75, 90: 73, 94: 71 };
+            if (p3[s]) pianoAt(p3[s], 0.136, t + 0.012);
+
+            const p4 = { 100: 72, 102: 73, 104: 72, 108: 67, 112: 75, 116: 73, 120: 71 };
+            if (p4[s]) pianoAt(p4[s], bar >= 14 ? 0.118 : 0.132, t + 0.01);
         }
     };
 });
