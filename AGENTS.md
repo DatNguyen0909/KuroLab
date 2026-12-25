@@ -8,8 +8,8 @@ Tệp này quy định các nguyên tắc bắt buộc cho mọi phiên làm vi�
 
 Bộ tài liệu là nền tảng kiến trúc và chuẩn mỹ thuật của dự án. **Không bao giờ bỏ quên cập nhật tài liệu:**
 
-1. **Tra cứu trước khi làm:** Khi bắt đầu nâng cấp linh vật, thêm chủ đề mới hoặc sửa lỗi hiển thị/âm thanh, ưu tiên đọc `docs/ARCHITECTURE.md`, `docs/UI_DESIGN_SYSTEM.md` và `docs/MASCOTS_AUDIT.md` để bám đúng chuẩn chung.
-2. **Cập nhật liên tục `docs/ROADMAP.md` & `docs/MASCOTS_AUDIT.md`:** Đánh dấu `[x]` ngay sau khi hoàn thành từng linh vật hoặc từng tính năng.
+1. **Tra cứu trước khi làm:** Khi bắt đầu nâng cấp linh vật, thêm chủ đề mới hoặc sửa lỗi hiển thị/âm thanh, ưu tiên đọc `docs/ARCHITECTURE.md`, `docs/UI_DESIGN_SYSTEM.md`, `docs/MASCOTS_AUDIT.md` và `docs/AUDIO_AUDIT.md` để bám đúng chuẩn chung.
+2. **Cập nhật liên tục `docs/ROADMAP.md`, `docs/MASCOTS_AUDIT.md` & `docs/AUDIO_AUDIT.md`:** Đánh dấu `[x]` ngay sau khi hoàn thành từng linh vật, bản nhạc hoặc tính năng.
 3. **Cập nhật `docs/ARCHITECTURE.md` & `README.md` sau mỗi thay đổi lớn:**
    - Khi thêm/đổi chủ đề, trạng thái SVG, âm thanh hoặc luồng đóng gói → cập nhật đồng bộ vào `docs/ARCHITECTURE.md` và bảng showcase song ngữ Anh–Việt trong `README.md`.
 
@@ -45,6 +45,9 @@ Bộ tài liệu là nền tảng kiến trúc và chuẩn mỹ thuật của d�
     - Bắt buộc thiết kế **kịch bản 3 nhịp** có đường cong quỹ đạo, độ nảy/vỗ cánh, điểm dừng tương tác đặc trưng của nhân vật và nhịp thở môi trường (mây, đèn lồng, khói, ánh sáng).
     - Không để nhân vật bị cắt cụt đột ngột ở biên `clipPath` (`y=0..72` hoặc `0..95`); mọi điểm xuất hiện/biến mất phải có fade mượt.
 - **Cổng kiểm duyệt trực quan trước khi bàn giao:** Mọi thay đổi SVG phải được kiểm tra XML hợp lệ, không bị vỡ `viewBox` (`120×120` cho 5 trạng thái chính, `260×95` cho `action.svg`), không lỗi `transform-origin` gây lệch tâm xoay, và kiểm tra hiển thị trực tiếp qua trình duyệt / `index.html`.
+- **Chuẩn Âm thanh BGM v2 (chi tiết tại `docs/AUDIO_AUDIT.md`):**
+  - Bản `black-cat` (144 bước, *Ebb & Flow*, 2 ô lắng đọng khép vòng không giật) là **Pilot #1** cho chất lượng chuyển đoạn & vòng lặp, nhưng **KHÔNG sao chép logic hòa âm/cấu trúc của Mèo Than sang các thể loại khác** — mỗi chủ đề phải giữ đúng bản sắc style riêng (Lo-Fi, Jazz, 8-Bit, Dân ca, Waltz, Sci-Fi, v.v.).
+  - Triển khai theo **từng đợt nhỏ 2–3 chủ đề/lượt**, dựng bản nghe thử tương tác duyệt trực tiếp trước khi gộp vào `src/services/soundService.js`.
 - **Git Commit:** Viết commit message bằng **tiếng Việt**, phân loại rõ ràng (`feat:`, `fix:`, `style:`, `refactor:`, `docs:`, `chore:`).
 
 ---

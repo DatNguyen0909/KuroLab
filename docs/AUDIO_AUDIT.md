@@ -1,0 +1,48 @@
+# Bảng Audit & Quy chuẩn Nâng cấp Âm thanh BGM v2 — KuroLab
+
+Tài liệu quy định chuẩn phối khí **Audio v2** (Web Audio API `0 KB MP3` trong `src/services/soundService.js`) và theo dõi tiến độ nâng cấp 24 bản nhạc nền theo từng đợt nhỏ.
+
+---
+
+## 1. Quy chuẩn Bắt buộc khi Nâng cấp BGM v2
+
+1. **Mỗi chủ đề theo đúng bản sắc thể loại (KHÔNG sao chép logic Mèo Than sang style khác):**
+   - Bản Pilot **`black-cat` (*Dạ Khúc Đêm Mưa*)** là mẫu chuẩn cho chất lượng chuyển đoạn & vòng lặp của dòng **Piano Nocturne / Ambient**, **không phải khuôn mẫu chung để copy sang các style khác**.
+   - Nhạc **Lo-Fi** cần groove mềm & biến tấu drum/chord; **Jazz Lounge** cần swing 12/8 & walking bass; **8-Bit** cần giai điệu chiptune A–B–C vui tươi; **Dân ca / Đông Á** cần thang âm ngũ cung & luyến láy Sáo/Đàn Tranh; **Waltz** giữ nhịp 3/4 dập dìu; **Electro/Sci-Fi** dùng filter/arpeggio không gian.
+2. **Nguyên lý nhạc nền lặp khi code (Endless Coding BGM):**
+   - **Không ép cao trào máy móc** (tránh nhồi trống dồn, tăng âm lượng đột ngột hay riser kiểu EDM gây mệt tai).
+   - **Tạo khoảng thở (*Textural Thinning*) & biến hóa lớp nhạc cụ:** Rút mỏng nhạc nền đúng lúc rồi mở rộng không gian/quãng âm sẽ tạo chiều sâu tự nhiên hơn là đánh to.
+   - **Vòng lặp vô tận không giật:** Ô cuối và ô đầu phải khớp năng lượng, tốc độ rải và màu hòa âm (có thể chèn đoạn lắng 1–2 ô ở cuối để hạ nhiệt mượt trước khi quay về Ô 1).
+3. **Quy trình triển khai từng đợt nhỏ (2–3 chủ đề / lượt):**
+   - Mỗi đợt chỉ làm **2–3 chủ đề**, **bắt buộc dựng bản nghe thử tương tác** để người dùng duyệt trực tiếp từng mối nối & vòng lặp trước khi gộp vào `src/services/soundService.js` và build `clean_bundle.js`.
+
+---
+
+## 2. Tiến độ Nâng cấp 24 Bản Nhạc BGM v2
+
+| # | `themeId` | Tên bài nhạc | Nhóm Style | Hiện tại | Trạng thái v2 | Ghi chú thiết kế |
+|:-:|:---|:---|:---|:---:|:---:|:---|
+| 1 | `black-cat` | Dạ Khúc Đêm Mưa | Nocturne / Piano Mưa | 144 bước (4/4 · 41s) | ✅ **Pilot #1** | 5 phần *Ebb & Flow* (Tĩnh lặng → Ấm áp → Khoảng thở → Nở rộ êm → 2 ô Lắng đọng), mở Ô 1 mềm không giật |
+| 2 | `saigon-coffee` | Bèo Dạt Mây Trôi ★ | Dân ca Việt Nam (Ngũ cung) | 128 bước (4/4 · 35.8s) | ✅ **Đợt 4** | 100% Acoustic không synth: Đàn Tranh vật lý (`guzhengAt` dây F2–D3 thanh thoát + vuốt khoảng nghỉ) & Sáo Trúc Quan Họ (`bambooFluteNoteAt` chuẩn phách) |
+| 3 | `code-cat` | Lo-Fi Đêm Khuya | Lo-Fi Hip-Hop Study | 128 bước (4/4 · 28.2s) | ✅ **Đợt 1** | 4 phần Micro-Swing: Vinyl & Jazz Intro → Boom-Bap Groove → Neo-Soul Guitar Solo → Drum-Drop Breathe khép vòng êm |
+| 4 | `matcha-panda` | Trà Chiều Rừng Trúc | Lo-Fi Tea-House | 32 bước (4/4) | ⏳ Chờ đợt | Piano + Guitar ấm, nhịp thư thái quán trà chiều |
+| 5 | `onsen-capybara` | Suối Nóng Yuzu | Zen / Koto Ambient | 32 bước (4/4) | ⏳ Chờ đợt | Koto ngũ cung Nhật, khoảng lặng hơi nước tĩnh tại |
+| 6 | `wise-owl` | Đêm Thư Viện Cổ | Acoustic Fingerstyle | 32 bước (4/4) | ⏳ Chờ đợt | Guitar dây nylon rải cổ điển + Piano trầm lắng |
+| 7 | `sakura-bunny` | Gió Hoa Anh Đào | Spring Piano Ballad | 32 bước (4/4) | ⏳ Chờ đợt | Piano phong cách Yiruma nhẹ nhàng, câu A–B–A' bay bổng |
+| 8 | `ice-penguin` | Tuyết Rơi Bắc Cực | Winter Music-Box | 32 bước (4/4) | ⏳ Chờ đợt | Piano & Celesta trong trẻo như tuyết rơi |
+| 9 | `noel-snowman` | Đêm Noel Ấm Áp | Fireside Ballad | 32 bước (4/4) | ⏳ Chờ đợt | Hợp âm ấm áp bên lò sưởi, chuông Celesta dịu |
+| 10 | `valentine-cupid` | Bản Tình Ca Ngọt | Romantic Acoustic | 32 bước (4/4) | ⏳ Chờ đợt | Guitar fingerstyle lãng mạn + Jazz Piano ballad |
+| 11 | `summer-corgi` | Nắng Gió Biển Hè | Acoustic Beach / Ukulele | 128 bước (4/4 · 27.5s) | ✅ **Đợt 3** | Quạt chả Ukulele lên-xuống + sóng biển rì rào + Shaker cát + Guitar nắng + Marimba gỗ nhiệt đới (`marimbaAt`) ở phần hoàng hôn |
+| 12 | `jade-dragon` | Ngọc Long Du Vân | Đông Á / Cổ Tranh & Tiêu | 128 bước (4/4 · 34.6s) | ✅ **Đợt 2** | 100% Acoustic không synth: Đàn Tranh vật lý (`guzhengAt` móng gảy + vuốt dây *Gua Zou* + nhấn dây *An Yin*) & Sáo Tre trầm ấm (`bambooXiaoPhrase` hơi trúc) |
+| 13 | `fox-chibi` | Hoàng Hôn Đền Inari | Anime / Ghibli Twilight | 32 bước (4/4) | ⏳ Chờ đợt | Koto + Ocarina hoàng hôn giàu chất tự sự |
+| 14 | `tet-lion` | Khúc Xuân Rộn Ràng | Lễ hội Đông Á | 32 bước (4/4) | ⏳ Chờ đợt | Đàn Tranh + Sáo tươi vui, nhịp lễ hội nhưng vẫn êm khi loop |
+| 15 | `midautumn-carp` | Đêm Hội Trăng Rằm | Đêm trăng Đông Á | 32 bước (4/4) | ⏳ Chờ đợt | Guitar + Đàn Tranh đầm sen ánh trăng |
+| 16 | `fire-phoenix` | Phượng Hoàng Niết Bàn | Cinematic / Epic Soft | 32 bước (4/4) | ⏳ Chờ đợt | Harp + Piano + Pad hùng tráng nhưng mượt, không gắt |
+| 17 | `ocean-shark` | Sóng Biển Sâu | Deep Ocean Ambient | 32 bước (4/4) | ⏳ Chờ đợt | Harp + Piano + Sub-Pad sâu thẳm theo nhịp thủy triều |
+| 18 | `gangster-pawn` | Jazz Đêm Noir | Late-Night Jazz (12/8) | 96 bước (12/8 · 23.0s) | ✅ **Đợt 2** | Tam tấu Contrabass gỗ + Chổi sắt + Vibraphone rung motor giữ groove; Saxophone lưỡi gà `WaveShaper` lên sân điểm nhấn Phần 2 & 3 (kiểu TFT 10) |
+| 19 | `moon-witch` | Vũ Điệu Ánh Trăng | Fantasy Waltz (3/4) | 96 bước (3/4 · 23.0s) | ✅ **Đợt 1** | 4 chương Waltz 3/4: Hộp nhạc Celesta → Mở sáng Sol Trưởng + Piano → Sáo Ocarina sao băng → Harp rút Bass nối êm về `Em9` |
+| 20 | `cloud-whale` | Biển Mây Hoàng Hôn | Ghibli Sky Waltz (3/4) | 24 bước (3/4) | ⏳ Chờ đợt | Waltz 3/4 bay bổng trên biển mây |
+| 21 | `halloween-pumpkin` | Đêm Trăng Máu | Mysterious Waltz (3/4) | 24 bước (3/4) | ⏳ Chờ đợt | Waltz 3/4 huyền bí kiểu Coraline, hộp nhạc cổ |
+| 22 | `space-astronaut` | Tinh Vân Mơ Màng | Cosmic Sci-Fi Ambient | 128 bước (4/4 · 28.2s) | ✅ **Đợt 4** | Analog Space Pad mở lọc sáng dần (`spacePadAt`) + Deep Sub-Orbit + Chuông sao stereo 2 quãng tám (`spacePluckAt`) khép vòng vô tận |
+| 23 | `ai-robot` | Nhịp Đập Neon | Clean Futuristic Electro | 32 bước (4/4) | ⏳ Chờ đợt | Synth pluck sạch, groove điện tử tối giản có khoảng nghỉ |
+| 24 | `pixel-knight` | Hành Trình 8-Bit | Retro NES Chiptune | 128 bước (4/4 · 18.6s) | ✅ **Đợt 3** | 1 mạch 16 ô liên hoàn `A1 (Hỏi) → A2 (Đáp) → B (Mở rộng) → A3 (Hồi quy)` giữ nguyên nhịp nền Nintendo xuyên suốt, kết D5→C5 mượt |

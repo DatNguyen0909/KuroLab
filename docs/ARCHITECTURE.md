@@ -15,7 +15,7 @@ Mã nguồn giao diện và logic được tách thành 4 tầng rõ ràng và g
 2. **`src/services/` (Services):**
    - `storageService.js`: Đồng bộ cấu hình người dùng giữa `localStorage` và tệp `storage.json` của Electron trên ổ đĩa.
    - `environmentService.js`: Nhận diện Dark/Light mode của Antigravity, lọc bỏ portal/tooltip để tránh gắn nhầm sticker, và reset vòng lặp SVG khi cần.
-   - `soundService.js`: Bộ tổng hợp Web Audio API (`0 KB MP3`) tái tạo nhạc cụ thực tế (Piano, Guitar, Đàn Tranh, Đàn Hạc, Sáo, Chiptune...) cho 24 bộ tiếng gõ phím, nhạc nền Studio BGM và chuông báo AI hoàn thành.
+   - `soundService.js`: Bộ tổng hợp Web Audio API (`0 KB MP3`) tái tạo nhạc cụ thực tế (Piano, Guitar, Đàn Tranh, Đàn Hạc, Sáo, Chiptune...) cho 24 bộ tiếng gõ phím, nhạc nền Studio BGM (đang nâng cấp lên chuẩn **Audio v2** theo `docs/AUDIO_AUDIT.md` — đa phong cách, vòng lặp vô tận không giật) và chuông báo AI hoàn thành.
 3. **`src/viewmodels/` (ViewModel):**
    - `themeViewModel.js`: Quản lý trạng thái chủ đề đang chọn, ngôn ngữ EN/VI, chế độ Auto-Season, độ tối nền, trạng thái gõ phím (`typing` / `typing-fast` / `pause`), trạng thái AI (`thinking` / `done`) và tương tác xoa đầu (`pet`).
 4. **`src/views/` (View & Styles):**
