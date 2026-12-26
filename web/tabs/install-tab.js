@@ -48,15 +48,7 @@
           </div>
           <div class="kl-spec-item">
             <div class="kl-spec-head" style="color:#38bdf8;" data-i18n="spec2H">⚡ Hiệu năng &amp; Dung lượng</div>
-            <div class="kl-spec-body" data-i18n="spec2B">Tổng gói ~2.2 MB · Âm thanh Web Audio API thuần thuật toán (<b>0 KB MP3</b>, &lt;1% CPU, không ngốn RAM).</div>
-          </div>
-          <div class="kl-spec-item">
-            <div class="kl-spec-head" style="color:#34d399;" data-i18n="spec3H">🛡️ An toàn &amp; Sao lưu tự động</div>
-            <div class="kl-spec-body" data-i18n="spec3B">Tự động tạo bản sao lưu <code>app.asar.bak</code> trước khi đóng gói. Chạy <code>uninstall.bat</code> để về nguyên bản 100%.</div>
-          </div>
-          <div class="kl-spec-item">
-            <div class="kl-spec-head" style="color:#c084fc;" data-i18n="spec4H">🎛️ Tùy biến trong Settings</div>
-            <div class="kl-spec-body" data-i18n="spec4B">24 chủ đề · 144 SVG · Auto-Season 9 mùa · Dark/Light · Độ mờ nền (Dim) · Sidebar kính mờ · Trộn 4 âm thiên nhiên.</div>
+            <div class="kl-spec-body" data-i18n="spec2B">Bộ cài chỉ ~520 KB · Âm thanh Web Audio API thuần thuật toán (<b>0 KB MP3</b>, &lt;1% CPU, 0% RAM chạy ngầm).</div>
           </div>
         </div>
       </div>

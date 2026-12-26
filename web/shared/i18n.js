@@ -173,10 +173,6 @@ const SITE_I18N = {
     spec1B: 'Windows 10 / 11 (64-bit) · Đã cài đặt <b>Google Antigravity Desktop</b>.',
     spec2H: '⚡ Hiệu năng & Dung lượng',
     spec2B: 'Bộ cài chỉ ~520 KB · Âm thanh Web Audio API thuần thuật toán (<b>0 KB MP3</b>, &lt;1% CPU, 0% RAM chạy ngầm).',
-    spec3H: '🛡️ Auto-Guard & Sao lưu an toàn',
-    spec3B: 'Tự giữ <b>Custom theme</b> sau mỗi lần Antigravity cập nhật và tự tạo <code>app.asar.bak</code>. Gỡ sạch 1-Click ngay trong Setup.',
-    spec4H: '🎛️ Tùy biến trong Settings',
-    spec4B: '24 chủ đề · 144 SVG · Auto-Season 9 mùa · Dark/Light · Độ mờ nền (Dim) · Sidebar kính mờ · Trộn 4 âm thiên nhiên.',
     donCardTitle: '💙 Mời tác giả một ly cà phê phin!',
     donCardDesc: 'KuroLab là dự án tâm huyết hoàn toàn miễn phí. Nếu những chú linh vật và giai điệu này giúp bạn làm việc vui hơn mỗi ngày, bạn có thể ủng hộ để mình tiếp tục ra thêm nhiều chủ đề mới!'
   },
@@ -234,10 +230,6 @@ const SITE_I18N = {
     spec1B: 'Windows 10 / 11 (64-bit) · <b>Google Antigravity Desktop</b> installed.',
     spec2H: '⚡ Performance & Footprint',
     spec2B: '~520 KB single installer · Pure procedural Web Audio API (<b>0 KB MP3</b>, &lt;1% CPU, 0% background RAM).',
-    spec3H: '🛡️ Auto-Guard & Safe Backup',
-    spec3B: 'Auto-preserves <b>Custom theme</b> after Antigravity updates and backs up <code>app.asar.bak</code>. 1-Click full restore inside Setup.',
-    spec4H: '🎛️ Built-in Settings Controls',
-    spec4B: '24 themes · 144 SVGs · 9-Season Auto-Sync · Dark/Light · Backdrop Dim · Glass Sidebar · 4-Layer Ambient Mixer.',
     donCardTitle: '💙 Buy the creator a Vietnamese iced coffee!',
     donCardDesc: 'KuroLab is a free passion project. If these little companions and melodies brighten your coding days, your support helps fuel more new themes!'
   }
