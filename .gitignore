@@ -11,3 +11,6 @@ installer/.build_tmp/
 Thumbs.db
 .vscode/
 node_modules/
+
+# Raw local promo video sources & renders (only web-optimized MP4 in assets/showcase/ is tracked)
+promo/

@@ -21,8 +21,23 @@
         </div>
       </div>
 
-      <!-- Real Before / After Swipe Comparison Panel -->
-      ${compareHtml}
+      <!-- Hero Quick-Intro Promo Video (30s) -->
+      <div class="kl-promo-section">
+        <div class="kl-compare-head">
+          <span class="kl-chip-gold" data-i18n="promoBadge">🎬 Video giới thiệu nhanh · 30s</span>
+          <span class="kl-compare-hint" data-i18n="promoHint">🔊 Bấm phát &amp; bật loa để xem trải nghiệm đầy đủ</span>
+        </div>
+        <div class="kl-promo-video-wrap">
+          <video
+            class="kl-promo-video"
+            src="./assets/showcase/kuro-promo-web.mp4"
+            poster="./assets/showcase/after-kurolab.jpg"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+      </div>
 
       <!-- Zig-Zag Block 1: Native Settings Add-in -->
       <div class="kl-zigzag">
@@ -87,26 +102,31 @@
         </div>
       </div>
 
-      <!-- Zig-Zag Block 3: 24 Handcrafted Mascot & Theme Presets -->
-      <div class="kl-zigzag">
-        <div class="kl-col-5">
-          <div class="kl-eyebrow purple" data-i18n="zz3Tag">Bộ sưu tập 24 Chủ đề &amp; Linh vật</div>
-          <h2 data-i18n="zz3Title">Tùy chọn 24 phong cách riêng biệt — mỗi ngày một cảm hứng mới</h2>
-          <p data-i18n="zz3P1">
-            Từ <b>Cà Phê Sài Gòn</b>, <b>Mèo Than Lo-Fi</b>, <b>Thanh Long Ngọc Bích</b> đến <b>Phi Hành Gia</b>, <b>Hồ Ly Chibi</b> hay <b>Capybara Onsen</b> — mỗi chủ đề đều đi kèm bảng màu, khung bong bóng chat, 6 trạng thái SVG sống động và bản nhạc nền riêng.
-          </p>
-          <p data-i18n="zz3P2">
-            Hỗ trợ thêm chế độ <b>Tự động theo mùa (Auto-Season)</b> tự đổi giao diện theo 9 dịp lễ trong năm (Tết, Valentine, Hạ, Trung Thu, Halloween, Noel...).
-          </p>
-          <div style="padding-top:6px;">
-            <button type="button" class="kl-btn-ghost" data-go-tab="product" data-i18n="zz3Cta">🎮 Dùng thử ngay cả 24 chủ đề →</button>
+      <!-- Zig-Zag Block 3 + Real Before / After Swipe Comparison (Grouped with Theme Showcase) -->
+      <div class="kl-theme-showcase-group">
+        <div class="kl-zigzag">
+          <div class="kl-col-5">
+            <div class="kl-eyebrow purple" data-i18n="zz3Tag">Bộ sưu tập 24 Chủ đề &amp; Linh vật</div>
+            <h2 data-i18n="zz3Title">Tùy chọn 24 phong cách riêng biệt — mỗi ngày một cảm hứng mới</h2>
+            <p data-i18n="zz3P1">
+              Từ <b>Cà Phê Sài Gòn</b>, <b>Mèo Than Lo-Fi</b>, <b>Thanh Long Ngọc Bích</b> đến <b>Phi Hành Gia</b>, <b>Hồ Ly Chibi</b> hay <b>Capybara Onsen</b> — mỗi chủ đề đều đi kèm bảng màu, khung bong bóng chat, 6 trạng thái SVG sống động và bản nhạc nền riêng.
+            </p>
+            <p data-i18n="zz3P2">
+              Hỗ trợ thêm chế độ <b>Tự động theo mùa (Auto-Season)</b> tự đổi giao diện theo 9 dịp lễ trong năm (Tết, Valentine, Hạ, Trung Thu, Halloween, Noel...).
+            </p>
+            <div style="padding-top:6px;">
+              <button type="button" class="kl-btn-ghost" data-go-tab="product" data-i18n="zz3Cta">🎮 Dùng thử ngay cả 24 chủ đề →</button>
+            </div>
+          </div>
+          <div class="kl-col-7">
+            <div class="kl-media-card">
+              <img src="./assets/showcase/themes-24-presets.jpg" alt="24 KuroLab Chat Bubbles and Mascot Theme Presets" />
+            </div>
           </div>
         </div>
-        <div class="kl-col-7">
-          <div class="kl-media-card">
-            <img src="./assets/showcase/themes-24-presets.jpg" alt="24 KuroLab Chat Bubbles and Mascot Theme Presets" />
-          </div>
-        </div>
+
+        <!-- Real Before / After Swipe Comparison Panel -->
+        ${compareHtml}
       </div>
     </div>
   </section>`;
