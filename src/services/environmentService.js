@@ -3,6 +3,7 @@
 // ========================================================
 
 const EnvironmentService = (function () {
+    const EMPTY_SVG_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=';
     const svgRawCache = {};
     let hoverTick = 0;
 
@@ -36,16 +37,39 @@ const EnvironmentService = (function () {
     function restartActionSticker(img) {
         if (!img) return;
         try {
-            const dataUri = img.dataset.agSrc || img.getAttribute('src') || '';
-            if (dataUri.indexOf('data:image/svg+xml;base64,') !== 0) return;
-            img.dataset.agSrc = dataUri;
-            let raw = svgRawCache[dataUri];
-            if (!raw) {
-                raw = atob(dataUri.split(',')[1]);
-                svgRawCache[dataUri] = raw;
+            if (img._agStopTimer) {
+                clearTimeout(img._agStopTimer);
+                img._agStopTimer = null;
             }
-            hoverTick = (hoverTick % 16) + 1;
-            img.src = 'data:image/svg+xml;base64,' + btoa(raw + ' '.repeat(hoverTick));
+            const dataUri = img.dataset.agSrc || img.getAttribute('src') || '';
+            if (!dataUri || dataUri === EMPTY_SVG_URI) return;
+            img.dataset.agSrc = dataUri;
+            if (dataUri.indexOf('data:image/svg+xml;base64,') === 0) {
+                let raw = svgRawCache[dataUri];
+                if (!raw) {
+                    raw = atob(dataUri.split(',')[1]);
+                    svgRawCache[dataUri] = raw;
+                }
+                hoverTick += 1;
+                img.src = 'data:image/svg+xml;base64,' + btoa(raw + '<!--t=' + hoverTick + '-->');
+            } else {
+                hoverTick += 1;
+                const cleanUrl = dataUri.split('?')[0];
+                img.src = cleanUrl + '?t=' + hoverTick;
+            }
+        } catch (e) {}
+    }
+
+    function stopActionSticker(img) {
+        if (!img) return;
+        try {
+            if (img._agStopTimer) clearTimeout(img._agStopTimer);
+            img._agStopTimer = setTimeout(() => {
+                img._agStopTimer = null;
+                if (img.src !== EMPTY_SVG_URI) {
+                    img.src = EMPTY_SVG_URI;
+                }
+            }, 210);
         } catch (e) {}
     }
 
@@ -76,9 +100,11 @@ const EnvironmentService = (function () {
     }
 
     return {
+        EMPTY_SVG_URI,
         detectLightMode,
         isFloatingOrOverlay,
         restartActionSticker,
+        stopActionSticker,
         detectAiWorking
     };
 })();

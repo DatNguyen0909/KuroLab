@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =========================================================================
+         KuroLab Centralized Shared UI Styles
+         Organized by category: Themes / Controls / Layout
+         ========================================================================= -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Resources/Themes/DarkTheme.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Resources/Styles/Controls/ButtonStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Resources/Styles/Controls/TextBoxStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Resources/Styles/Layout/ScrollBarStyles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

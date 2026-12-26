@@ -12,8 +12,8 @@ namespace KuroLabSetup.ViewModels
     public sealed class MainViewModel : INotifyPropertyChanged
     {
         private readonly InstallerService service = new InstallerService();
+        private readonly LocalizationService loc = LocalizationService.Instance;
 
-        private bool isVi = true;
         private bool isBusy = false;
         private int currentStep = 0; // 0: Config/Location, 1: EULA, 2: Installing, 3: Done
         private string installLocation;
@@ -40,8 +40,9 @@ namespace KuroLabSetup.ViewModels
         public MainViewModel()
         {
             installLocation = service.DefaultAgDir;
+            loc.LanguageChanged += (s, e) => NotifyAll();
 
-            ToggleLanguageCommand = new RelayCommand(() => { IsVi = !IsVi; });
+            ToggleLanguageCommand = new RelayCommand(() => { loc.ToggleLanguage(); });
             BrowseFolderCommand = new RelayCommand(BrowseFolder, () => !IsBusy);
             GoToEulaCommand = new RelayCommand(() => { CurrentStep = 1; }, () => env.AntigravityFound && !IsBusy);
             BackToConfigCommand = new RelayCommand(() => { CurrentStep = 0; }, () => !IsBusy);
@@ -52,8 +53,8 @@ namespace KuroLabSetup.ViewModels
 
         public bool IsVi
         {
-            get { return isVi; }
-            set { if (SetField(ref isVi, value)) NotifyAll(); }
+            get { return loc.IsVietnamese; }
+            set { loc.SetLanguage(value ? LocalizationService.VietnameseCode : LocalizationService.EnglishCode); }
         }
 
         public bool IsBusy
@@ -160,8 +161,8 @@ namespace KuroLabSetup.ViewModels
             private set { SetField(ref logText, value); }
         }
 
-        // Localized Labels
-        public string LangCode { get { return isVi ? "VI" : "EN"; } }
+        // Localized Labels (backed by Components/Languages/vi.json & en.json)
+        public string LangCode { get { return loc.GetString("LangCode"); } }
 
         public string StepTitle
         {
@@ -169,75 +170,43 @@ namespace KuroLabSetup.ViewModels
             {
                 switch (currentStep)
                 {
-                    case 0: return isVi ? "Cấu hình cài đặt" : "Start Configuration";
-                    case 1: return isVi ? "Điều khoản sử dụng" : "End User License Agreement";
-                    case 2: return isVi ? "Đang cài đặt KuroLab..." : "Installing KuroLab...";
+                    case 0: return loc.GetString("Step_ConfigTitle");
+                    case 1: return loc.GetString("Step_EulaTitle");
+                    case 2: return loc.GetString("Step_InstallingTitle");
                     default: return lastActionFailed
-                        ? (isVi ? "Có lỗi xảy ra" : "Operation Failed")
-                        : (isVi ? "Cài đặt hoàn tất!" : "Installation Complete!");
+                        ? loc.GetString("Step_DoneFailedTitle")
+                        : loc.GetString("Step_DoneSuccessTitle");
                 }
             }
         }
 
-        public string VersionLabel { get { return isVi ? "Phiên bản:" : "Version:"; } }
+        public string VersionLabel { get { return loc.GetString("Label_Version"); } }
         public string VersionValue { get { return "KuroLab v1.0"; } }
-        public string LocationLabel { get { return isVi ? "Thư mục cài đặt Antigravity:" : "Antigravity Location:"; } }
-        public string BrowseLabel { get { return isVi ? "Chọn..." : "Browse"; } }
-        public string OptGuardTitle { get { return isVi ? "Tự động giữ Custom Theme khi Antigravity cập nhật" : "Auto-preserve Custom Theme after Antigravity updates"; } }
-        public string OptGuardSub { get { return isVi ? "Smart Launcher + Auto-Guard nhẹ · 0% RAM chạy ngầm" : "Lightweight Smart Launcher + Auto-Guard · 0% background RAM"; } }
-        public string OptLaunchTitle { get { return isVi ? "Tự động mở lại Antigravity sau khi hoàn tất" : "Relaunch Antigravity automatically when finished"; } }
+        public string LocationLabel { get { return loc.GetString("Label_Location"); } }
+        public string BrowseLabel { get { return loc.GetString("Btn_Browse"); } }
+        public string OptGuardTitle { get { return loc.GetString("Opt_GuardTitle"); } }
+        public string OptGuardSub { get { return loc.GetString("Opt_GuardSub"); } }
+        public string OptLaunchTitle { get { return loc.GetString("Opt_LaunchTitle"); } }
 
-        public string EulaHint { get { return isVi ? "Vui lòng đọc kỹ điều khoản bên dưới, sau đó bấm \"Đồng ý & Cài đặt\"." : "Please read the agreement below, then click \"Agree and Install\"."; } }
-        public string EulaFullText
-        {
-            get
-            {
-                return isVi
-                    ? "THỎA THUẬN SỬ DỤNG & QUYỀN CÀI ĐẶT KUROLAB (MIT LICENSE)\n" +
-                      "============================================================\n\n" +
-                      "1. PHẠM VI TÍCH HỢP\n" +
-                      "KuroLab v1.0 là bộ giao diện Chibi & âm thanh Web Audio (0 KB MP3) dành cho Google Antigravity Desktop. " +
-                      "Trình cài đặt sẽ tích hợp mục 'Custom theme' trực tiếp vào bảng Settings gốc của Antigravity tại thư mục bạn đã xác nhận.\n\n" +
-                      "2. SAO LƯU & KHÔI PHỤC AN TOÀN\n" +
-                      "Trước khi áp dụng bất kỳ thay đổi nào lên tệp resources\\app.asar, trình cài đặt luôn tự động sao lưu tệp gốc sang resources\\app.asar.bak. " +
-                      "Bạn có thể bấm 'Khôi phục gốc' bất cứ lúc nào để đưa Antigravity trở về nguyên bản 100%.\n\n" +
-                      "3. THƯ MỤC LÕI & AUTO-GUARD\n" +
-                      "Các tệp lõi của KuroLab được lưu gọn trong %LOCALAPPDATA%\\KuroLab. " +
-                      "Nếu bạn bật Auto-Guard, trình cài đặt tạo một tác vụ nhẹ kiểm tra bản cập nhật Antigravity khi mở ứng dụng hoặc đăng nhập Windows (0% RAM chạy ngầm).\n\n" +
-                      "4. QUYỀN RIÊNG TƯ & BẢN QUYỀN (MIT)\n" +
-                      "KuroLab hoàn toàn miễn phí, mã nguồn mở theo giấy phép MIT, không thu thập dữ liệu cá nhân, không gửi telemetry và không chạy dịch vụ ngầm."
-                    : "KUROLAB END USER LICENSE AGREEMENT (MIT LICENSE)\n" +
-                      "============================================================\n\n" +
-                      "1. INTEGRATION SCOPE\n" +
-                      "KuroLab v1.0 is a Chibi theme & procedural Web Audio (0 KB MP3) companion suite for Google Antigravity Desktop. " +
-                      "This installer adds the 'Custom theme' panel inside Antigravity's native Settings at the location you confirmed.\n\n" +
-                      "2. SAFE BACKUP & FULL RESTORE\n" +
-                      "Before modifying resources\\app.asar, the installer automatically creates an untouched backup at resources\\app.asar.bak. " +
-                      "You can click 'Restore Original' anytime to revert Antigravity 100% back to its native state.\n\n" +
-                      "3. CORE STORAGE & AUTO-GUARD\n" +
-                      "Core assets are stored cleanly in %LOCALAPPDATA%\\KuroLab. " +
-                      "If Auto-Guard is enabled, a lightweight launcher & logon check automatically re-applies Custom Theme after Antigravity updates (0% background RAM).\n\n" +
-                      "4. PRIVACY & OPEN-SOURCE LICENSE (MIT)\n" +
-                      "KuroLab is free and open-source under the MIT License. It collects zero telemetry, makes zero hidden network calls, and runs no background daemon.";
-            }
-        }
+        public string EulaHint { get { return loc.GetString("Eula_Hint"); } }
+        public string EulaFullText { get { return loc.GetString("Eula_FullText"); } }
 
-        public string RestoreLabel { get { return isVi ? "Khôi phục gốc" : "Restore Original"; } }
-        public string CancelLabel { get { return isVi ? "Hủy" : "Cancel"; } }
-        public string ContinueLabel { get { return isVi ? "Tiếp tục" : "Continue"; } }
-        public string BackLabel { get { return isVi ? "Quay lại" : "Back"; } }
-        public string DisagreeLabel { get { return isVi ? "Từ chối" : "Disagree"; } }
-        public string AgreeInstallLabel { get { return isVi ? "Đồng ý & Cài đặt" : "Agree and Install"; } }
-        public string FinishLabel { get { return isVi ? "Hoàn tất" : "Finish"; } }
+        public string RestoreLabel { get { return loc.GetString("Btn_Restore"); } }
+        public string CancelLabel { get { return loc.GetString("Btn_Cancel"); } }
+        public string ContinueLabel { get { return loc.GetString("Btn_Continue"); } }
+        public string BackLabel { get { return loc.GetString("Btn_Back"); } }
+        public string DisagreeLabel { get { return loc.GetString("Btn_Disagree"); } }
+        public string AgreeInstallLabel { get { return loc.GetString("Btn_AgreeInstall"); } }
+        public string FinishLabel { get { return loc.GetString("Btn_Finish"); } }
 
         public string AgBadgeText
         {
             get
             {
-                if (!env.AntigravityFound) return isVi ? "Không tìm thấy Antigravity.exe tại thư mục này" : "Antigravity.exe not found in this folder";
+                if (!env.AntigravityFound) return loc.GetString("Badge_NotFound");
                 string ver = string.IsNullOrEmpty(env.AntigravityVersion) ? "" : " v" + env.AntigravityVersion;
-                string kl = env.KuroLabInstalled ? (isVi ? " · KuroLab đang bật" : " · KuroLab active") : "";
-                return (isVi ? "Đã tìm thấy Antigravity" : "Detected Antigravity") + ver + kl;
+                string kl = env.KuroLabInstalled ? loc.GetString("Badge_KuroLabActive") : "";
+                return loc.GetString("Badge_Detected") + ver + kl;
             }
         }
         public SolidColorBrush AgBadgeBrush { get { return BrushHex(env.AntigravityFound ? "#34D399" : "#F87171"); } }
@@ -290,7 +259,7 @@ namespace KuroLabSetup.ViewModels
                 {
                     lastActionFailed = true;
                     AppendLog("ERROR: " + ex.Message);
-                    SetProgress(0, isVi ? "Cài đặt thất bại: " + ex.Message : "Installation failed: " + ex.Message);
+                    SetProgress(0, LocalizationService.Format("Status_InstallFailed", ex.Message));
                 }
             });
 
@@ -302,14 +271,14 @@ namespace KuroLabSetup.ViewModels
             {
                 if (relaunch)
                 {
-                    SetProgress(100, isVi ? "Thành công! Đang mở Antigravity và tự đóng..." : "Success! Launching Antigravity and closing...");
+                    SetProgress(100, loc.GetString("Status_InstallSuccessRelaunch"));
                     service.LaunchAntigravity(dir, guard, AppendLog);
                     await Task.Delay(1200);
                     RequestClose?.Invoke();
                 }
                 else
                 {
-                    SetProgress(100, isVi ? "Thành công! Mở Antigravity → Settings → Custom theme." : "Success! Open Antigravity → Settings → Custom theme.");
+                    SetProgress(100, loc.GetString("Status_InstallSuccessDone"));
                 }
             }
         }
@@ -336,7 +305,7 @@ namespace KuroLabSetup.ViewModels
                 {
                     lastActionFailed = true;
                     AppendLog("ERROR: " + ex.Message);
-                    SetProgress(0, isVi ? "Khôi phục thất bại: " + ex.Message : "Restore failed: " + ex.Message);
+                    SetProgress(0, LocalizationService.Format("Status_RestoreFailed", ex.Message));
                 }
             });
 
@@ -348,14 +317,14 @@ namespace KuroLabSetup.ViewModels
             {
                 if (relaunch)
                 {
-                    SetProgress(100, isVi ? "Đã khôi phục gốc! Đang mở Antigravity và tự đóng..." : "Restored! Launching Antigravity and closing...");
+                    SetProgress(100, loc.GetString("Status_RestoreSuccessRelaunch"));
                     service.LaunchAntigravity(dir, false, AppendLog);
                     await Task.Delay(1200);
                     RequestClose?.Invoke();
                 }
                 else
                 {
-                    SetProgress(100, isVi ? "Đã gỡ KuroLab và khôi phục giao diện gốc 100%." : "KuroLab removed and original UI restored 100%.");
+                    SetProgress(100, loc.GetString("Status_RestoreSuccessDone"));
                 }
             }
         }
@@ -364,13 +333,13 @@ namespace KuroLabSetup.ViewModels
         {
             switch (step)
             {
-                case "closing": return isVi ? "Đang đóng Antigravity an toàn..." : "Closing Antigravity safely...";
-                case "extracting": return isVi ? "Đang giải nén lõi KuroLab..." : "Extracting KuroLab core...";
-                case "patching": return isVi ? "Đang tích hợp Custom Theme vào Antigravity..." : "Integrating Custom Theme into Antigravity...";
-                case "guard": return isVi ? "Đang kích hoạt Auto-Guard giữ Theme sau Update..." : "Enabling Auto-Guard for Antigravity updates...";
-                case "removing_guard": return isVi ? "Đang gỡ Auto-Guard & khôi phục shortcut..." : "Removing Auto-Guard & restoring shortcuts...";
-                case "restoring": return isVi ? "Đang khôi phục app.asar nguyên bản..." : "Restoring original app.asar...";
-                default: return isVi ? "Hoàn tất!" : "Done!";
+                case "closing": return loc.GetString("Progress_Closing");
+                case "extracting": return loc.GetString("Progress_Extracting");
+                case "patching": return loc.GetString("Progress_Patching");
+                case "guard": return loc.GetString("Progress_Guard");
+                case "removing_guard": return loc.GetString("Progress_RemovingGuard");
+                case "restoring": return loc.GetString("Progress_Restoring");
+                default: return loc.GetString("Progress_Done");
             }
         }
 

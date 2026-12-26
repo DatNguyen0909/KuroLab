@@ -26,5 +26,7 @@
   <ItemGroup>
     <EmbeddedResource Include=".build_tmp\clean_bundle.js.gz" LogicalName="clean_bundle.js.gz" />
     <EmbeddedResource Include="..\repack_asar.js" LogicalName="repack_asar.js" />
+    <EmbeddedResource Include="Components\Languages\vi.json" LogicalName="Languages.vi.json" />
+    <EmbeddedResource Include="Components\Languages\en.json" LogicalName="Languages.en.json" />
   </ItemGroup>
 </Project>

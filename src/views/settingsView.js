@@ -348,7 +348,7 @@ const SettingsView = (function () {
                                 <div class="ag-card-bg-swatch" style="background: ${THEME_BG[t.id]};"></div>
                                 <div class="ag-card-bubble-preview" style="background: ${t.bubbleBg}; border: 1px solid ${t.bubbleBorder}; color: ${t.bubbleText};">
                                     <img class="ag-card-sticker" src="${t.sticker}" alt="" />
-                                    <img class="ag-card-sticker-action" src="${t.actionSticker || t.sticker}" alt="" />
+                                    <img class="ag-card-sticker-action" src="${EnvironmentService.EMPTY_SVG_URI}" data-ag-src="${t.actionSticker || t.sticker}" alt="" />
                                     <span>${loc.previewText}</span>
                                 </div>
                                 <div class="ag-card-title" style="position: relative;">${loc.name}</div>
@@ -494,6 +494,9 @@ const SettingsView = (function () {
                 const previewBubble = card.querySelector('.ag-card-bubble-preview');
                 if (previewBubble) ChatView.spawnHoverBurst(previewBubble, tid);
                 EnvironmentService.restartActionSticker(card.querySelector('.ag-card-sticker-action'));
+            });
+            card.addEventListener('mouseleave', () => {
+                EnvironmentService.stopActionSticker(card.querySelector('.ag-card-sticker-action'));
             });
             card.addEventListener('click', () => {
                 if (!vm.getState().enabled) return;

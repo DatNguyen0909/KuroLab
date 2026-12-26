@@ -13,164 +13,8 @@
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
 
-  <Window.Resources>
-    <Style x:Key="WinCtrlBtn" TargetType="Button">
-      <Setter Property="Width" Value="30"/>
-      <Setter Property="Height" Value="30"/>
-      <Setter Property="Background" Value="Transparent"/>
-      <Setter Property="Foreground" Value="#94A3B8"/>
-      <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="FontSize" Value="12"/>
-      <Setter Property="FontWeight" Value="SemiBold"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border x:Name="bd" CornerRadius="8" Background="{TemplateBinding Background}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#1E293B"/>
-                <Setter Property="Foreground" Value="#F8FAFC"/>
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
-
-    <Style x:Key="LangPillBtn" TargetType="Button">
-      <Setter Property="Height" Value="26"/>
-      <Setter Property="Padding" Value="11,0"/>
-      <Setter Property="Background" Value="#172036"/>
-      <Setter Property="Foreground" Value="#E2E8F0"/>
-      <Setter Property="BorderBrush" Value="#2E3C5C"/>
-      <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="FontSize" Value="11"/>
-      <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border x:Name="bd" CornerRadius="13" Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                    Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#223052"/>
-                <Setter TargetName="bd" Property="BorderBrush" Value="#6366F1"/>
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
-
-    <Style x:Key="ModernToggle" TargetType="ToggleButton">
-      <Setter Property="Width" Value="40"/>
-      <Setter Property="Height" Value="22"/>
-      <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="ToggleButton">
-            <Border x:Name="track" CornerRadius="11" Background="#27324A" BorderBrush="#3A4A6B" BorderThickness="1">
-              <Ellipse x:Name="knob" Width="14" Height="14" Fill="#F8FAFC" HorizontalAlignment="Left" Margin="3,0,0,0"/>
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="track" Property="Background">
-                  <Setter.Value>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                      <GradientStop Color="#6366F1" Offset="0"/>
-                      <GradientStop Color="#8B5CF6" Offset="1"/>
-                    </LinearGradientBrush>
-                  </Setter.Value>
-                </Setter>
-                <Setter TargetName="track" Property="BorderBrush" Value="#818CF8"/>
-                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
-                <Setter TargetName="knob" Property="Margin" Value="0,0,3,0"/>
-              </Trigger>
-              <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="track" Property="Opacity" Value="0.45"/>
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
-
-    <Style x:Key="PrimaryBtn" TargetType="Button">
-      <Setter Property="Height" Value="36"/>
-      <Setter Property="MinWidth" Value="116"/>
-      <Setter Property="Foreground" Value="#FFFFFF"/>
-      <Setter Property="FontSize" Value="12.5"/>
-      <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border x:Name="bd" CornerRadius="9" Padding="18,0">
-              <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.5">
-                  <GradientStop Color="#6366F1" Offset="0"/>
-                  <GradientStop Color="#8B5CF6" Offset="1"/>
-                </LinearGradientBrush>
-              </Border.Background>
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Opacity" Value="0.92"/>
-              </Trigger>
-              <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="bd" Property="Background" Value="#1E293B"/>
-                <Setter Property="Foreground" Value="#64748B"/>
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
-
-    <Style x:Key="SecondaryBtn" TargetType="Button">
-      <Setter Property="Height" Value="36"/>
-      <Setter Property="MinWidth" Value="90"/>
-      <Setter Property="Foreground" Value="#E2E8F0"/>
-      <Setter Property="FontSize" Value="12.2"/>
-      <Setter Property="FontWeight" Value="SemiBold"/>
-      <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border x:Name="bd" CornerRadius="9" Background="#141C2E" BorderBrush="#2C3A57" BorderThickness="1" Padding="14,0">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#1E293B"/>
-                <Setter TargetName="bd" Property="BorderBrush" Value="#475569"/>
-              </Trigger>
-              <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
-  </Window.Resources>
-
-  <Border Margin="14" CornerRadius="18" BorderBrush="#2A3654" BorderThickness="1.2">
-    <Border.Background>
-      <LinearGradientBrush StartPoint="0,0" EndPoint="0.3,1">
-        <GradientStop Color="#131B30" Offset="0"/>
-        <GradientStop Color="#0B101C" Offset="0.48"/>
-        <GradientStop Color="#080B14" Offset="1"/>
-      </LinearGradientBrush>
-    </Border.Background>
+  <Border Margin="14" CornerRadius="18" BorderBrush="{DynamicResource WindowBorderBrush}" BorderThickness="1.2"
+          Background="{DynamicResource WindowBackgroundGradientBrush}">
     <Border.Effect>
       <DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Color="#000000" Opacity="0.55"/>
     </Border.Effect>
@@ -247,10 +91,9 @@
                   <ColumnDefinition Width="10"/>
                   <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" CornerRadius="8" Background="#090D18" BorderBrush="#2A3856" BorderThickness="1" Padding="10,7">
+                <Border Grid.Column="0" CornerRadius="8" Background="{DynamicResource InputSurfaceBrush}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="1" Padding="10,7">
                   <TextBox Text="{Binding InstallLocation, UpdateSourceTrigger=PropertyChanged}"
-                           IsEnabled="{Binding IsNotBusy}" Background="Transparent" Foreground="#E2E8F0"
-                           BorderThickness="0" FontSize="12" VerticalContentAlignment="Center"/>
+                           IsEnabled="{Binding IsNotBusy}" Style="{StaticResource DarkInputTextBox}"/>
                 </Border>
                 <Button Grid.Column="2" Content="{Binding BrowseLabel}" Command="{Binding BrowseFolderCommand}"
                         Style="{StaticResource SecondaryBtn}" Height="34" MinWidth="84"/>
@@ -291,9 +134,9 @@
             <RowDefinition Height="*"/>
           </Grid.RowDefinitions>
           <TextBlock Grid.Row="0" Text="{Binding EulaHint}" FontSize="12" Foreground="#94A3B8" Margin="2,0,0,8"/>
-          <Border Grid.Row="1" CornerRadius="12" Background="#0A0F1B" BorderBrush="#24314D" BorderThickness="1" Padding="14,12">
+          <Border Grid.Row="1" CornerRadius="12" Background="{DynamicResource EulaSurfaceBrush}" BorderBrush="{DynamicResource EulaBorderBrush}" BorderThickness="1" Padding="14,12,8,12">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-              <TextBlock Text="{Binding EulaFullText}" TextWrapping="Wrap" FontSize="12" LineHeight="19" Foreground="#CBD5E1"/>
+              <TextBlock Text="{Binding EulaFullText}" TextWrapping="Wrap" FontSize="12" LineHeight="19" Foreground="{DynamicResource TextBodyBrush}" Margin="0,0,8,0"/>
             </ScrollViewer>
           </Border>
         </Grid>
@@ -320,9 +163,8 @@
                   </Border.Background>
                 </Border>
               </Border>
-              <Border CornerRadius="9" Background="#070A12" BorderBrush="#1C253B" BorderThickness="1" Padding="10,8">
-                <TextBox Text="{Binding LogText, Mode=OneWay}" Height="108" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                         Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontFamily="Consolas" FontSize="11"/>
+              <Border CornerRadius="9" Background="{DynamicResource LogSurfaceBrush}" BorderBrush="{DynamicResource LogBorderBrush}" BorderThickness="1" Padding="10,8,6,8">
+                <TextBox Text="{Binding LogText, Mode=OneWay}" Height="108" Style="{StaticResource DarkLogTextBox}"/>
               </Border>
             </StackPanel>
           </Border>

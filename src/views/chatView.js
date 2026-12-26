@@ -776,15 +776,19 @@ const ChatView = (function () {
             if (existingActionStickers.length === 0) {
                 const actImg = document.createElement('img');
                 actImg.className = 'ag-bubble-sticker-action';
-                actImg.src = actionStickerData;
+                actImg.src = EnvironmentService.EMPTY_SVG_URI;
                 actImg.dataset.agSrc = actionStickerData;
                 bubble.appendChild(actImg);
             } else {
                 existingActionStickers.forEach((img, idx) => {
                     if (idx > 0) img.remove();
-                    else if ((img.dataset.agSrc || img.src) !== actionStickerData) {
-                        img.src = actionStickerData;
+                    else if ((img.dataset.agSrc || '') !== actionStickerData) {
                         img.dataset.agSrc = actionStickerData;
+                        if (bubble.matches(':hover')) {
+                            EnvironmentService.restartActionSticker(img);
+                        } else {
+                            img.src = EnvironmentService.EMPTY_SVG_URI;
+                        }
                     }
                 });
             }
@@ -824,6 +828,9 @@ const ChatView = (function () {
                     const st = vm.getState();
                     if (!st.enabled) return;
                     EnvironmentService.restartActionSticker(bubble.querySelector(':scope > .ag-bubble-sticker-action'));
+                });
+                bubble.addEventListener('mouseleave', () => {
+                    EnvironmentService.stopActionSticker(bubble.querySelector(':scope > .ag-bubble-sticker-action'));
                 });
             }
         });

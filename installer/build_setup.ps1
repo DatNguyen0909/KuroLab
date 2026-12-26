@@ -126,7 +126,12 @@ $icoFs.Dispose()
 
 # 3. Build standard WPF project with dotnet build (BAML compiled XAML, Release, net48)
 Write-Host "Building WPF project $csproj..."
-& dotnet build "$csproj" -c Release --nologo
+$assetsFile = Join-Path $PSScriptRoot 'obj\project.assets.json'
+if (Test-Path $assetsFile) {
+    & dotnet build "$csproj" -c Release --no-restore --nologo
+} else {
+    & dotnet build "$csproj" -c Release --nologo
+}
 if ($LASTEXITCODE -ne 0) { throw "dotnet build failed with exit code $LASTEXITCODE" }
 
 $builtExe = Join-Path $PSScriptRoot 'bin\Release\net48\KuroLab-Setup.exe'

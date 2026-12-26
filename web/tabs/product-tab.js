@@ -168,6 +168,41 @@
       const listEl = document.getElementById('theme-list');
       const galGrid = document.getElementById('gallery-grid');
 
+      const EMPTY_SVG_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=';
+      let actionHoverTick = 0;
+
+      function startActionSvg(img) {
+        if (!img) return;
+        if (img._agStopTimer) {
+          clearTimeout(img._agStopTimer);
+          img._agStopTimer = null;
+        }
+        const base = img.dataset.agSrc || '';
+        if (!base || base === EMPTY_SVG_URI) return;
+        actionHoverTick += 1;
+        img.src = base.split('?')[0] + '?t=' + actionHoverTick;
+      }
+
+      function stopActionSvg(img) {
+        if (!img) return;
+        if (img._agStopTimer) clearTimeout(img._agStopTimer);
+        img._agStopTimer = setTimeout(() => {
+          img._agStopTimer = null;
+          if (img.src !== EMPTY_SVG_URI) img.src = EMPTY_SVG_URI;
+        }, 210);
+      }
+
+      function wireBubbleActionHover(bubble) {
+        if (!bubble || bubble.dataset.agHoverWired) return;
+        bubble.dataset.agHoverWired = '1';
+        bubble.addEventListener('mouseenter', () => {
+          startActionSvg(bubble.querySelector(':scope > .ag-bubble-sticker-action'));
+        });
+        bubble.addEventListener('mouseleave', () => {
+          stopActionSvg(bubble.querySelector(':scope > .ag-bubble-sticker-action'));
+        });
+      }
+
       function getTheme(id) {
         return THEMES.find(t => t.id === (id || activeId)) || THEMES[0];
       }
@@ -347,7 +382,7 @@
             const newBadge = NEW_IDS.has(t.id) ? '<span class="new-tag">NEW</span>' : '';
             card.innerHTML = `
               <div class="card-swatch" style="background: ${THEME_BG[t.id]};"></div>
-              <img class="ag-card-sticker-action" src="${t.actionSticker}" alt="" />
+              <img class="ag-card-sticker-action" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=" data-ag-src="${t.actionSticker}" alt="" />
               <div class="card-row">
                 <div style="flex: 1; min-width: 0;">
                   <div class="card-quote" style="background: ${t.bubbleBg}; border: 1px solid ${t.bubbleBorder}; color: ${t.bubbleText};">${loc.previewText}</div>
@@ -357,6 +392,12 @@
                 <img class="ag-card-sticker" src="${t.sticker}" alt="" />
               </div>
             `;
+            card.addEventListener('mouseenter', () => {
+              startActionSvg(card.querySelector('.ag-card-sticker-action'));
+            });
+            card.addEventListener('mouseleave', () => {
+              stopActionSvg(card.querySelector('.ag-card-sticker-action'));
+            });
             card.addEventListener('click', () => {
               autoSeason = false;
               activeId = t.id;
@@ -400,12 +441,18 @@
                 <div class="gal-lbl">${ui.galPet}</div>
               </div>
               <div class="gal-box is-wide">
-                <img class="wide" src="${t.actionSticker}" alt="${loc.name} hover" />
+                <img class="wide" src="${t.actionSticker}" data-ag-src="${t.actionSticker}" alt="${loc.name} hover" />
                 <div class="gal-lbl">${ui.galHover}</div>
               </div>
             </div>
           `;
           galGrid.appendChild(gCard);
+        });
+
+        galGrid.querySelectorAll('.gal-box.is-wide').forEach(box => {
+          box.addEventListener('mouseenter', () => {
+            startActionSvg(box.querySelector('img.wide'));
+          });
         });
 
         galGrid.querySelectorAll('.gal-play-btn').forEach(btn => {
@@ -616,7 +663,12 @@
           const s = b.querySelector('.ag-bubble-sticker');
           const a = b.querySelector('.ag-bubble-sticker-action');
           if (s) s.src = t.sticker;
-          if (a) a.src = t.actionSticker;
+          if (a) {
+            a.dataset.agSrc = t.actionSticker;
+            if (b.matches(':hover')) startActionSvg(a);
+            else a.src = EMPTY_SVG_URI;
+          }
+          wireBubbleActionHover(b);
           b.querySelectorAll('.ag-sparkle').forEach(sp => sp.remove());
           syncBubbleFrame(b, t.id);
         });
@@ -725,10 +777,11 @@
         b.className = 'ag-custom-user-bubble';
         b.innerHTML = `
           <img class="ag-bubble-sticker" src="${t.sticker}" alt="" />
-          <img class="ag-bubble-sticker-action" src="${t.actionSticker}" alt="" />
+          <img class="ag-bubble-sticker-action" src="${EMPTY_SVG_URI}" data-ag-src="${t.actionSticker}" alt="" />
           <div></div>
         `;
         b.lastElementChild.textContent = txt;
+        wireBubbleActionHover(b);
         syncBubbleFrame(b, t.id);
         msgList.appendChild(b);
         msgList.scrollTop = msgList.scrollHeight;
